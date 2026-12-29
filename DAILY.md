@@ -20,6 +20,11 @@ Read `my-videos/used.json` and `my-notes/what-works.md`. Take the format after t
 - **legend**: a dramatic rise, fall and choice in the world of sport, music or adventure, told by an **invented** person
   ("In this town, football is in your blood..."). No real people, clubs, logos or records.
 
+**Trend check first (at most 3 searches):** look up which "In this town" / Roblox story or "why" Shorts are doing well
+right now (Firecrawl `youtube-com videos/search_videos` or a web search; ignore anything older than a month). Write down
+two things: which topics and openings pull views, and which ideas are already used up. Learn the pattern, never copy the
+idea, title or script. If the search does not work, skip it.
+
 Think of 10 ideas, drop the first 5, score the rest, take the best one that is not in `used.json`. Never copy a script,
 character or line from another video. Kid-safe. Jokes come from what people do, never from where they are from.
 
