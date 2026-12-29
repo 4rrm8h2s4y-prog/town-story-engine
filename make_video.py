@@ -79,6 +79,20 @@ def cmd_voice(a):
     if not os.path.exists(os.path.join(d, "script.txt")):
         sys.exit("no script.txt in %s yet: run  python make_video.py new %s --script your_script.txt" % (d, a.name))
     have = glob.glob(os.path.join(d, "audio", "vo_raw.*"))
+    sys.path.insert(0, ROOT)
+    import settings
+    v = settings.load()["voice"]
+    if not have and v.get("provider") == "edge" and v.get("play_speed"):   # fast multi-voice narration
+        if a.redo or not os.path.exists(os.path.join(d, "timings.json")):
+            try:
+                subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "cast_voice.py"), d], check=True)
+            except subprocess.CalledProcessError:
+                print("the Microsoft voices are not answering right now: using the simple one-voice way")
+            else:
+                return
+        else:
+            print("voice already made (add --redo to make it again)")
+            return
     if not have or a.redo:
         make_voice(d)
     subprocess.run([sys.executable, os.path.join(B, "tools", "vo_prep.py"), d, os.path.join(d, "script.txt"),
@@ -129,7 +143,8 @@ def _hook_action(S, secs=1.0, fps=24):
         p0, g0 = fr[0]["actors"][n]["loc"], fr[0]["actors"][n].get("girth", 0.0)
         for f in fr:
             people = max(people, math.dist(p0, f["actors"][n]["loc"]))
-            size = max(size, abs(f["actors"][n].get("girth", 0.0) - g0))
+            size = max(size, abs(f["actors"][n].get("girth", 0.0) - g0),
+                       abs(f["actors"][n].get("scale", 1.0) - fr[0]["actors"][n].get("scale", 1.0)))
     props = 0.0
     for p in S.props:
         if p.get("path") and len(p["path"]) > 1:
@@ -137,6 +152,12 @@ def _hook_action(S, secs=1.0, fps=24):
             props = max(props, max(math.dist(q0, _prop_xyz(p["path"], j / fps)) for j in range(len(fr))))
     ok = people >= 2.5 or props >= 2.5 or size >= 0.3
     return ok, "people move max %.1f studs, props %.1f, size change %.2f" % (people, props, size)
+
+
+def _slow(st, i):
+    import plan_story
+    p = getattr(plan_story.load, "plan", None)
+    return bool(p and p.p["beats"][i].get("slow"))
 
 
 def cmd_check(a):
@@ -173,7 +194,7 @@ def cmd_check(a):
         msgs += shot_check.check(S)
         cuts = sorted([c[0] for c in S.cuts] + [S.duration])
         for c0, c1 in zip(cuts, cuts[1:]):
-            if c1 - c0 > 3.05:
+            if c1 - c0 > 3.05 and not _slow(st, i):         # beat "slow": true = a slow zoom on purpose
                 msgs.append("shot %.1f-%.1fs is %.1fs long (max 3 s)" % (c0, c1, c1 - c0))
         if i == 0:
             ok, what = _hook_action(S)

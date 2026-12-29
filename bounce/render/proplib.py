@@ -606,12 +606,164 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+# ------------------------------------------------------------------ secrets (2026-12): shrinking town
+
+def ladder(k):
+    """Step ladder, 4.6 tall, steps toward +y."""
+    for x in (-0.75, 0.75):
+        k.box((0.18, 0.28, 4.7), (x, 0.55, 2.3), "#f2b01e", rot=(12, 0, 0), bevel=0.04)
+        k.box((0.16, 0.2, 4.6), (x, -0.55, 2.25), "#c98a12", rot=(-12, 0, 0), bevel=0.04)
+    for i in range(6):
+        z = 0.6 + i * 0.72
+        k.box((1.5, 0.42, 0.14), (0, 1.02 - z * 0.21, z), "#ffd257", bevel=0.03)
+    k.box((1.7, 0.8, 0.2), (0, 0.0, 4.6), "#e5484d", bevel=0.05)
+
+
+def dentist_chair(k):
+    k.box((2.4, 2.4, 0.2), (0, 0, 0.1), "#94a3b8", bevel=0.05)
+    k.box((0.8, 0.8, 1.2), (0, 0, 0.7), "#cbd5e1", bevel=0.08)
+    k.box((2.3, 2.6, 0.45), (0, 0.1, 1.47), "#19b8a6", bevel=0.15)
+    k.box((2.3, 0.45, 3.2), (0, -1.15, 3.0), "#19b8a6", rot=(8, 0, 0), bevel=0.15)
+    for x in (-1.3, 1.3):
+        k.box((0.3, 1.8, 0.3), (x, 0.0, 2.3), "#0f766e", bevel=0.08)
+    k.box((2.0, 1.2, 0.2), (0, 1.75, 0.6), "#0f766e", rot=(-25, 0, 0), bevel=0.05)
+
+
+def tooth(k):
+    """Big smiling tooth on a pole (dentist sign)."""
+    k.cyl(0.8, 0.2, (0, 0, 0.1), "#64748b")
+    k.box((0.2, 0.2, 3.0), (0, 0, 1.6), "#94a3b8", bevel=0.03)
+    k.box((2.2, 0.9, 1.5), (0, 0, 4.6), "#ffffff", bevel=0.35)
+    for x in (-0.65, 0.65):
+        k.box((0.8, 0.8, 1.2), (x, 0, 3.6), "#ffffff", bevel=0.25)
+        k.sphere(0.17, (x * 0.7, 0.45, 4.8), "#111827", scale=(1, 0.4, 1.3))
+    k.box((0.7, 0.08, 0.14), (0, 0.46, 4.35), "#111827", bevel=0.03)
+
+
+def cupcake(k):
+    """Giant cupcake with a soft top somebody can fall into (frosting surface ~z 3.0)."""
+    for i in range(24):
+        a = 2 * math.pi * i / 24
+        k.box((0.34, 0.3, 1.9), (1.62 * math.cos(a), 1.62 * math.sin(a), 0.95), "#ff5fa2" if i % 2 else "#ffd1e6",
+              rot=(0, 0, math.degrees(a) + 90), bevel=0.06)
+    k.cyl(1.55, 1.85, (0, 0, 0.93), "#b9743a", bevel=0.05)
+    k.torus(1.45, 0.62, (0, 0, 2.05), "#8ee3ff", rough=0.35)
+    k.torus(1.05, 0.55, (0, 0, 2.65), "#a9ebff", rough=0.35)
+    k.cyl(1.2, 0.5, (0, 0, 2.55), "#a9ebff", rough=0.35)
+    cols = ("#ff4d6d", "#ffd23f", "#7b5cff", "#2ecc71", "#ffffff")
+    for i in range(34):
+        a, r = i * 2.4, 0.95 + (i * 7 % 10) * 0.105
+        z = 3.18 - 0.62 * max(0.0, r - 1.05)
+        k.box((0.1, 0.3, 0.1), (r * math.cos(a), r * math.sin(a), z), cols[i % 5], rot=(0, 0, i * 47), bevel=0.03)
+    k.sphere(0.5, (-1.05, 0.25, 3.45), "#e11d2e", rough=0.15)
+    k.cyl(0.05, 0.7, (-1.0, 0.2, 4.1), "#3f7d20", rot=(0, 14, 0), bevel=0.0)
+
+
+def _vase_body(k, cheese=False):
+    a, b, c = "#a3e635", "#a21caf", "#fb923c"                       # proudly ugly
+    k.cyl(0.42, 0.18, (0, 0, 0.09), b)
+    k.cyl(0.42, 0.75, (0, 0, 0.5), a, r2=0.85)
+    k.cyl(0.85, 0.6, (0, 0, 1.15), c, r2=0.8)
+    k.cyl(0.8, 0.45, (0, 0, 1.65), a, r2=0.36)
+    k.cyl(0.36, 0.35, (0, 0, 2.02), b, r2=0.6)
+    k.cyl(0.5, 0.02, (0, 0, 2.2), "#1f1230", bevel=0.0)
+    for sx in (-1, 1):                                              # a face nobody asked for
+        k.sphere(0.2, (sx * 0.3, 0.76, 1.3), "#ffffff", scale=(1, 0.5, 1.1), rough=0.3)
+        k.sphere(0.09, (sx * 0.24, 0.86, 1.27), "#111111", scale=(1, 0.5, 1))
+        k.torus(0.32, 0.09, (sx * 0.95, 0, 1.3), b, rot=(90, 0, 0))
+    k.box((0.42, 0.08, 0.12), (0.05, 0.86, 0.98), "#111111", rot=(0, 12, 0), bevel=0.03)
+    if cheese:
+        y = "#ffc933"
+        for (x, yy, z, rx, ry) in ((-0.35, 0.8, 0.72, 0, 35), (0.42, 0.74, 1.62, 0, -40), (0.55, 0.62, 0.95, 0, 80),
+                                   (-0.5, 0.62, 1.6, 0, 15)):
+            k.box((0.75, 0.16, 0.2), (x, yy, z), y, rot=(rx, ry, 0), bevel=0.06)
+            k.box((0.13, 0.13, 0.5), (x + 0.12, yy + 0.05, z - 0.3), y, bevel=0.05)   # melting drips
+        k.box((1.0, 0.95, 0.16), (0.05, 0.05, 2.26), y, rot=(6, 8, 20), bevel=0.05)
+        for (x, yy) in ((-0.2, 0.2), (0.25, -0.05), (0.1, 0.32)):
+            k.cyl(0.09, 0.04, (x, yy, 2.37), "#e59d12", bevel=0.0)
+
+
+def vase(k):
+    _vase_body(k)
+
+
+def vase_cheese(k):
+    _vase_body(k, cheese=True)
+
+
+def vase_broken(k):
+    cols = ("#a3e635", "#a21caf", "#fb923c")
+    for i in range(16):
+        a, r = i * 2.4, 0.25 + (i * 5 % 9) * 0.16
+        k.box((0.55 - 0.02 * i, 0.09, 0.42), (r * math.cos(a), r * math.sin(a), 0.14 + 0.05 * (i % 3)), cols[i % 3],
+              rot=(62 + 9 * (i % 4), 12 * (i % 5), i * 53), bevel=0.02)
+    k.cyl(0.42, 0.18, (0.1, 0.0, 0.1), "#a21caf")
+    k.cyl(0.42, 0.45, (0.1, 0.0, 0.4), "#a3e635", r2=0.7, sides=7)
+    k.sphere(0.2, (0.75, 0.75, 0.2), "#ffffff", rough=0.3)
+    k.sphere(0.09, (0.78, 0.92, 0.24), "#111111")
+
+
+def cheese(k):
+    y = "#ffc933"
+    k.box((1.15, 0.7, 0.62), (0, 0, 0.31), y, bevel=0.08)
+    k.box((1.16, 0.71, 0.1), (0, 0, 0.6), "#f0a81a", bevel=0.03)
+    for (x, z, r) in ((-0.3, 0.3, 0.12), (0.1, 0.18, 0.09), (0.35, 0.36, 0.13), (0.0, 0.44, 0.07)):
+        k.cyl(r, 0.73, (x, 0, z), "#d98f10", rot=(90, 0, 0), bevel=0.0, sides=14)
+
+
+def podium(k):
+    k.box((3.0, 2.0, 0.35), (0, 0, 0.17), "#7a4a22", bevel=0.05)
+    k.box((2.4, 1.5, 3.0), (0, 0, 1.8), "#9a5f2c", bevel=0.08)
+    k.box((2.9, 2.0, 0.3), (0, 0, 3.45), "#7a4a22", bevel=0.08)
+    k.cyl(0.75, 0.1, (0, 0.78, 1.9), "#f5c542", rot=(90, 0, 0))
+    k.cyl(0.55, 0.12, (0, 0.8, 1.9), "#5b2a86", rot=(90, 0, 0))
+    k.box((0.07, 0.07, 1.0), (0.85, 0.2, 4.0), "#30343c", rot=(0, -22, 0), bevel=0.02)
+    k.sphere(0.24, (0.62, 0.22, 4.55), "#1b1d22", rough=0.8)
+
+
+def bad_hair(k):
+    """A terrible bowl cut with a bald stripe (worn on the head, head mesh is ~1.2 wide, 1.2 tall, centre at 0)."""
+    c = "#b5521b"
+    k.box((1.42, 1.36, 0.34), (0, -0.04, 0.62), c, bevel=0.12)
+    k.box((1.42, 0.3, 0.62), (0, -0.62, 0.32), c, bevel=0.08)
+    for sx in (-1, 1):
+        k.box((0.22, 1.2, 0.5 if sx < 0 else 0.85), (sx * 0.66, -0.06, 0.4 if sx < 0 else 0.22), c, bevel=0.07)
+    for i, h in enumerate((0.32, 0.12, 0.42, 0.2, 0.36)):
+        k.box((0.24, 0.16, h), (-0.5 + i * 0.25, 0.62, 0.56 - h / 2), c, bevel=0.04)
+    for x, h, r in ((-0.42, 0.75, -24), (0.05, 1.0, 6), (0.45, 0.6, 32)):
+        k.box((0.2, 0.2, h), (x, -0.1, 0.75 + h / 2), c, rot=(0, r, 0), bevel=0.05)
+
+
+def basement_door(k):
+    k.box((4.0, 0.3, 7.4), (0, 0, 3.7), "#5a3a22", bevel=0.05)
+    for (x, z, w, h) in ((-0.95, 5.3, 1.35, 2.7), (0.95, 5.3, 1.35, 2.7), (-0.95, 1.95, 1.35, 2.7), (0.95, 1.95, 1.35, 2.7)):
+        k.box((w, 0.12, h), (x, 0.16, z), "#452a17", bevel=0.05)
+        k.box((w - 0.3, 0.12, h - 0.3), (x, 0.2, z), "#5a3a22", bevel=0.05)
+    k.sphere(0.24, (1.62, 0.36, 3.5), "#d4a017", rough=0.2)
+    k.box((0.4, 0.08, 0.8), (1.62, 0.18, 3.4), "#9c7413", bevel=0.03)
+
+
+def roof_chunk(k):
+    k.box((2.2, 1.6, 0.45), (0, 0, 0.3), "#c2413b", bevel=0.05)
+    k.box((1.0, 0.5, 0.3), (0.5, 0.5, 0.65), "#8a5a33", rot=(20, 10, 30), bevel=0.04)
+
+
+def lunch(k):
+    k.box((2.4, 1.6, 0.14), (0, 0, 0.07), "#ef4444", bevel=0.05)
+    k.cyl(0.62, 0.06, (-0.45, 0, 0.18), "#ffffff")
+    for z, c in ((0.26, "#e0a458"), (0.36, "#4ade80"), (0.44, "#ffc933"), (0.54, "#e0a458")):
+        k.box((0.85, 0.75, 0.1), (-0.45, 0, z), c, rot=(0, 0, 12), bevel=0.03)
+    k.box((0.5, 0.4, 0.8), (0.7, 0, 0.54), "#38bdf8", bevel=0.04)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
+    "ladder dentist_chair tooth cupcake vase vase_cheese vase_broken cheese podium bad_hair basement_door "
+    "roof_chunk lunch").split()}
 
 
 def build(name, parent=None):

@@ -115,12 +115,31 @@ for k, w in enumerate(words):
     text = w.strip('".,!?;:¿¡').lower()
     if text:
         caps.append([t0, t1, text, "word"])
+# plan.json "end": {"music_stop": [beat, "w0-0.1"], "black": [beat, "w1+2.4"]}  silence the music / cut to black
+end = {}
+plan_ = getattr(getattr(sys.modules.get("plan_story"), "load", None), "plan", None)
+for key, (bi, when) in ((plan_.p.get("end") or {}) if plan_ else {}).items():
+    import plan_story
+    end[key] = plan_.p["beats"][bi]["_t0"] + plan_story._at(plan_.p["beats"][bi], when, plan_.p["beats"][bi]["_t0"])
+if caps:                                       # the last word does not hang on the screen for ever
+    caps[-1][1] = min(caps[-1][1], times[-1][1] + 0.35)
+for k in range(1, len(caps)):                  # very short words ("I") stay long enough to be read
+    caps[k][0] = max(caps[k][0], caps[k - 1][0] + 0.10)
+    caps[k - 1][1] = min(max(caps[k - 1][1], caps[k - 1][0] + 0.10), caps[k][0])
 data = dict(fps=FPS, captions=caps, effects=[])
 post.captions(fdir, data)
+if end.get("black"):
+    from PIL import Image
+    ks = sorted(glob.glob(os.path.join(fdir, "*.png")))
+    first = int(round(end["black"] * FPS))
+    if first < len(ks):
+        blk = Image.new("RGB", Image.open(ks[0]).size, (0, 0, 0))
+        for f in ks[first:]:
+            blk.save(f)
 
 # ------------------------------------------------------------------ 4. audio + encode
 subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "mix.py"), "%.3f" % tm["duration"]], cwd=clip,
-               check=True, env=dict(os.environ, MUSIC_DB=args.music_db))
+               check=True, env=dict(os.environ, MUSIC_DB=args.music_db, MUSIC_STOP="%.3f" % end.get("music_stop", 0)))
 post.sheet(fdir, clip, FPS, per=FPS * 3, cols=8, w=120)
 silent = os.path.join(clip, "silent.mp4")
 post.encode(fdir, silent, FPS)

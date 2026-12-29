@@ -62,7 +62,10 @@ scene.render.resolution_x, scene.render.resolution_y = RES
 scene.render.resolution_percentage = 100
 scene.render.fps = data["fps"]
 scene.frame_start, scene.frame_end = 1, len(frames)
-if FR:
+FR_LIST = None
+if FR and "," in FR:                      # "3,9,20": only these frames (stills, or finishing a stopped render)
+    FR_LIST = [int(v) for v in FR.split(",") if v]
+elif FR:
     a, b = FR.split("-")
     scene.frame_start, scene.frame_end = int(a), int(b)
 ee = scene.eevee
@@ -169,6 +172,11 @@ for aname, items in (data.get("held") or {}).items():
     if arm is None:
         continue
     for kind, t0, t1 in items:
+        if kind.startswith("wear:"):                          # worn on the head (a silly haircut)
+            import proplib
+            r_ = proplib.build(kind[5:], parent=rigs[aname]["parts"]["Head"])
+            HELD.setdefault(aname, []).append(([r_] + list(r_.children_recursive), t0, t1))
+            continue
         HELD.setdefault(aname, []).append((_hand_item(kind, arm), t0, t1))
 
 for aname, rig in rigs.items():
@@ -374,7 +382,8 @@ def _make_hole(aname):
 
 
 for aname in rigs:
-    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
+    # only people the story sinks get a hole: a shock or a crouch dips a little below the floor too
+    if any(fr["actors"].get(aname, {}).get("pit") and fr["actors"][aname]["loc"][2] < -0.08 for fr in frames):
         _make_hole(aname)
 
 GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
@@ -554,6 +563,9 @@ for i, fr in enumerate(frames):
         r.rotation_euler = (0, 0, st["yaw"])
         r.keyframe_insert("location", frame=f)
         r.keyframe_insert("rotation_euler", frame=f)
+        if "scale" in st:                                     # shrinking / growing people
+            r.scale = (st["scale"],) * 3
+            r.keyframe_insert("scale", frame=f)
         r.hide_render = not st.get("vis", True)
         r.keyframe_insert("hide_render", frame=f)
         for part, e in st["joints"].items():
@@ -639,5 +651,10 @@ os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
 print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
-bpy.ops.render.render(animation=True)
+if FR_LIST:
+    for f in FR_LIST:
+        scene.frame_start = scene.frame_end = f
+        bpy.ops.render.render(animation=True)
+else:
+    bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)

@@ -222,7 +222,8 @@ def points(subject, t):
         # sunk below the floor: frame the visible part, but never tighter than a 3.2-stud span (a head alone
         # framed "close" would fill the lens with hair), so a buried kid keeps some floor around him
         z1 = max(z1, 0.1)
-        z0 = min(max(z0, 0.0), z1 - 3.2)
+        k = subject.scale_at(t)
+        z0 = max(z0, 0.0) if k < 1.0 else min(max(z0, 0.0), z1 - 3.2)
         pts = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
         hx, hy, _ = b["head"]
         pts.append((hx, hy, b["top"]))
@@ -396,6 +397,9 @@ def frame(S, subject, t, size="medium", height="chest", az=0.0, fov=None, side=0
             dist = ev / (frac * 2 * tanh_)
         if el is None and height not in ("high", "top"):
             h = P["height"].get(height) if isinstance(height, str) else float(height)
+            if _is_actor(subs[0]) and isinstance(height, str) and h is not None:
+                w0 = subs[0].world(t)                   # small / giant / raised people: eye height follows them
+                h = h * w0["scale"] + (subs[0].path_at(t) or (0, 0, 0))[2]
             e = math.degrees(math.asin(max(-0.95, min(0.95, (h - tgt[2]) / dist))))
             if height == "ground":
                 lo, hi = P["ground_el_sky"] if getattr(S, "skybox", False) else P["ground_el"]
@@ -407,7 +411,8 @@ def frame(S, subject, t, size="medium", height="chest", az=0.0, fov=None, side=0
     ev, eh, cu, cr = _extent(pts, caz, e)
     _, _, up = _basis((0, 0, 0), tuple(-x for x in _u(caz, e)))
     head_u = _dot(tgt, up)                              # target's position on the up axis
-    top_u = max(_dot((h[0], h[1], h[2] + 1.2), up) for h in heads)   # head top incl. hair (bounds: +0.6+0.6)
+    k_ = subs[0].scale_at(t) if _is_actor(subs[0]) else 1.0
+    top_u = max(_dot((h[0], h[1], h[2] + 1.2 * k_), up) for h in heads)   # head top incl. hair (bounds: +0.6+0.6)
     if face_y is not None:
         v_head = face_y
     elif group or (frac is not None and frac < 0.4):

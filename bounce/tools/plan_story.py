@@ -30,7 +30,8 @@ Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
-lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
+lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item), scale (to, dur), path / plunge (keys),
+climb, dash, laugh, sob, wear (item). See STORY_PIPELINE "Using the set".
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
 """
@@ -171,6 +172,22 @@ def backwards(a, s, e, dist):
         k = math.sin(2 * math.pi * (t - s) / (10 * F))
         return {"lleg.swing": 26 * k, "rleg.swing": -26 * k, "larm.swing": -22 * k, "rarm.swing": 22 * k,
                 "root.z": 0.05 * abs(k), "torso.pitch": -6}
+
+
+def _cycle(a, t0, t1, rate, base, amp):
+    """Base pose + sine shake from t0 to t1 (eases in and out over 0.15 s)."""
+    base, amp = anim._expand(base), anim._expand(amp)
+
+    @a.layer
+    def fn(actor, t):
+        if t <= t0 or t >= t1 + 0.15:
+            return {}
+        k = min(1.0, (t - t0) / 0.15, (t1 + 0.15 - t) / 0.15)
+        s = math.sin(2 * math.pi * rate * (t - t0))
+        out = {c: v * k for c, v in base.items()}
+        for c, v in amp.items():
+            out[c] = out.get(c, 0.0) + v * s * k
+        return out
 
 
 def reach_down(a, t):
@@ -478,6 +495,9 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].fly_start = float(h)
             fly_to(actors[name], 0.0, float(h), 0.0)
+    for name, k_ in (b.get("sizes") or {}).items():     # "sizes": {"mayor": 0.1} = starts the beat this small / big
+        if name in actors:
+            actors[name].scale_keys = [(-1.0, float(k_), 0.0)]
     at = lambda v: _at(b, v, T0)  # noqa: E731
     dur = S.duration
     busy, falls, walkers, reactions = set(), [], [], []
@@ -489,6 +509,8 @@ def build_beat(plan, i):
             continue
         a = actors[d["who"]]
         busy.add(d["who"])
+        if d.get("pre"):                             # "pre": true = already done when the beat starts (sitting...)
+            t = -1.5
         if verb in ("walk", "run", "scurry", "carry"):
             gait = "walk" if verb == "walk" else verb
             W.walk(a, t, d["to"][0], d["to"][1], scene=S, gait=gait, stop_at_end=d.get("stop", verb != "run"))
@@ -747,6 +769,42 @@ def build_beat(plan, i):
             S.effect(t, "sfx", name="whoosh", gain=0.5)
         elif verb == "land":
             fly_to(a, t, 0.0, d.get("dur", 0.45))
+        elif verb == "scale":                        # {"to": 0.2, "dur": 0.35}: shrinks / grows (1 = normal size)
+            if not getattr(a, "scale_keys", None):
+                a.scale_keys = [(-1.0, 1.0, 0.0)]
+            up = d["to"] > a.scale_at(t)
+            a.scale_keys.append((t, float(d["to"]), d.get("dur", 0.35)))
+            a.scale_keys.sort(key=lambda k: k[0])
+            if d.get("sfx", True):
+                S.effect(t, "sfx", name="rise" if up else "fall", gain=d.get("gain", 0.7))
+                S.effect(t + d.get("dur", 0.35), "sfx", name="ui_pop", gain=0.5)
+            reactions.append((t, a))
+        elif verb in ("path", "plunge"):  # plunge = a path that is a fall
+                                   # {"keys": [["w0", x, y, z, yaw], ...]}: feet exactly there
+            a.path_keys = sorted(getattr(a, "path_keys", []) + [tuple([at(k[0])] + [float(v) for v in k[1:]])
+                                                                for k in d["keys"]])
+        elif verb == "climb":                        # hand over hand; move the body with "path"
+            t_end = at(d["until"]) if "until" in d else dur
+            _cycle(a, t, t_end, d.get("rate", 2.2), base={"arms.swing": 150, "torso.pitch": 4},
+                   amp={"larm.swing": 28, "rarm.swing": -28, "lleg.swing": -24, "rleg.swing": 24})
+        elif verb == "dash":                         # running on the spot; move the body with "path" (any speed)
+            t_end = at(d["until"]) if "until" in d else dur
+            _cycle(a, t, t_end, d.get("rate", 3.4), base={"arms.swing": 10, "torso.pitch": 14},
+                   amp={"larm.swing": 62, "rarm.swing": -62, "lleg.swing": -52, "rleg.swing": 52})
+        elif verb in ("laugh", "sob"):               # shaking shoulders: laugh leans back, sob bows with hands up
+            t_end = at(d["until"]) if "until" in d else dur
+            a.face(t, d.get("face", "joy" if verb == "laugh" else "sob"))
+            if verb == "laugh":
+                _cycle(a, t, t_end, d.get("rate", 4.0), base={"torso.pitch": -8, "head.nod": -10, "arms.swing": 38,
+                                                              "arms.twist": 45},
+                       amp={"torso.pitch": 5, "root.z": 0.10, "arms.raise": 6})
+            else:
+                _cycle(a, t, t_end, d.get("rate", 4.0), base={"arms.swing": 122, "arms.twist": 12, "arms.raise": 20,
+                                                              "head.nod": 6},
+                       amp={"torso.pitch": 4, "head.nod": 5, "root.z": 0.06})
+            reactions.append((t, a))
+        elif verb == "wear":                         # {"item": "bad_hair"}: on the head
+            hold_item(a, "wear:" + d["item"], t, at(d["until"]) if "until" in d else dur + 1)
         elif verb == "hide":
             a.show(t, False)
         elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears
@@ -967,6 +1025,7 @@ def _auto_shots(S, i, group, falls, walkers, reactions, dur):
 def load(clip):
     plan = Plan(clip)
     segs = plan.segments()
+    load.plan = plan
 
     def build(index=None):
         i = int(os.environ.get("SEG", "0")) if index is None else index

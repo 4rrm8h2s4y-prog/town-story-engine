@@ -44,6 +44,16 @@ STYLES = {
 WORD_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Fredoka-var.ttf"), (700, 100))] + TITLE_FONTS
 STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.61, pitch=56 / 960, stroke=5.0 / 540, track=0.0,
                       wrap=0.9, color=(255, 255, 255), pop=True)
+try:                                              # settings.json "captions": the user's own size and position
+    import sys as _sys
+    _sys.path.insert(0, ROOT)
+    import settings as _settings
+    _c = _settings.load().get("captions") or {}
+    STYLES["word"]["cap"] = float(_c.get("size", 34.0)) / 540
+    STYLES["word"]["stroke"] = max(5.0, float(_c.get("size", 34.0)) * 0.15) / 540
+    STYLES["word"]["base"] = float(_c.get("position", 0.61))
+except Exception as _e:  # noqa: BLE001
+    print("captions: using the built-in size (%s)" % _e)
 _font_cache = {}
 
 

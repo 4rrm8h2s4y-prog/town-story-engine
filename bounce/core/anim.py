@@ -329,14 +329,19 @@ class Actor:
         """Final posed state at t (springs + layers + pivot + ground contact): loc, yaw (rad), joint eulers."""
         p = self.sample(t)
         eul = joint_eulers(p)
+        s = self.scale_at(t)
         x, y = p["root.x"], p["root.y"]
+        path = self.path_at(t)
+        if path:
+            x, y = path[0], path[1]
+            p["root.yaw"] = path[3]
         pv = p.get("root.pivot", 0.0)
         if pv:
             # rotate the torso about a point below its centre (hips/feet) instead of its centre: shift the root
             # so that point stays where it was (horizontal only; height is handled by ground contact)
             T = _euler(eul["Torso"])
             hx, hy, _ = _mv(T, (0, 0, self.pivot_z))
-            dx, dy = -hx * pv, -hy * pv
+            dx, dy = -hx * pv * s, -hy * pv * s
             yw = math.radians(p["root.yaw"])
             x += dx * math.cos(yw) - dy * math.sin(yw)
             y += dx * math.sin(yw) + dy * math.cos(yw)
@@ -344,13 +349,17 @@ class Actor:
         g = max(0.0, min(1.0, p["root.ground"]))
         if g > 0:
             z = z - g * lowest_point(eul)
-        return dict(loc=(x, y, z), yaw=math.radians(p["root.yaw"]), eul=eul, pose=p)
+        z = z * s + (path[2] if path else 0.0)
+        return dict(loc=(x, y, z), scale=s, yaw=math.radians(p["root.yaw"]), eul=eul, pose=p)
 
     def bounds(self, t, hair=0.6):
         """World-space box of the posed body at t: dict(min=(x,y,z), max=(x,y,z), head=(x,y,z) head centre,
         top=z of the head top incl. a hair/hat allowance). For camera framing of sitting/lying/jumping bodies."""
         w = self.world(t)
         pts, head = body_points(w["eul"])
+        k = w["scale"]
+        if k != 1.0:
+            pts, head = [tuple(v * k for v in q) for q in pts], tuple(v * k for v in head)
         yw = w["yaw"]
         c, s_ = math.cos(yw), math.sin(yw)
         lx, ly, lz = w["loc"]
@@ -359,13 +368,40 @@ class Actor:
         hw = (lx + hx * c - hy * s_, ly + hx * s_ + hy * c, lz + hz)
         mn = tuple(min(q[i] for q in wp) for i in range(3))
         mx = tuple(max(q[i] for q in wp) for i in range(3))
-        return dict(min=mn, max=mx, head=hw, top=max(mx[2], hw[2] + 0.6 + hair))
+        return dict(min=mn, max=mx, head=hw, top=max(mx[2], hw[2] + (0.6 + hair) * k))
 
     def event(self, t, name, **data):
         """Record a key moment of a move (e.g. "land", "impact", "contact", "sit", "stop") so cameras and
         effects can hook onto it: Scene.events("land")."""
         data.update(t=t, name=name, actor=self.name)
         self.events.append(data)
+
+    # ---- size: a.scale_keys [(t, size, dur)], 1.0 = normal (plan_story "scale" / "sizes")
+    def scale_at(self, t):
+        g = 1.0
+        for (t0, val, dur) in getattr(self, "scale_keys", None) or ():
+            if t >= t0 + dur:
+                g = val
+            elif t > t0:                              # quick change with a springy overshoot
+                u = (t - t0) / dur
+                e = 1 - (1 - u) ** 3 + 0.35 * math.sin(math.pi * u) * u
+                g = max(0.02, g + (val - g) * e)
+                break
+            else:
+                break
+        return g
+
+    # ---- hand-placed motion: a.path_keys [(t, x, y, z, yaw)] = where the feet are (climbing, standing on things)
+    def path_at(self, t):
+        ks = getattr(self, "path_keys", None)
+        if not ks or t < ks[0][0] - 1e-6:
+            return None
+        if t >= ks[-1][0]:
+            return ks[-1][1:]
+        for a, b in zip(ks, ks[1:]):
+            if a[0] <= t <= b[0]:
+                u = (t - a[0]) / max(1e-6, b[0] - a[0])
+                return tuple(p + (q - p) * u for p, q in zip(a[1:], b[1:]))
 
     def face_at(self, t):
         cur = None
@@ -654,6 +690,10 @@ class Scene:
                     loc=(x, y, z), yaw=w["yaw"],
                     joints={k: [round(x, 5) for x in v] for k, v in eul.items()},
                     face=a.face_at(t), vis=a.visible_at(t))
+                if getattr(a, "sink_keys", None) is not None:         # may stand in a hole in the floor
+                    fr["actors"][a.name]["pit"] = True
+                if getattr(a, "scale_keys", None):
+                    fr["actors"][a.name]["scale"] = round(w["scale"], 5)
                 if getattr(a, "girth_keys", None):                    # belly size 0..1 (plan_story sink/girth)
                     g = 0.0
                     for (t0, val, dur) in sorted(a.girth_keys):

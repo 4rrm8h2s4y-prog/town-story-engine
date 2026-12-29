@@ -7,6 +7,7 @@ Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size 
   cootie      the small cootie bug that spreads it (green, big eyes); scale 0.3-0.5 for swarms
   queen       the Cootie Queen: crowned, angry face, purple-spotted, big wings; use scale 3.5-4.5
   dog         a friendly brown dog with floppy ears and a red collar (scale 0.8)
+  chicken     a white hen with a red comb and big round eyes ("chicken:angry" = angry eyebrows); ~3.6 studs tall
   gatekeeper  the maze's stone giant ("gatekeeper[:reach|:wide][:red]"); use scale 3.5-4.5
 
 Wing pivots are empties named "bugwing_L/R"; sets.prop() keyframes their flap along the prop's path.
@@ -16,7 +17,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "chicken")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -194,6 +195,25 @@ def gatekeeper(k, pose="down", red=False):
             piv.rotation_euler = (math.radians(6), math.radians(sx * 6), 0)
 
 
+def chicken(k, angry=False):
+    white, red, org = "#fdfdf8", "#e3262e", "#f79a1c"
+    k.box((1.9, 2.3, 1.6), (0, -0.1, 1.75), white, bevel=0.3)                                 # body
+    k.box((1.3, 0.9, 1.3), (0, -1.35, 2.35), white, rot=(-28, 0, 0), bevel=0.25)               # tail
+    k.box((0.9, 0.7, 0.9), (0, -1.8, 2.95), "#e9e5da", rot=(-28, 0, 0), bevel=0.2)
+    k.box((1.05, 1.0, 1.9), (0, 0.85, 2.75), white, bevel=0.25)                                # neck + head
+    for (y, h) in ((1.15, 0.45), (0.8, 0.6), (0.45, 0.42)):                                    # comb
+        k.box((0.24, 0.32, h), (0, y, 3.65 + h / 2), red, bevel=0.08)
+    k.box((0.42, 0.6, 0.3), (0, 1.55, 2.98), org, bevel=0.08)                                  # beak
+    k.box((0.26, 0.2, 0.5), (0, 1.4, 2.55), red, bevel=0.08)                                   # wattle
+    _eyes(k, 0.36, 1.36, 3.3, r=0.23, angry=angry)
+    for sx in (-1, 1):
+        k.box((0.28, 1.5, 0.95), (sx * 1.02, -0.15, 1.85), "#efebe0", rot=(8, 0, 0), bevel=0.12)  # wings
+        k.box((0.2, 0.2, 1.0), (sx * 0.45, 0.05, 0.5), org, bevel=0.04)                        # legs
+        for a in (-28, 0, 28):
+            k.box((0.14, 0.6, 0.12), (sx * 0.45 + 0.2 * math.sin(math.radians(a)), 0.32, 0.06), org,
+                  rot=(0, 0, -a), bevel=0.03)
+
+
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
@@ -209,6 +229,8 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         queen(k)
     elif style == "dog":
         dog(k)
+    elif style == "chicken":
+        chicken(k, angry=(arg == "angry"))
     elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
         opts = arg.split(":") if arg else []
         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)

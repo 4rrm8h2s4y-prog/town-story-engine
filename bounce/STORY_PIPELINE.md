@@ -367,6 +367,29 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
 - **Cast**: `gary` (long grey beard) and `pizza_guy` (red cap, beard).
 - **Test**: `python bounce/run.py bounce/scenes/gktest.py ...` renders the Gatekeeper.
 
+### Secrets kit: people who shrink and grow (2026-12-29)
+
+- `"sizes": {"mayor": 0.13, "grandma": 1.7}` in a beat = how big everyone is when it starts (1 = normal, 5 studs).
+  Verb `scale` (`to`, `dur`, `"sfx": false`) springs to a new size. Framing, overlaps and held items follow.
+- `path` `{"keys": [[at, x, y, z, yaw], ...]}` moves a body anywhere, also up (standing on a podium, a shoulder);
+  `plunge` = the same, for falling in. Add `climb` (hand over hand) or `dash` (running) on top for the limbs.
+- `laugh`, `sob` (shaking shoulders), `wear` (`"item": "bad_hair"`), `"pre": true` on any action = already done when
+  the beat opens (sitting in the chair).
+- Tall or empty frames: `"frames": [{"name": "f", "pos", "size"}]` + `"on": ["prop:f"], "size": 0.6` (span of the
+  frame height). `"size": "group"` only looks at the width.
+- `"slow": true` on a beat allows one shot longer than 3 s. plan.json `"end": {"music_stop": [beat, "w0-0.15"],
+  "black": [beat, "w1+2.8"]}` silences the music and cuts to black.
+- Sets: `town_square`, `grandma_yard` (roof bursts at (0, -14.5)), `grandma_room`, `basement_hall` (look `spooky`).
+  Props: ladder dentist_chair tooth cupcake vase vase_cheese vase_broken cheese podium bad_hair basement_door
+  roof_chunk lunch. Creature: `chicken` / `chicken:angry`.
+- Voice: `audio_tools/cast_voice.py` (used when settings voice has `play_speed`): narrator sped up with the pitch,
+  characters with their own voice. `<clip>/voice_plan.json`: `speakers` [[character, "exact line"]], `pauses`
+  [["first words", seconds]], `tail`.
+- Music: `settings.json` `"music"` = one track for every video (`assets/music/sneaky_town.flac`, made by
+  `audio_tools/make_music.py`). A clip's own `audio/music.*` still wins.
+- `python bounce/tools/stills.py bounce/clips/<name> [beats]`: two small stills per shot on one sheet. Use it before
+  the preview: it finds bad framing in a fraction of the time.
+
 ## 4. Render
 
 ```

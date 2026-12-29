@@ -145,9 +145,9 @@ def _shot_problems(S, t, cam, subj, others):
         out.append("EDGE: %s's head is at the frame edge" % subj.name)
     zlo = max(b["min"][2], 0.0)
     span = b["top"] - zlo
-    lying = (b["max"][2] - b["min"][2]) < 3.0 and b["min"][2] > -0.3
+    lying = (b["max"][2] - b["min"][2]) < 3.0 * subj.scale_at(t) and b["min"][2] > -0.3
     frac = span / (depth * 2 * th)
-    if b["top"] < 0.3:                       # gone under the floor on purpose: nothing to judge
+    if b["top"] < 0.3 * min(1.0, subj.scale_at(t)):                       # gone under the floor on purpose: nothing to judge
         return out
     if frac < 0.12 and not lying:
         out.append("TINY: %s fills %d%% of the frame height" % (subj.name, round(frac * 100)))

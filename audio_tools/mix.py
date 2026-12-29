@@ -43,6 +43,15 @@ def bed(d):  # 112 bpm, C major I-V-vi-IV, marimba plucks + soft bass + shaker. 
     return out[:int(d * SR)]
 vo = load('audio/vo.wav'); n = int(float(sys.argv[1]) * SR) if len(sys.argv) > 1 else len(vo) + int(0.35 * SR); pad = lambda x: np.pad(x, (0, max(0, n - len(x))))[:n]; vo = pad(vo)
 mfile = next((f for f in sorted(glob.glob('audio/music.*'))), None)
+if mfile is None:                          # settings.json "music": the same track in every video
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import settings
+        m_ = settings.load().get("music") or ""
+        m_ = m_ if os.path.isabs(m_) else os.path.join(settings.ROOT, m_)
+        mfile = m_ if os.path.isfile(m_) else None
+    except Exception as e_:
+        print("music setting not used:", e_)
 music = pad(np.tile(load(mfile), 1 + n // max(1, len(load(mfile))))) if mfile else bed(n / SR)
 # ---- sound effects: assets/sfx samples first (name_0..k.wav random variant, or name.wav), synth SFX as fallback
 LIB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "sfx")
@@ -92,6 +101,9 @@ for t0, t1, name, db in (json.load(open('amb.json')) if os.path.exists('amb.json
 # duck the music under the voice; level relative to the voice (MUSIC_DB under, default 22)
 e = smooth(np.abs(vo), int(0.12 * SR)); duck = 1 - 0.45 * np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
 music *= 10 ** ((vr - float(os.environ.get("MUSIC_DB", 22)) - rms(music)) / 20); music *= duck
+STOP = float(os.environ.get("MUSIC_STOP") or 0)                                  # silence the music from here on
+if STOP > 0:
+    i_, f_ = int(STOP * SR), int(0.25 * SR); music[max(0, i_ - f_):i_] *= np.linspace(1, 0, f_)[-max(0, min(f_, i_)):]; music[i_:] = 0
 mix = vo + music + sfx + amb; fade = int(0.05 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
 save('audio/mix.wav', mix * 0.8)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/mix.wav', '-af', 'acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-14:TP=-1:LRA=5', '-ar', '48000', '-ac', '2', 'audio/final_audio.wav'], check=True)

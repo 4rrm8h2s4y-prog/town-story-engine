@@ -203,7 +203,8 @@
     "set:bedroom",
     "set:maze_deadend",
     "set:maze_exit",
-    "prop:door_leaf"
+    "prop:door_leaf",
+    "prop:basement_door"
    ]
   },
   {
@@ -545,7 +546,8 @@
     "verb:fall",
     "verb:drop",
     "verb:fall_back",
-    "verb:sink"
+    "verb:sink",
+    "verb:plunge"
    ]
   },
   {
@@ -994,6 +996,92 @@
     "verb:rock_race",
     "verb:run",
     "prop:finish_ribbon"
+   ]
+  },
+  {
+   "words": [
+    "cupcake",
+    "cupcakes"
+   ],
+   "need": [
+    "prop:cupcake"
+   ]
+  },
+  {
+   "words": [
+    "vase",
+    "vases"
+   ],
+   "need": [
+    "prop:vase",
+    "prop:vase_broken",
+    "prop:vase_cheese",
+    "prop:cheese vase",
+    "verb:pose",
+    "held:vase_cheese"
+   ]
+  },
+  {
+   "words": [
+    "cheese"
+   ],
+   "need": [
+    "prop:vase_cheese",
+    "held:cheese"
+   ]
+  },
+  {
+   "words": [
+    "ladder"
+   ],
+   "need": [
+    "prop:ladder"
+   ]
+  },
+  {
+   "words": [
+    "chicken",
+    "chickens"
+   ],
+   "need": [
+    "creature:chicken"
+   ]
+  },
+  {
+   "words": [
+    "smaller",
+    "shrank",
+    "shrink"
+   ],
+   "need": [
+    "verb:scale"
+   ]
+  },
+  {
+   "words": [
+    "grew"
+   ],
+   "need": [
+    "verb:scale"
+   ]
+  },
+  {
+   "words": [
+    "climbed",
+    "climb"
+   ],
+   "need": [
+    "verb:climb"
+   ]
+  },
+  {
+   "words": [
+    "snacks",
+    "snack"
+   ],
+   "need": [
+    "verb:eat",
+    "held:cookie"
    ]
   }
  ]

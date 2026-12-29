@@ -71,6 +71,19 @@ PROPS = {
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
+    # secrets, the shrinking town (2026-12)
+    "ladder":       dict(size=(1.8, 2.2, 4.7)),
+    "dentist_chair": dict(size=(2.6, 3.8, 4.6)),
+    "tooth":        dict(size=(2.2, 1.6, 5.4)),
+    "cupcake":      dict(size=(4.1, 4.1, 3.3)),
+    "vase":         dict(size=(1.9, 1.9, 2.2)),
+    "vase_cheese":  dict(size=(1.9, 1.9, 2.4), hand=True),
+    "vase_broken":  dict(size=(3.2, 3.2, 0.8)),
+    "cheese":       dict(size=(1.15, 0.7, 0.62), hand=True),
+    "podium":       dict(size=(3.0, 2.0, 3.6)),
+    "basement_door": dict(size=(4.0, 0.5, 7.4)),
+    "roof_chunk":   dict(size=(2.2, 1.6, 0.8)),
+    "lunch":        dict(size=(2.4, 1.6, 0.95)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -80,6 +93,7 @@ SURFACES = {
     "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
     "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
     "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
+    "grandma_room": {"vase_table": (-1.6, -5.6, 1.6, -3.0, 2.75)},
 }
 
 
@@ -90,6 +104,7 @@ SEATS = {
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
     "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
+    "doctor_office": {"dentist_chair": (0.0, -0.6, 0.0, 1.7)},
 }
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 

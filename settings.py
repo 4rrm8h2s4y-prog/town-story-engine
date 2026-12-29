@@ -15,7 +15,13 @@ KEYS = os.path.join(ROOT, "keys.env")
 
 DEFAULTS = {
     "voice": {"provider": "edge", "speed": 1.1,
-              "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
+              "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ",
+              # narration style: played 1.3x faster with the pitch going up, long pauses cut (audio_tools/cast_voice.py)
+              "play_speed": 1.3, "pitch_up": True, "max_pause": 0.14,
+              "characters": {"grandma": {"voice": "en-US-MichelleNeural", "rate": "-4%", "pitch": "-22Hz",
+                                         "play_speed": 1.18, "pitch_up": False}}},
+    "captions": {"size": 46, "position": 0.555},     # letter height (px at 540 wide), baseline (fraction from the top)
+    "music": "assets/music/sneaky_town.flac",        # background music for every video ("" = simple built-in bed)
     "blender": "",
     "render_jobs": 3,
 }
