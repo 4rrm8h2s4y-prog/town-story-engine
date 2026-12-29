@@ -5,7 +5,9 @@
 # Uses its own branch "video-upload" without history; the main branch is never touched.
 set -e
 cd "$(dirname "$0")/.."
-if [ "$1" = "--remove" ]; then git push -q origin --delete video-upload && echo REMOVED; exit; fi
+if [ "$1" = "--remove" ]; then   # cloud sessions may not delete branches, so the video is replaced by an empty branch
+  C=$(git commit-tree "$(git mktree </dev/null)" -m "Empty"); git push -q -f origin "$C:refs/heads/video-upload" && echo REMOVED; exit
+fi
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 ffmpeg -v error -y -i "$1" -c:v libx264 -pix_fmt yuv420p -b:v 9M -maxrate 12M -bufsize 18M -c:a copy -movflags +faststart "$T/video.mp4"
 [ "$(stat -c %s "$T/video.mp4")" -lt 95000000 ] || { echo "video is too big for GitHub (95 MB)"; exit 1; }
