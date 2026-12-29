@@ -50,8 +50,14 @@ Check that `out.mp4` is 1080x1920, has sound and is 30-60 seconds long.
 
 ## 6. Hand it over
 1. Add the video to `my-videos/used.json` (date, format, title, idea). Commit only that file and push it to `main`.
-   If pushing is not possible, say so and go on. Never commit videos, keys or settings.
+   If pushing is not possible, say so and go on. Never commit videos (except through `cloud/share.sh`), keys or settings.
 2. Send `out.mp4` to the owner, named after the title, with: title (at most 60 characters), description with 3 hashtags,
    and for a fact video the two source links.
 3. Say in one line that nobody has listened to the sound yet: the owner should watch it once before it goes public.
-4. **Upload:** only if a YouTube upload tool is connected and the task's own text asks for it. Otherwise do not upload.
+4. **Upload to YouTube** with the Zapier connector, only if the task's own text asks for it:
+   - `bash cloud/share.sh bounce/clips/<name>/out.mp4` prints a temporary `URL=...`
+   - Check with `find_channel` (empty params) that the connected channel is **Tiny Town Tales**. If not, do not upload.
+   - Run `upload_video` (app `YouTubeV4CLIAPI`) once with title, description, video = that URL, default_language `en`, and
+     the privacy_status, made_for_kids and notify_subscribers values from the task text.
+   - Never repeat an upload that may have worked: look with `find_channel` (videoCount) or in the result first.
+   - `bash cloud/share.sh --remove` afterwards, also when the upload failed. Give the owner the YouTube link.
