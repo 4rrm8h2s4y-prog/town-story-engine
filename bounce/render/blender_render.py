@@ -89,6 +89,7 @@ scene.view_settings.exposure = 0.0
 scene.render.use_motion_blur = BLUR > 0
 if BLUR > 0:
     scene.render.motion_blur_shutter = BLUR
+    scene.render.motion_blur_position = "START"      # blur only looks forward: a new shot never shows the old one
     try:
         ee.motion_blur_steps = 2
     except Exception:
@@ -626,6 +627,14 @@ for _fi, _fr in enumerate(frames):
 bpy.app.handlers.frame_change_pre.append(_apply_frame)
 
 # linear interpolation between the per-frame keys (motion blur samples between frames)
+LAST_OF_SHOT = {i + 1 for i in range(len(frames) - 1) if frames[i].get("cut", 0) != frames[i + 1].get("cut", 0)}
+
+
+def _key_mode(ob, kp):
+    """The camera stands still between the last frame of a shot and the cut (else blur mixes the two pictures)."""
+    return "CONSTANT" if ob in (cam, cam.data) and int(round(kp.co[0])) in LAST_OF_SHOT else "LINEAR"
+
+
 for ob in list(bpy.data.objects) + [cam.data]:
     ad = getattr(ob, "animation_data", None)
     if ad and ad.action:
@@ -634,7 +643,7 @@ for ob in list(bpy.data.objects) + [cam.data]:
                 if fc.data_path == "hide_render":
                     continue
                 for kp in fc.keyframe_points:
-                    kp.interpolation = "LINEAR"
+                    kp.interpolation = _key_mode(ob, kp)
         except AttributeError:  # Blender 5 layered actions
             for layer in ad.action.layers:
                 for strip in layer.strips:
@@ -645,7 +654,7 @@ for ob in list(bpy.data.objects) + [cam.data]:
                                     kp.interpolation = "CONSTANT"
                                 continue
                             for kp in fc.keyframe_points:
-                                kp.interpolation = "LINEAR"
+                                kp.interpolation = _key_mode(ob, kp)
 
 os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")

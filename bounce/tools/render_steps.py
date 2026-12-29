@@ -3,7 +3,7 @@ that are already there are kept. First every 2nd picture of the whole video (tha
 then the ones in between.
 
     python bounce/tools/render_steps.py <clip_dir> [--res 1080x1920] [--samples 4] [--jobs 2] [--pass 1|2|12]
-           [--segs 3,7] [--redo]     --redo: these segments changed, draw them again
+           [--segs 3,7] [--redo]     changed scenes are noticed by themselves; --redo draws everything again
 Then: python bounce/tools/story_render.py <clip_dir> --only-post
 """
 import argparse
@@ -31,11 +31,27 @@ ap.add_argument("--jobs", type=int, default=2)
 ap.add_argument("--pass", dest="passes", default="12")
 ap.add_argument("--segs")
 ap.add_argument("--redo", action="store_true")
+ap.add_argument("--plan-only", action="store_true", help="only work out what has to be drawn")
 a = ap.parse_args()
 clip = os.path.abspath(a.clip)
 FPS, segs, frames_of, build = plan_story.load(clip)
 want = [int(v) for v in a.segs.split(",")] if a.segs else list(range(len(segs)))
 count = {}
+
+
+def changed(old, new):
+    """Frame numbers whose picture changed between two bakes (None = everything: the set or a prop changed)."""
+    def rest(d):
+        d = {k: v for k, v in d.items() if k != "frames"}
+        d["effects"] = [e for e in d.get("effects", []) if e.get("kind") != "sfx"]
+        return json.dumps(d, sort_keys=True)
+    if rest(old) != rest(new):
+        return None
+    of, nf = old["frames"], new["frames"]
+    diff = {k for k in range(max(len(of), len(nf))) if k >= len(of) or k >= len(nf) or of[k] != nf[k]}
+    return sorted({j + 1 for k in diff for j in (k - 1, k) if j >= 0})       # blur looks one frame ahead
+
+
 for i in want:
     d = os.path.join(clip, "segs", str(i))
     os.makedirs(os.path.join(d, "frames"), exist_ok=True)
@@ -48,8 +64,20 @@ for i in want:
         for f in glob.glob(os.path.join(d, "frames", "*.png")):
             os.remove(f)
         open(tag, "w").write(a.res)
+    elif os.path.exists(old):
+        ch = changed(json.load(open(old)), json.load(open(new)))
+        fs = glob.glob(os.path.join(d, "frames", "*.png"))
+        rm = [f for f in fs if ch is None or int(os.path.basename(f)[:4]) in ch]
+        for f in rm:
+            os.remove(f)
+        if rm:
+            print("segment %d changed: %d pictures to draw again" % (i, len(rm)), flush=True)
     os.replace(new, old)
     count[i] = len(data["frames"])
+
+
+if a.plan_only:
+    sys.exit(0)
 
 
 def good(f):

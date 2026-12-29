@@ -23,6 +23,9 @@ ROOT = os.path.dirname(B)
 sys.path.insert(0, HERE)
 import post  # noqa: E402
 
+sys.path.insert(0, ROOT)
+import settings  # noqa: E402
+
 ap = argparse.ArgumentParser()
 ap.add_argument("clip")
 ap.add_argument("--res", default="540x960")
@@ -33,7 +36,7 @@ ap.add_argument("--only-post", action="store_true")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
 ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
-ap.add_argument("--music-db", default="21", help="music bed level under the voice, dB")
+ap.add_argument("--music-db", default=None, help="music level under the voice, dB (default: settings.json music_db)")
 args = ap.parse_args()
 clip = os.path.abspath(args.clip)
 
@@ -139,7 +142,7 @@ if end.get("black"):
 
 # ------------------------------------------------------------------ 4. audio + encode
 subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "mix.py"), "%.3f" % tm["duration"]], cwd=clip,
-               check=True, env=dict(os.environ, MUSIC_DB=args.music_db, MUSIC_STOP="%.3f" % end.get("music_stop", 0)))
+               check=True, env=dict(os.environ, MUSIC_DB=str(args.music_db or settings.load().get("music_db", 21)), MUSIC_STOP="%.3f" % end.get("music_stop", 0)))
 post.sheet(fdir, clip, FPS, per=FPS * 3, cols=8, w=120)
 silent = os.path.join(clip, "silent.mp4")
 post.encode(fdir, silent, FPS)
