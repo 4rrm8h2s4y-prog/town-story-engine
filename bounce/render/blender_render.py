@@ -76,6 +76,15 @@ for attr, val in (("use_shadows", True), ("use_raytracing", final), ("shadow_ray
         setattr(ee, attr, val)
     except Exception:
         pass
+if os.environ.get("TOWN_CLOUD"):      # no graphics card (cloud session): drop the slow extras, keep the look
+    for attr, val in (("use_fast_gi", False), ("use_raytracing", False), ("shadow_ray_count", 1), ("shadow_step_count", 2),
+                      ("shadow_resolution_scale", 0.25), ("use_volumetric_shadows", False)):
+        try:
+            setattr(ee, attr, val)
+        except Exception:
+            pass
+    if DOF == 0:
+        DOF = -1.0
 try:
     ee.ray_tracing_options.resolution_scale = "2"
 except Exception:

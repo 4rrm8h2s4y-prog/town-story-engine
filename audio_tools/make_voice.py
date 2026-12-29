@@ -97,6 +97,20 @@ def elevenlabs(text, voice, speed, out_dir):
     return path
 
 
+def pitch_up(path, factor):
+    """Play the voice faster AND higher (like a sped-up recording): the sound of the "In this town" videos."""
+    if factor <= 1.001:
+        return path
+    import subprocess
+    out = os.path.splitext(path)[0] + "_fast.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-af", "aresample=48000,asetrate=%d,aresample=48000"
+                    % round(48000 * factor), "-ac", "1", out], check=True)
+    os.remove(path)
+    final = os.path.join(os.path.dirname(path), "vo_raw.wav")
+    os.replace(out, final)
+    return final
+
+
 PROVIDERS = dict(edge=edge, kokoro=kokoro, elevenlabs=elevenlabs)
 
 
@@ -116,6 +130,7 @@ def make(clip, provider=None, voice=None, speed=None):
         v = (v or DEFAULT_VOICE[p]).split(" ")[0]
         try:
             path = PROVIDERS[p](text, v, speed, out_dir)
+            path = pitch_up(path, float(cfg.get("pitch_up", 1.0)))
             print("voice made with %s (%s) -> %s" % (p, v, path))
             return path
         except Exception as e:  # noqa: BLE001  (try the next free one)

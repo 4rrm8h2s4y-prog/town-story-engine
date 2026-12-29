@@ -28,6 +28,11 @@ Most people using this folder are beginners: often young, often new to coding an
 
 If `settings.json` does not exist yet, the user has not been set up: start with the `setup` skill before anything else.
 
+## Cloud sessions and the daily video
+
+In a cloud session (Linux, no graphics card) follow **DAILY.md**: `cloud/setup.sh`, `cloud/env.sh` and `cloud/render.py`
+replace the normal setup, preview and final steps.
+
 ## The commands (you run these)
 
 ```

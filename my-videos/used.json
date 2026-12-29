@@ -1,0 +1,11 @@
+{
+  "note": "Every finished video goes here, newest last. Never reuse an idea. Formats rotate: town, fact, legend.",
+  "videos": [
+    {"date": "2026-12-29", "format": "town", "title": "Secrets", "idea": "every secret you keep makes you smaller"}
+  ],
+  "taken_by_others": [
+    "saying your name makes you fall over", "every lie makes you grow or shrink something", "the town digs up houses",
+    "one golden needle in a haystack", "born with a set number of words", "nobody may stop walking",
+    "why trains carry sand", "the locksmith who is too fast"
+  ]
+}

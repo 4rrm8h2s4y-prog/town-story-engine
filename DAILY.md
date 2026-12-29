@@ -1,0 +1,52 @@
+# One new video, start to finish (cloud session)
+
+For the channel **Tiny Town Tales** (@thetinytowntales). The owner is not watching: make every choice yourself and do
+not ask questions. Talk to the owner in **simple German**; everything in the video is **English**. This file replaces
+"show the user and wait for a yes" in the skills. Everything else in CLAUDE.md and the skills applies.
+
+## 1. Set up (about 3 minutes)
+```
+bash cloud/setup.sh && source cloud/env.sh
+```
+Run `source cloud/env.sh` again in every new shell. Always work from the project folder.
+
+## 2. Pick format and idea
+Read `my-videos/used.json` and `my-notes/what-works.md`. Take the format after the last one: town -> fact -> legend -> town.
+
+- **town**: "In this town, <strange rule + what happens if you break it>." Use the `town-story-scripts` skill.
+- **fact**: a surprising, true "why" question told as a funny story in the same town. Somebody does something that looks
+  stupid, everybody laughs, a problem comes, the stupid idea saves the day, one sentence gives the real reason with an
+  everyday comparison. The people are invented, the fact is true: check it with two reliable sources and keep the links.
+- **legend**: a dramatic rise, fall and choice in the world of sport, music or adventure, told by an **invented** person
+  ("In this town, football is in your blood..."). No real people, clubs, logos or records.
+
+Think of 10 ideas, drop the first 5, score the rest, take the best one that is not in `used.json`. Never copy a script,
+character or line from another video. Kid-safe. Jokes come from what people do, never from where they are from.
+
+## 3. Script: 35-45 seconds, 150-190 words, 20-26 short sentences
+Shorter than the skill suggests on purpose: drawing takes 45-60 minutes here. Only use places, props and actions the
+engine already has (`bounce/STORY_PIPELINE.md`).
+
+## 4. Build
+```
+python make_video.py new <name> --text "<script>"
+# write bounce/clips/<name>/plan.json  (format: top of bounce/tools/plan_story.py, example: examples/demo/plan.json)
+python make_video.py voice <name> --target 45
+python make_video.py check <name>             # repeat until 0 problem(s)
+python cloud/render.py <name> --stills        # then LOOK at bounce/clips/<name>/stills.jpg and fix what is wrong
+python cloud/render.py <name>                 # run again until it says DONE (10 minute command timeout)
+```
+Do not use `preview` or `final`: they are far too slow without a graphics card.
+Voice, music and captions stay as they are in `cloud/settings.json`, so every video sounds the same.
+
+## 5. Look at the result
+Look at `sheet_*.jpg` in the clip folder. Fix a bad beat in plan.json, then `python cloud/render.py <name> --redo <beat>`.
+Check that `out.mp4` is 1080x1920, has sound and is 30-60 seconds long.
+
+## 6. Hand it over
+1. Add the video to `my-videos/used.json` (date, format, title, idea). Commit only that file and push it to `main`.
+   If pushing is not possible, say so and go on. Never commit videos, keys or settings.
+2. Send `out.mp4` to the owner, named after the title, with: title (at most 60 characters), description with 3 hashtags,
+   and for a fact video the two source links.
+3. Say in one line that nobody has listened to the sound yet: the owner should watch it once before it goes public.
+4. **Upload:** only if a YouTube upload tool is connected and the task's own text asks for it. Otherwise do not upload.

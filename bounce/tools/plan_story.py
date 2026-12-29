@@ -56,7 +56,7 @@ import propinfo  # noqa: E402
 import use as U  # noqa: E402
 
 F = anim.F30
-FPS = 24
+FPS = int(os.environ.get("TOWN_FPS", "24"))   # cloud/render.py draws 12 pictures a second (no graphics card)
 AUTO = [("medium", "chest", 20), ("wide", "chest", -35), ("close", "chest", 10), ("medium", "high", 55),
         ("medium", "ground", -50), ("wide", "high", 120), ("close", "chest", -25)]
 

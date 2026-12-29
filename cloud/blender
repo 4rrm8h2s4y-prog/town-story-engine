@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Stand-in for the `blender` program, built on the official `bpy` package from PyPI (needs Python 3.13).
+
+Cloud sessions can always reach PyPI, but not always download.blender.org. Supports the two calls the engine makes:
+    blender -b --python SCRIPT -- ARGS...      blender -b --factory-startup --python-expr CODE
+"""
+import os
+import runpy
+import sys
+
+here = os.path.dirname(os.path.abspath(__file__))
+py = os.environ.get("TOWN_PY") or os.path.expanduser("~/town-venv/bin/python")
+if os.path.isfile(py) and sys.prefix == sys.base_prefix and not os.environ.get("_TOWN_SHIM"):
+    os.environ["_TOWN_SHIM"] = "1"
+    os.execv(py, [py, os.path.abspath(__file__)] + sys.argv[1:])
+
+import bpy  # noqa: E402
+
+args = sys.argv[1:]
+if "--python-expr" in args:
+    exec(args[args.index("--python-expr") + 1])
+elif "--python" in args:
+    script = args[args.index("--python") + 1]
+    sys.argv = ["blender"] + args
+    sys.path.insert(0, os.path.dirname(os.path.abspath(script)))
+    runpy.run_path(script, run_name="__main__")
+else:
+    print("Blender", bpy.app.version_string)
+sys.stdout.flush()
+os._exit(0)          # bpy can crash while shutting down after the work is finished
