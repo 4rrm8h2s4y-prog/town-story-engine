@@ -21,8 +21,8 @@
   "blender": "",
   "render_jobs": 3,
   "captions": {
-    "size": 46,
-    "position": 0.555
+    "size": 58,
+    "position": 0.62
   },
   "music": "assets/music/sneaky_town.flac",
   "music_db": 14

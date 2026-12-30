@@ -949,7 +949,8 @@ def build_beat(plan, i):
                            az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                            follow=sh.get("follow", False), world_az=sh.get("world_az", False))
             if "kick" in sh:
-                C.kick(c, at(sh["kick"]))
+                for q in sh["kick"] if isinstance(sh["kick"], list) else [sh["kick"]]:
+                    C.kick(c, at(q))
             if "punch" in sh:
                 C.punch(c, at(sh["punch"]), sh.get("punch_amount", 0.13))
     else:

@@ -92,7 +92,7 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 LOOKS["spooky"] = dict(        # a dark, quiet house at night: cold blue, one weak lamp
-    exposure=0.0, sat=0.95, contrast=0.08, lift=(0.0, 0.0, 0.004),
+    exposure=-0.45, sat=0.95, contrast=0.08, lift=(0.0, 0.0, 0.004),
     bloom=0.5, bloom_threshold=0.8, bloom_size=0.6, haze=None,
     dof=((16.0, 0.5), (10.0, 2.0), (5.5, 4.0)),
     sun=dict(energy=0.0, elev=40.0, az=40.0, color="#9fb4ff", angle=4.0, shadow=False),

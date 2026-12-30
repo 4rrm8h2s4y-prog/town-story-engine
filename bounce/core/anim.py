@@ -394,8 +394,10 @@ class Actor:
     # ---- hand-placed motion: a.path_keys [(t, x, y, z, yaw)] = where the feet are (climbing, standing on things)
     def path_at(self, t):
         ks = getattr(self, "path_keys", None)
-        if not ks or t < ks[0][0] - 1e-6:
+        if not ks:
             return None
+        if t < ks[0][0]:                        # a path that starts with the scene counts from the first picture
+            return ks[0][1:] if ks[0][0] < 0.06 else None
         if t >= ks[-1][0]:
             return ks[-1][1:]
         for a, b in zip(ks, ks[1:]):

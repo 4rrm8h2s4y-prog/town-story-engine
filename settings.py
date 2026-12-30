@@ -20,7 +20,7 @@ DEFAULTS = {
               "play_speed": 1.3, "pitch_up": True, "max_pause": 0.14,
               "characters": {"grandma": {"voice": "en-US-MichelleNeural", "rate": "-4%", "pitch": "-22Hz",
                                          "play_speed": 1.18, "pitch_up": False}}},
-    "captions": {"size": 46, "position": 0.555},     # letter height (px at 540 wide), baseline (fraction from the top)
+    "captions": {"size": 58, "position": 0.62},     # letter height (px at 540 wide), baseline (fraction from the top)
     "music_db": 14,                              # how far the music sits under the voice (smaller = louder)
     "music": "assets/music/sneaky_town.flac",        # background music for every video ("" = simple built-in bed)
     "blender": "",
