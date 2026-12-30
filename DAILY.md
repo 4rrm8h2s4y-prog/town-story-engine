@@ -32,14 +32,15 @@ Think of 10 ideas, drop the first 5, score the rest, take the best one that is n
 character or line from another video. Kid-safe. Jokes come from what people do, never from where they are from.
 
 ## 3. Script: 35-45 seconds, 150-190 words, 20-26 short sentences
-Shorter than the skill suggests on purpose: drawing takes 45-60 minutes here. Only use places, props and actions the
+Shorter than the skill suggests on purpose: drawing takes 45-60 minutes here. The owner wants a fast pace, so that nobody skips:
+no filler words, no slow start, a cut at least every 2 seconds, about 240 words a minute (`voice` prints words and seconds). Only use places, props and actions the
 engine already has (`bounce/STORY_PIPELINE.md`).
 
 ## 4. Build
 ```
 python make_video.py new <name> --text "<script>"
 # write bounce/clips/<name>/plan.json  (format: top of bounce/tools/plan_story.py, example: examples/demo/plan.json)
-python make_video.py voice <name> --target 45
+python make_video.py voice <name> --target 40
 python make_video.py check <name>             # repeat until 0 problem(s)
 python cloud/render.py <name> --stills        # then LOOK at bounce/clips/<name>/stills.jpg and fix what is wrong
 python cloud/render.py <name>                 # run again until it says DONE (10 minute command timeout)

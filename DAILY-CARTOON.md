@@ -24,11 +24,12 @@ certain, leave it out. Kid-safe: no blood, no injuries, nobody dies on screen. N
 Jokes come from what people do, never from where they are from.
 
 ## 3. Script
-45-70 seconds, 150-200 words, 10-12 lines, speed 1.1-1.18. The first sentence is already strange or wrong. Something goes wrong within
+40-55 seconds, 155-200 words, 10-12 lines, line speed 1.1-1.18 (`voice.py` adds the fast tempo by itself and must print 215-240 words
+a minute). The owner wants it **fast, so that nobody skips**: no filler words, no slow start, no pause except one before the final twist. The first sentence is already strange or wrong. Something goes wrong within
 5 seconds. Every line changes something. End with a surprise or a joke that makes people start the video again.
 
 ## 4. Pictures
-A new picture every 2-3 seconds (22-28 shots). Everything a line names is on screen, and numbers match what is drawn.
+A new picture every 1.5-2.5 seconds (22-28 shots), and the camera or something big moves in every one. Everything a line names is on screen, and numbers match what is drawn.
 **Never a plain area:** outdoors sky + ridges + meadow + something in the middle distance + grassFront from
 `/engine/scenery.js`; rooms get texture, shelves and things on the walls. New animals and scenery go into `scenery.js`, so the
 collection grows. People move and react in every shot (expression, pose, look, walk): nobody just stands there.
@@ -44,7 +45,7 @@ node cartoon/kit/tools/render.mjs export cartoon/pieces/<name> /tmp/raw.mp4 --wo
 python cartoon/sfx.py /tmp/raw.mp4 "/tmp/<name>.mp4" bang@12.3 ...                            # 2-6 fitting sounds
 ```
 LOOK at the sheet and fix everything that is cut off, covered, empty, too dark or unclear; draw the sheet again until it is good.
-The text check must PASS. After the export make a sheet from the finished file and look at it too: 1080x1920, sound, 40-75 s.
+The text check must PASS. After the export make a sheet from the finished file and look at it too: 1080x1920, sound, 38-60 s.
 Voice (`am_michael`) and captions stay the same in every video.
 
 ## 6. Hand it over

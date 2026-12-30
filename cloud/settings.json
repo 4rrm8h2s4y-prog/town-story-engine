@@ -1,7 +1,7 @@
 {
   "voice": {
     "provider": "kokoro",
-    "speed": 1.05,
+    "speed": 1.1,
     "pitch_up": 1.25,
     "kokoro_voice": "am_adam",
     "edge_voice": "en-US-ChristopherNeural",
