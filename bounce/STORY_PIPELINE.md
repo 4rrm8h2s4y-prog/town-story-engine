@@ -377,6 +377,8 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
   the beat opens (sitting in the chair).
 - Tall or empty frames: `"frames": [{"name": "f", "pos", "size"}]` + `"on": ["prop:f"], "size": 0.6` (span of the
   frame height). `"size": "group"` only looks at the width.
+- `"caption_y": 0.46` on a beat (or `[["w0", 0.68], ["w7", 0.46]]`) moves its captions so they never cover a face.
+  A shot's `"kick"` can be a list of times (three knocks).
 - `"slow": true` on a beat allows one shot longer than 3 s. plan.json `"end": {"music_stop": [beat, "w0-0.15"],
   "black": [beat, "w1+2.8"]}` silences the music and cuts to black.
 - Sets: `town_square`, `grandma_yard` (roof bursts at (0, -14.5)), `grandma_room`, `basement_hall` (look `spooky`).

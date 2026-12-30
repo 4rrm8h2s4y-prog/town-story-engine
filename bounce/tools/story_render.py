@@ -129,7 +129,11 @@ if plan_:                                      # beat "caption_y": 0.46 = other 
         if "caption_y" in b_:
             for c_ in caps:
                 if s0_ - 0.03 <= c_[0] < s1_ - 0.03:
-                    c_[3] = "word@%s" % b_["caption_y"]
+                    ys = b_["caption_y"]                # or [["w0", 0.68], ["w7", 0.46]]: changes with the shots
+                    if isinstance(ys, list):
+                        import plan_story
+                        ys = [y for w_, y in ys if plan_story._at(b_, w_, b_["_t0"]) + b_["_t0"] <= c_[0] + 0.03][-1]
+                    c_[3] = "word@%s" % ys
 if caps:                                       # the last word does not hang on the screen for ever
     caps[-1][1] = min(caps[-1][1], times[-1][1] + 0.35)
 for k in range(1, len(caps)):                  # very short words ("I") stay long enough to be read
