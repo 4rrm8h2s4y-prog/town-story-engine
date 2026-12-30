@@ -1,0 +1,12 @@
+{
+  "voice": {
+    "provider": "kokoro",
+    "speed": 1.05,
+    "pitch_up": 1.25,
+    "kokoro_voice": "am_adam",
+    "edge_voice": "en-US-ChristopherNeural",
+    "elevenlabs_voice": "pNInz6obpgDQGcFmaJgB"
+  },
+  "blender": "",
+  "render_jobs": 2
+}
