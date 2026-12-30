@@ -1,0 +1,79 @@
+{
+ "lead": 0.15,
+ "tail": 1.0,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This woman makes the best soup in town. And nobody ever comes in.",
+   "after": 0.2,
+   "file": "hook.wav"
+  },
+  {
+   "id": "empty",
+   "text": "Every day she cooks forty bowls. Every night she eats soup for dinner. Again.",
+   "after": 0.2,
+   "file": "empty.wav"
+  },
+  {
+   "id": "rival",
+   "text": "Across the street, Mister Crumb's soup tastes like an old sock. But his line goes around the corner.",
+   "after": 0.2,
+   "file": "rival.wav"
+  },
+  {
+   "id": "try",
+   "text": "So she cooks even better. Nothing. She paints a bigger sign. Nothing.",
+   "after": 0.25,
+   "file": "try.wav"
+  },
+  {
+   "id": "rain",
+   "text": "Then one night, a soaking wet boy runs in to hide from the rain.",
+   "after": 0.15,
+   "file": "rain.wav"
+  },
+  {
+   "id": "bowl",
+   "text": "She gives him a free bowl and sits him right by the window.",
+   "after": 0.2,
+   "file": "bowl.wav"
+  },
+  {
+   "id": "two",
+   "text": "Two people walk past. They see him smile. They come in.",
+   "after": 0.15,
+   "file": "two.wav"
+  },
+  {
+   "id": "ten",
+   "text": "Ten people see those two. They come in too.",
+   "after": 0.3,
+   "file": "ten.wav"
+  },
+  {
+   "id": "why",
+   "text": "You see, nobody checks the soup. We check the other people.",
+   "after": 0.15,
+   "file": "why.wav"
+  },
+  {
+   "id": "sign",
+   "text": "An empty shop looks like a warning. One happy face looks like a promise.",
+   "after": 0.3,
+   "file": "sign.wav"
+  },
+  {
+   "id": "after",
+   "text": "By Friday, her line goes around the corner.",
+   "after": 0.2,
+   "file": "after.wav"
+  },
+  {
+   "id": "end",
+   "text": "And the man by the window, eating his third bowl? That's Mister Crumb.",
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}

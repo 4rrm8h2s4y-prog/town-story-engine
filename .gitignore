@@ -11,3 +11,9 @@ cast_lineup.png
 
 # your own recording notes
 FILMING_NOTES.md
+
+# cartoon videos: made while rendering
+node_modules/
+cartoon/pieces/*/renders/
+cartoon/pieces/*/voice/*.wav
+*.mp4
