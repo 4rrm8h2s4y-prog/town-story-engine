@@ -54,3 +54,10 @@ Voice (`am_michael`) and captions stay the same in every video.
    stories, the source links. Say in one line that nobody has listened to the sound yet.
 3. **Upload to YouTube** with the Zapier connector, only if the task's own text asks for it: the same steps as in `DAILY.md`,
    section 6, point 4, with the finished file. Always `bash cloud/share.sh --remove` afterwards.
+
+## 7. The stock (extra runs at night)
+The owner wants finished videos waiting on YouTube, so that he only has to publish them. Before making a video for the stock, count
+what is waiting with one Zapier call: `make_api_get_request`, url `https://www.googleapis.com/youtube/v3/playlistItems`, querystring
+`part=snippet,status,contentDetails`, `playlistId=UUd-ut5MgLbs0cKQ2vdAJ2yQ`, `maxResults=50`. Private videos count, except "Test - Leo".
+The answer also shows the channel name (Tiny Town Tales), so `find_channel` is not needed.
+**14 or more waiting: make nothing**, say so in one line and stop. That is a week of videos.
