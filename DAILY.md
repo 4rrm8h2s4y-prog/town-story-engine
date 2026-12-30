@@ -14,6 +14,9 @@ Run `source cloud/env.sh` again in every new shell. Always work from the project
 Read `my-videos/used.json` and `my-notes/what-works.md`. Take the format after the last one: town -> fact -> legend -> town.
 
 - **town**: "In this town, <strange rule + what happens if you break it>." Use the `town-story-scripts` skill.
+  Two moods, take turns: **funny** (a silly rule, one joke per sentence) and **mystery** (a calm world with one forbidden
+  thing; someone breaks the rule, finds one clue after another, learns that the rule was protecting everybody, and the last
+  sentence stops at the scariest moment). Mystery stays kid-safe: shadows, lights and sounds, never blood or injuries.
 - **fact**: a surprising, true "why" question told as a funny story in the same town. Somebody does something that looks
   stupid, everybody laughs, a problem comes, the stupid idea saves the day, one sentence gives the real reason with an
   everyday comparison. The people are invented, the fact is true: check it with two reliable sources and keep the links.
