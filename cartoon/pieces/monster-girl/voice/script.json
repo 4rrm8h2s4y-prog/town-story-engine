@@ -1,0 +1,91 @@
+{
+ "lead": 0.15,
+ "tail": 1.0,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Lightning hits a baby. And the baby survives.",
+   "speed": 1.1,
+   "after": 0.2,
+   "file": "hook.wav"
+  },
+  {
+   "id": "poor",
+   "text": "Her family is so poor that they sell strange stones to tourists, from a table outside the house.",
+   "speed": 1.16,
+   "after": 0.08,
+   "file": "poor.wav"
+  },
+  {
+   "id": "skull",
+   "text": "When she is twelve, her brother finds a giant skull in the cliff. So she goes looking for the rest of it.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "skull.wav"
+  },
+  {
+   "id": "monster",
+   "text": "It takes months. It is five metres long. The town says it's a monster. The scientists say it's a crocodile. All wrong.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "monster.wav"
+  },
+  {
+   "id": "reptile",
+   "text": "It's a sea reptile that doesn't even have a name yet.",
+   "speed": 1.14,
+   "after": 0.1,
+   "file": "reptile.wav"
+  },
+  {
+   "id": "neck",
+   "text": "Years later, she digs up something even stranger. A tiny head, on a neck that just doesn't stop.",
+   "speed": 1.16,
+   "after": 0.08,
+   "file": "neck.wav"
+  },
+  {
+   "id": "fake",
+   "text": "A famous expert in Paris takes one look at the drawing. Fake. So the scientists hold a big meeting about it. She is not invited.",
+   "speed": 1.16,
+   "after": 0.12,
+   "file": "fake.wav"
+  },
+  {
+   "id": "real",
+   "text": "But the bones are real. So she keeps digging, and out comes a dragon. With wings.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "real.wav"
+  },
+  {
+   "id": "poop",
+   "text": "And those odd little stones on the beach? She helps work out what they really are. Fossil poop.",
+   "speed": 1.14,
+   "after": 0.15,
+   "file": "poop.wav"
+  },
+  {
+   "id": "club",
+   "text": "Rich men buy her finds, write about them, and forget to mention one thing. Her.",
+   "speed": 1.14,
+   "after": 0.12,
+   "file": "club.wav"
+  },
+  {
+   "id": "museum",
+   "text": "Today, her sea monsters hang in a giant museum in London, and crowds stand in front of them.",
+   "speed": 1.14,
+   "after": 0.1,
+   "file": "museum.wav"
+  },
+  {
+   "id": "end",
+   "text": "Her name was Mary Anning. And that lightning really picked the wrong baby.",
+   "speed": 1.1,
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}

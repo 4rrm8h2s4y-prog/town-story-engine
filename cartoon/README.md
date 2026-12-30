@@ -34,3 +34,7 @@ Sounds: `python cartoon/sfx.py in.mp4 out.mp4 drip@0.42 horn@28.6` mixes small s
 import it at the top of story.js: `import { sky, ridges, meadow } from '/engine/scenery.js'`. Every outdoor shot gets
 sky + ridges + meadow + something in the middle distance + grassFront. Add new scenery there so later videos can use it.
 Rooms need the same care (texture, things on shelves and walls). Example: pieces/bird-war (a true story; facts looked up first).
+
+Coast and fossils (added with pieces/monster-girl): sea, beach, cliff, ammonite, ichthyoBones, plesioBones, pteroBones, ichthyo, ptero,
+underwater, elm, cottage, smoke, bolt, terrier, oldRoom, picture, museumHall. `sky` takes `cols` and `top` for a stronger blue near the
+horizon. Second change to the kit: `hat: 'bonnet'` in kit/engine/kit/char.js.

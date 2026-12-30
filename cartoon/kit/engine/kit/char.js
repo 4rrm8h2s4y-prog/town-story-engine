@@ -1142,6 +1142,12 @@ export function drawHat(ctx, kind, color = '#6b5035', o = {}) {
     const crown = curve([[-11.8, -9.5], [-10.5, -17], [0, -19.8], [10.5, -17], [11.8, -9.5]], true, 0.4);
     paint(ctx, crown, { fill: color, ink: INK, shade: 0.35, soft: 0, rim: LIGHT.rimAmt });
     const peak = curve([[-9, -10], [9, -10], [12, -7.2], [0, -6.4], [-12, -7.2]], true, 0.4); paint(ctx, peak, { fill: darken(color, 0.12), ink: INK, shade: 0.3, soft: 0 });
+  } else if (kind === 'bonnet') { // own addition: a straw bonnet with a frilled rim and a ribbon, open at the face
+    const rim = curve([[-15.5, 5], [-17.5, -6], [-13, -19], [0, -24.5], [13, -19], [17.5, -6], [15.5, 5], [11.8, 3], [11.6, -5], [8, -11.5], [0, -13.6], [-8, -11.5], [-11.6, -5], [-11.8, 3]], true, 0.4);
+    paint(ctx, rim, { fill: color, ink: INK, shade: 0.35, soft: 0, rim: LIGHT.rimAmt });
+    if (!far) for (let i = 0; i < 15; i++) { const a = Math.PI * (1.02 - (i / 14) * 1.04) , c1 = Math.cos(a), s1 = Math.sin(a); ink(ctx, [[c1 * 12, 1 - s1 * 14.8], [c1 * 16.4, 1 - s1 * 23.4]], 0.4, darken(color, 0.28), 0.7); }
+    ink(ctx, [[-14, 0], [-13.6, -9], [-9.4, -16.4], [0, -19.2], [9.4, -16.4], [13.6, -9], [14, 0]], 2.2, '#c9473f');
+    for (const s of [-1, 1]) { ink(ctx, [[s * 13.6, 3], [s * 10, 12], [s * 2, 17.4]], 1.5, '#c9473f'); paint(ctx, ellipse(s * 4.4, 18.4, 4.4, 2.5, s * 0.35), { fill: '#c9473f', ink: INK * 0.7, shade: 0.2, soft: 0 }); }
   } else { // 'brim': wide-brim felt hat
     const back = new Path2D(); back.ellipse(0, -10.8, 19.5, 3.4, 0, Math.PI, Math.PI * 2);
     const crown = curve([[-11.6, -10.8], [-10.8, -19], [-9.8, -24.6], [-3, -25.2], [0, -23.6], [3, -25.2], [9.8, -24.6], [10.8, -19], [11.6, -10.8], [0, -10.2]], true, 0.4);
@@ -1303,7 +1309,7 @@ S.char(o) -> actor (person). o:
   beard: 'none' | 'stubble' | 'full' | 'mustache' | 'chin' | 'goatee' | 'merchant' (= mustache + chin beard);  beardColor
   nose: 'button' | 'round' | 'big' | 'long';  jaw: 'round' | 'narrow' | 'heavy' | 'square' | 'soft';  brows (thickness, 1 default);  blush (0..1)
   outfit: 'farmer1840' | 'farmerVest' | 'miner1849' | 'merchant1840' | 'hoodie' | 'tee' | 'shirt' | 'apron' | 'dress' | 'blouse';  colors: { shirt, pants, vest, coat, ... }
-  hat: 'brim' | 'top' | 'cap' | null (default from the outfit: farmers wear 'brim');  hatColor
+  hat: 'brim' | 'top' | 'cap' | 'bonnet' | null (default from the outfit: farmers wear 'brim');  hatColor
   expr, pose, poseOpts, stance ('stand' | 'sit' | 'crouch'), turn (-1..1; 0 front, 0.5 three-quarter, 1 profile facing right), headTurn, gaze [gx, gy], tilt, nod
 actor methods (at = seconds into the shot or a spoken word; blend = seconds):
   expr(name, at, blend)   neutral smile grin smirk smug sad cry worried tired exhausted shock surprised awe hope determined angry disappointed disgust laugh sick sleep (or a params object)
