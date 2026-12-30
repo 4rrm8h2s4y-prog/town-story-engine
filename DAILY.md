@@ -63,6 +63,16 @@ Check that `out.mp4` is 1080x1920, has sound and is 30-60 seconds long.
    - Check with `find_channel` (empty params) that the connected channel is **Tiny Town Tales**. If not, do not upload.
    - Run `upload_video` (app `YouTubeV4CLIAPI`) once with title, description, video = that URL, default_language `en`, and
      the privacy_status, made_for_kids and notify_subscribers values from the task text.
+   - **Automatic publishing** (the owner asked for it on 2026-12-30; only if the task text says so): videos go public by themselves at
+     07:00 and 19:00 German time, one per slot. Find the taken times first with `make_api_get_request`: `playlistItems` (part
+     `contentDetails,status,snippet`, playlistId `UUd-ut5MgLbs0cKQ2vdAJ2yQ`, maxResults 50) for the ids of the private videos, then
+     `https://www.googleapis.com/youtube/v3/videos` (part `status,snippet`, id = those ids, comma separated) for their `publishAt`.
+     `python3 cloud/next_slot.py <taken times>` prints the next free one. Give it to `upload_video` as `publish_at`, together with
+     privacy_status `private` (YouTube switches it to public at that time). Then read the video's status once and check `publishAt`.
+     If YouTube refuses the time or it is not saved: upload privately without it (never a second copy, never `public`) and tell the owner
+     that he has to publish this one himself.
+   - Because nobody checks the video before it goes public: look at every shot very carefully, and check again that all facts are right
+     and that nothing in it is unsafe for children. If in doubt, upload it without a time and say why.
    - Never repeat an upload that may have worked: look with `find_channel` (videoCount) or in the result first.
    - `bash cloud/share.sh --remove` afterwards, also when the upload failed. Give the owner the YouTube link.
    - **Upload limit:** Zapier's free and trial plans allow 5 YouTube uploads in 24 hours. The error is "This action has been throttled".

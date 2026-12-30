@@ -57,7 +57,7 @@ Voice (`am_michael`) and captions stay the same in every video.
    section 6, point 4, with the finished file. Always `bash cloud/share.sh --remove` afterwards.
 
 ## 7. The stock (extra runs at night)
-The owner wants finished videos waiting on YouTube, so that he only has to publish them. Before making a video for the stock, count
+The owner wants finished videos waiting on YouTube, and they go public by themselves (DAILY.md, automatic publishing). Before making a video for the stock, count
 what is waiting with one Zapier call: `make_api_get_request`, url `https://www.googleapis.com/youtube/v3/playlistItems`, querystring
 `part=snippet,status,contentDetails`, `playlistId=UUd-ut5MgLbs0cKQ2vdAJ2yQ`, `maxResults=50`. Private videos count, except "Test - Leo".
 The answer also shows the channel name (Tiny Town Tales), so `find_channel` is not needed.
