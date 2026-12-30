@@ -1,0 +1,10 @@
+{
+  "note": "Every finished cartoon goes here, newest last. Never reuse an idea. Formats rotate: chaos, true-story, build-it, who-is-it.",
+  "videos": [
+    {"date": "2026-12-30", "format": "sample", "title": "The best soup nobody wanted", "idea": "people follow people: an empty shop looks like a warning"},
+    {"date": "2026-12-30", "format": "build-it", "title": "Build the tallest tower on Earth", "idea": "Burj Khalifa, problem by problem"},
+    {"date": "2026-12-30", "format": "chaos", "title": "One tiny drop", "idea": "a dripping ceiling ends with a house on a tower; the bathtub was running"},
+    {"date": "2026-12-30", "format": "true-story", "title": "The war against birds", "idea": "Emu War 1932"}
+  ],
+  "taken_by_others": ["one pebble in a skate bowl ends with an island", "a hole dug for a pool", "the locksmith who is too fast"]
+}
