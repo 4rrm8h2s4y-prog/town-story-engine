@@ -38,3 +38,7 @@ Rooms need the same care (texture, things on shelves and walls). Example: pieces
 Coast and fossils (added with pieces/monster-girl): sea, beach, cliff, ammonite, ichthyoBones, plesioBones, pteroBones, ichthyo, ptero,
 underwater, elm, cottage, smoke, bolt, terrier, oldRoom, picture, museumHall. `sky` takes `cols` and `top` for a stronger blue near the
 horizon. Second change to the kit: `hat: 'bonnet'` in kit/engine/kit/char.js.
+
+Home, town and planet (added with pieces/wobbly-table): homeKitchen, homeHouse, roundTree, chicken, friedEgg, penguin, camel, cactus,
+dunes (`snow: true` = snowfield), space, planet (the Earth with a face), bulldozer, bigFan, rocketShip, spiritLevel.
+Look at the last words of every line in voice.json: if a word lasts under 0.02 s, correct its times by hand, or its caption never shows.

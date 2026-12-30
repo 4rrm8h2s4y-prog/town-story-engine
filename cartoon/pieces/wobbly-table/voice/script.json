@@ -1,0 +1,105 @@
+{
+ "lead": 0.15,
+ "tail": 1.0,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your table wobbles. Just a tiny bit.",
+   "speed": 1.12,
+   "after": 0.12,
+   "file": "hook.wav"
+  },
+  {
+   "id": "cut",
+   "text": "So you cut a bit off one leg. But now it wobbles the other way.",
+   "speed": 1.14,
+   "after": 0.08,
+   "file": "cut.wav"
+  },
+  {
+   "id": "more",
+   "text": "So you cut off more. And more. And now you eat your soup on the floor.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "more.wav"
+  },
+  {
+   "id": "new",
+   "text": "So you buy a new table. But that one wobbles too. So it must be the house!",
+   "speed": 1.14,
+   "after": 0.08,
+   "file": "new.wav"
+  },
+  {
+   "id": "jack",
+   "text": "So you lift one corner of the house. But now the whole house slides down the hill.",
+   "speed": 1.17,
+   "after": 0.08,
+   "file": "jack.wav"
+  },
+  {
+   "id": "hill",
+   "text": "So you flatten the hill. But all that dirt is now a mountain, and your town never sees the sun again.",
+   "speed": 1.14,
+   "after": 0.08,
+   "file": "hill.wav"
+  },
+  {
+   "id": "mirror",
+   "text": "So you build a giant mirror to bring the sun back. But now it's so hot that the chickens lay fried eggs.",
+   "speed": 1.14,
+   "after": 0.08,
+   "file": "mirror.wav"
+  },
+  {
+   "id": "fan",
+   "text": "So you build the biggest fan in the world. But it blows so hard that the whole Earth tips over.",
+   "speed": 1.14,
+   "after": 0.08,
+   "file": "fan.wav"
+  },
+  {
+   "id": "penguin",
+   "text": "Now the penguins are in the desert, and the camels need scarves.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "penguin.wav"
+  },
+  {
+   "id": "rocket",
+   "text": "So you strap a rocket to the planet, and push it back. Slowly. Slowly. Stop!",
+   "speed": 1.14,
+   "after": 0.12,
+   "file": "rocket.wav"
+  },
+  {
+   "id": "level",
+   "text": "Perfect. The whole world is straight. And you finally sit down to eat.",
+   "speed": 1.1,
+   "after": 0.9,
+   "file": "level.wav"
+  },
+  {
+   "id": "wobble",
+   "text": "Wobble.",
+   "speed": 1.0,
+   "after": 0.4,
+   "file": "wobble.wav"
+  },
+  {
+   "id": "pea",
+   "text": "So you look under the table. And there it is. One single pea.",
+   "speed": 1.1,
+   "after": 0.3,
+   "file": "pea.wav"
+  },
+  {
+   "id": "end",
+   "text": "You moved a whole planet, because of a pea. And now the chair wobbles.",
+   "speed": 1.12,
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}
