@@ -1,0 +1,106 @@
+{
+ "lead": 0.15,
+ "tail": 1.0,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "In 1948, beavers fall from the sky. On purpose.",
+   "speed": 1.1,
+   "after": 0.2,
+   "say": "In nineteen forty-eight, beavers fall from the sky. On purpose.",
+   "file": "hook.wav"
+  },
+  {
+   "id": "flood",
+   "text": "The beavers of a small town in Idaho chew down the trees and flood the gardens.",
+   "speed": 1.14,
+   "after": 0.1,
+   "file": "flood.wav"
+  },
+  {
+   "id": "plan",
+   "text": "So they have to move, to a perfect new home. Deep in the mountains. With no road.",
+   "speed": 1.14,
+   "after": 0.1,
+   "file": "plan.wav"
+  },
+  {
+   "id": "mules",
+   "text": "So they travel by mule. But the beavers get hot and angry, and the mules freak out.",
+   "speed": 1.15,
+   "after": 0.1,
+   "file": "mules.wav"
+  },
+  {
+   "id": "idea",
+   "text": "Then one man sees old parachutes from the war, and has a ridiculous idea.",
+   "speed": 1.14,
+   "after": 0.1,
+   "file": "idea.wav"
+  },
+  {
+   "id": "box",
+   "text": "He builds a box out of branches. Then he remembers what beavers eat. Branches.",
+   "speed": 1.13,
+   "after": 0.12,
+   "file": "box.wav"
+  },
+  {
+   "id": "safe",
+   "text": "So he builds a stronger one, that pops open when it lands. Now he needs a test pilot.",
+   "speed": 1.15,
+   "after": 0.1,
+   "file": "safe.wav"
+  },
+  {
+   "id": "test",
+   "text": "Geronimo. They drop him. He climbs out. They catch him, and drop him again. And again.",
+   "speed": 1.12,
+   "after": 0.1,
+   "file": "test.wav"
+  },
+  {
+   "id": "back",
+   "text": "Soon, he crawls back into the box all by himself.",
+   "speed": 1.12,
+   "after": 0.12,
+   "file": "back.wav"
+  },
+  {
+   "id": "sky",
+   "text": "So the plane takes off, and seventy-six beavers sail down into the wild.",
+   "speed": 1.13,
+   "after": 0.1,
+   "file": "sky.wav"
+  },
+  {
+   "id": "first",
+   "text": "The very first seat goes to Geronimo. With three lady beavers.",
+   "speed": 1.12,
+   "after": 0.12,
+   "file": "first.wav"
+  },
+  {
+   "id": "dams",
+   "text": "Within months, they're building dams. The exact thing that got them kicked out.",
+   "speed": 1.13,
+   "after": 0.12,
+   "file": "dams.wav"
+  },
+  {
+   "id": "film",
+   "text": "Sounds made up? There's a film. But it was lost for decades, because somebody put it in the wrong box.",
+   "speed": 1.13,
+   "after": 0.15,
+   "file": "film.wav"
+  },
+  {
+   "id": "end",
+   "text": "Lucky for Geronimo, that only happened to the film.",
+   "speed": 1.1,
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}

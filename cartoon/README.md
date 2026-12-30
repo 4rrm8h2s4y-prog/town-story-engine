@@ -42,3 +42,7 @@ horizon. Second change to the kit: `hat: 'bonnet'` in kit/engine/kit/char.js.
 Home, town and planet (added with pieces/wobbly-table): homeKitchen, homeHouse, roundTree, chicken, friedEgg, penguin, camel, cactus,
 dunes (`snow: true` = snowfield), space, planet (the Earth with a face), bulldozer, bigFan, rocketShip, spiritLevel.
 Look at the last words of every line in voice.json: if a word lasts under 0.02 s, correct its times by hand, or its caption never shows.
+
+Mountains, beavers and parachutes (added with pieces/sky-beavers): peaks, pine, pineWood, beaver (up / four / swim, moods, `pilot: true`),
+beaverHead, parachute, beaverBox (`open: 1` = flat on the ground), branchBox, mule (`buck: true`), propPlane, stickDam, gnawedTree;
+rooms: workshop, planeCabin, archive.
