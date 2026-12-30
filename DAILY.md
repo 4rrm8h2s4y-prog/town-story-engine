@@ -65,3 +65,6 @@ Check that `out.mp4` is 1080x1920, has sound and is 30-60 seconds long.
      the privacy_status, made_for_kids and notify_subscribers values from the task text.
    - Never repeat an upload that may have worked: look with `find_channel` (videoCount) or in the result first.
    - `bash cloud/share.sh --remove` afterwards, also when the upload failed. Give the owner the YouTube link.
+   - **Upload limit:** Zapier's free and trial plans allow 5 YouTube uploads in 24 hours. The error is "This action has been throttled".
+     Then check that nothing arrived, wait 10 minutes and try once more. If it still fails, do not keep trying: send the owner the file
+     and tell him in simple German that today's limit is reached and that he can upload it himself in the YouTube app.
