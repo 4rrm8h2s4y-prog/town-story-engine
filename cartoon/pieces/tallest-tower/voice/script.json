@@ -1,0 +1,68 @@
+{
+ "lead": 0.1,
+ "tail": 0.9,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Build the tallest tower on Earth. Easy. Just stack it up. And it falls over.",
+   "after": 0.15,
+   "file": "hook.wav"
+  },
+  {
+   "id": "fat",
+   "text": "So you make the bottom fatter. Now it stands. But the rooms in the middle have no windows. Congratulations, you built a cave.",
+   "after": 0.2,
+   "file": "fat.wav"
+  },
+  {
+   "id": "core",
+   "text": "So you keep one strong core, and lean three wings against it. Push one wing, and the other two hold it.",
+   "after": 0.2,
+   "file": "core.wav"
+  },
+  {
+   "id": "wind",
+   "text": "Perfect. Until the wind shows up. It curls around the tower, left, right, left, right, until the whole thing starts to swing.",
+   "after": 0.2,
+   "file": "wind.wav"
+  },
+  {
+   "id": "steps",
+   "text": "So you do something crazy. You cut steps into the wings, in a spiral, all the way up. Now every part has a different shape, and the wind can't find a rhythm.",
+   "after": 0.2,
+   "file": "steps.wav"
+  },
+  {
+   "id": "heat",
+   "text": "Next problem. You're in the desert. The concrete gets hard way too fast. So you mix it with ice, and pour it at night.",
+   "after": 0.15,
+   "file": "heat.wav"
+  },
+  {
+   "id": "pump",
+   "text": "Then you pump it six hundred metres straight up. World record.",
+   "after": 0.2,
+   "file": "pump.wav"
+  },
+  {
+   "id": "add",
+   "text": "Add glass. Add terraces. Add a giant steel needle on top.",
+   "after": 0.2,
+   "file": "add.wav"
+  },
+  {
+   "id": "name",
+   "text": "And you get the Burj Khalifa. Eight hundred and twenty-eight metres. The tallest building on Earth.",
+   "say": "And you get the Burj Kaleefa. Eight hundred and twenty-eight metres. The tallest building on Earth.",
+   "after": 0.25,
+   "file": "name.wav"
+  },
+  {
+   "id": "end",
+   "text": "And the craziest part? At the top, it still moves. Up to one and a half metres. On purpose.",
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}

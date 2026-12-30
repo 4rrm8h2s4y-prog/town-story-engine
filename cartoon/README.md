@@ -13,3 +13,11 @@ node cartoon/kit/tools/render.mjs export cartoon/pieces/<name> out.mp4 --workers
 
 How to write scenes: kit/SKILL.md. Complete example with our own characters, street and shop: pieces/soup-shop.
 Numbers in the narration must match what is on screen (forty bowls = 40 bowls drawn).
+
+## What the stories should be like (the channel owner's wish)
+
+Same look as soup-shop, but bolder stories that pull people in:
+- **Build it:** a famous building or thing, as a chain of problem -> fix -> next problem; the name comes at the end (pieces/tallest-tower).
+- **Who is it:** the life of a boy or girl, told without the name until the last line.
+- **How it was invented:** a problem, failed tries, the idea.
+Look facts up first. Something goes wrong within the first 5 seconds, and every fix brings a new problem.
