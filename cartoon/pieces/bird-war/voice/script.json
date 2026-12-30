@@ -1,0 +1,85 @@
+{
+ "lead": 0.15,
+ "tail": 1.0,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "In 1932, Australia sent the army to fight birds. And the birds won.",
+   "say": "In nineteen thirty-two, Australia sent the army to fight birds. And the birds won.",
+   "speed": 1.12,
+   "after": 0.2,
+   "file": "hook.wav"
+  },
+  {
+   "id": "march",
+   "text": "Twenty thousand emus walk out of the desert, and find the biggest free buffet of their lives. Wheat.",
+   "speed": 1.16,
+   "after": 0.08,
+   "file": "march.wav"
+  },
+  {
+   "id": "eat",
+   "text": "They eat it. They trample it. They smash the fences. And through the holes come the rabbits.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "eat.wav"
+  },
+  {
+   "id": "army",
+   "text": "So the farmers call the army. And the army actually shows up. Three men, two machine guns, ten thousand bullets.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "army.wav"
+  },
+  {
+   "id": "bang",
+   "text": "But emus don't stand in line. One bang, and they run off in every direction.",
+   "speed": 1.16,
+   "after": 0.08,
+   "file": "bang.wav"
+  },
+  {
+   "id": "hide",
+   "text": "So the soldiers hide, and wait until a thousand birds are right in front of them. Perfect plan. Then the gun jams.",
+   "speed": 1.16,
+   "after": 0.12,
+   "file": "hide.wav"
+  },
+  {
+   "id": "truck",
+   "text": "So they put the gun on a truck. But emus run fifty kilometres an hour, and the ride is so bumpy that nobody can aim.",
+   "speed": 1.16,
+   "after": 0.08,
+   "file": "truck.wav"
+  },
+  {
+   "id": "lookout",
+   "text": "And it gets worse. Every group now has its own lookout. One tall bird that watches, while the others eat.",
+   "speed": 1.14,
+   "after": 0.12,
+   "file": "lookout.wav"
+  },
+  {
+   "id": "home",
+   "text": "After about a month, the army packs up and goes home. The newspapers call it the Emu War.",
+   "speed": 1.14,
+   "after": 0.15,
+   "file": "home.wav"
+  },
+  {
+   "id": "fence",
+   "text": "And what really kept them out in the end? Not soldiers. A better fence.",
+   "speed": 1.1,
+   "after": 0.25,
+   "file": "fence.wav"
+  },
+  {
+   "id": "end",
+   "text": "Today, the emu is on Australia's coat of arms. So technically, the winner got a medal.",
+   "speed": 1.1,
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}

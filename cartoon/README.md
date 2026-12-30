@@ -27,3 +27,10 @@ Look facts up first. Something goes wrong within the first 5 seconds, and every 
   Hide a clue in the picture. Always our own story, never retell somebody else's video.
 
 Sounds: `python cartoon/sfx.py in.mp4 out.mp4 drip@0.42 horn@28.6` mixes small self-made sounds in.
+
+## Detailed pictures (the owner asked for this: never a plain green area)
+
+`kit/engine/scenery.js` (our own addition) has sky, ridges, meadow, wheat, grassFront, gumTree, farm, windmill, fence, emu, dust;
+import it at the top of story.js: `import { sky, ridges, meadow } from '/engine/scenery.js'`. Every outdoor shot gets
+sky + ridges + meadow + something in the middle distance + grassFront. Add new scenery there so later videos can use it.
+Rooms need the same care (texture, things on shelves and walls). Example: pieces/bird-war (a true story; facts looked up first).
