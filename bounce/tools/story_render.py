@@ -124,6 +124,12 @@ plan_ = getattr(getattr(sys.modules.get("plan_story"), "load", None), "plan", No
 for key, (bi, when) in ((plan_.p.get("end") or {}) if plan_ else {}).items():
     import plan_story
     end[key] = plan_.p["beats"][bi]["_t0"] + plan_story._at(plan_.p["beats"][bi], when, plan_.p["beats"][bi]["_t0"])
+if plan_:                                      # beat "caption_y": 0.46 = other caption height in this beat (free faces)
+    for b_, (_n, s0_, s1_, _s, _f) in zip(plan_.p["beats"], story.SEGMENTS):
+        if "caption_y" in b_:
+            for c_ in caps:
+                if s0_ - 0.03 <= c_[0] < s1_ - 0.03:
+                    c_[3] = "word@%s" % b_["caption_y"]
 if caps:                                       # the last word does not hang on the screen for ever
     caps[-1][1] = min(caps[-1][1], times[-1][1] + 0.35)
 for k in range(1, len(caps)):                  # very short words ("I") stay long enough to be read

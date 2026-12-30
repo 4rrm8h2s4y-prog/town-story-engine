@@ -155,6 +155,7 @@ def _draw_caps(img, live, t, fps):
     last_title_base = None
     order = {"title": 0, "big": 1, "voice": 2, "scream": 2, "sub": 3}
     for t0, t1, text, style in sorted(live, key=lambda c: order.get(c[3], 9)):
+        style, _, own_y = style.partition("@")     # "word@0.46": this caption sits at its own height
         style = style if style in STYLES else "title"
         st = STYLES[style]
         scale = 1.0
@@ -166,6 +167,8 @@ def _draw_caps(img, live, t, fps):
         base = None
         if style == "sub" and last_title_base is not None:
             base = last_title_base + st["below"] * img.size[1]
+        if own_y:
+            base = float(own_y) * img.size[1]
         items, lb = _layout(img, text, style, base, scale)
         if style == "title":
             last_title_base = lb
@@ -196,18 +199,23 @@ def captions(fdir, data):
     if not caps and not flashes:
         return
     fps = data["fps"]
-    for f in sorted(glob.glob(os.path.join(fdir, "*.png"))):
+
+    def one(f):
         t = (int(os.path.basename(f)[:-4]) - 1) / fps
         live = [c for c in caps if c[0] <= t + 1e-6 < c[1]]
         fa, fcol = _flash_alpha(flashes, t)
         if not live and fa <= 0:
-            continue
+            return
         img = Image.open(f).convert("RGBA")
         if fa > 0:
             img = Image.blend(img, Image.new("RGBA", img.size, fcol + (255,)), min(1.0, fa))
         if live:
             _draw_caps(img, live, t, fps)
-        img.convert("RGB").save(f)
+        img.convert("RGB").save(f, compress_level=1)
+
+    from concurrent.futures import ThreadPoolExecutor      # several pictures at once (Pillow works in parallel)
+    with ThreadPoolExecutor(max(1, (os.cpu_count() or 2) - 1)) as ex:
+        list(ex.map(one, sorted(glob.glob(os.path.join(fdir, "*.png")))))
 
 
 def sheet(fdir, out, fps, per=None, cols=6, w=180):
