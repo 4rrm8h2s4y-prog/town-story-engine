@@ -1,0 +1,91 @@
+{
+ "lead": 0.35,
+ "tail": 0.9,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "drip",
+   "text": "Your ceiling is dripping. One tiny drop.",
+   "speed": 1.15,
+   "after": 0.1,
+   "file": "drip.wav"
+  },
+  {
+   "id": "bucket",
+   "text": "So you put a bucket under it. But by morning, the bucket is full.",
+   "speed": 1.18,
+   "after": 0.08,
+   "file": "bucket.wav"
+  },
+  {
+   "id": "pipe",
+   "text": "So you drill a hole in the floor and add a pipe. But now your basement is a swimming pool.",
+   "speed": 1.18,
+   "after": 0.08,
+   "file": "pipe.wav"
+  },
+  {
+   "id": "pump",
+   "text": "So you pump it out into the street. But now the street is a river, and your neighbour's car just floated away.",
+   "speed": 1.18,
+   "after": 0.08,
+   "file": "pump.wav"
+  },
+  {
+   "id": "dam",
+   "text": "So you build a dam. But the water keeps climbing, and the whole valley turns into a lake.",
+   "speed": 1.18,
+   "after": 0.08,
+   "file": "dam.wav"
+  },
+  {
+   "id": "canal",
+   "text": "So you dig a canal, twenty miles long, straight to the sea.",
+   "speed": 1.18,
+   "after": 0.08,
+   "file": "canal.wav"
+  },
+  {
+   "id": "ships",
+   "text": "But now it's the best shortcut on the map. Two hundred ships a day, honking past your kitchen.",
+   "speed": 1.18,
+   "after": 0.08,
+   "file": "ships.wav"
+  },
+  {
+   "id": "tower",
+   "text": "So you put your whole house on a concrete tower, higher than the clouds.",
+   "speed": 1.18,
+   "after": 0.12,
+   "file": "tower.wav"
+  },
+  {
+   "id": "quiet",
+   "text": "No river. No ships. Not even rain. Finally, it's quiet.",
+   "speed": 1.08,
+   "after": 0.9,
+   "file": "quiet.wav"
+  },
+  {
+   "id": "again",
+   "text": "Drip.",
+   "speed": 1.0,
+   "after": 0.45,
+   "file": "again.wav"
+  },
+  {
+   "id": "up",
+   "text": "So you walk upstairs. And there it is. You left the bathtub running.",
+   "speed": 1.1,
+   "after": 0.3,
+   "file": "up.wav"
+  },
+  {
+   "id": "tap",
+   "text": "Congratulations. You just turned off a tap.",
+   "speed": 1.08,
+   "after": 0.2,
+   "file": "tap.wav"
+  }
+ ]
+}

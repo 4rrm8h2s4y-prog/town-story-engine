@@ -21,3 +21,9 @@ Same look as soup-shop, but bolder stories that pull people in:
 - **Who is it:** the life of a boy or girl, told without the name until the last line.
 - **How it was invented:** a problem, failed tries, the idea.
 Look facts up first. Something goes wrong within the first 5 seconds, and every fix brings a new problem.
+- **It gets out of hand (the owner's favourite, see pieces/one-drop):** "So you ... But now ..." again and again, each fix makes a
+  bigger problem, from one tiny thing to something absurdly huge. About 150-200 words, one new picture every 2-3 seconds,
+  no greeting, fast voice (1.15-1.18). Last beat: a quiet moment, then the cause was tiny and there all along.
+  Hide a clue in the picture. Always our own story, never retell somebody else's video.
+
+Sounds: `python cartoon/sfx.py in.mp4 out.mp4 drip@0.42 horn@28.6` mixes small self-made sounds in.
