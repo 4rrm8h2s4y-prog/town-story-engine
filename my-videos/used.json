@@ -2,7 +2,8 @@
   "note": "Every finished video goes here, newest last. Never reuse an idea. Formats rotate: town, fact, legend.",
   "videos": [
     {"date": "2026-12-29", "format": "town", "title": "Secrets", "idea": "every secret you keep makes you smaller"},
-    {"date": "2026-12-30", "format": "fact", "title": "Why Grandma Wears Socks Over Her Shoes", "idea": "socks over shoes grip on ice when the whole street freezes"}
+    {"date": "2026-12-30", "format": "fact", "title": "Why Grandma Wears Socks Over Her Shoes", "idea": "socks over shoes grip on ice when the whole street freezes"},
+    {"date": "2026-12-31", "format": "legend", "title": "Lose This Race, Never Sit Again", "idea": "rocking chair races: losers can never sit again; he stops one inch before the ribbon so nobody wins and everybody sits"}
   ],
   "taken_by_others": [
     "saying your name makes you fall over", "every lie makes you grow or shrink something", "the town digs up houses",
