@@ -590,7 +590,7 @@ def _apply_frame(scn, *_):
         if name in HOLES:
             root, objs = HOLES[name]
             depth = -st["loc"][2]
-            show = vis and depth > 0.08
+            show = vis and depth > 0.08 and not os.environ.get("TOWN_NO_PITS")   # stories where nobody sinks
             for o in objs:
                 o.hide_render = not show
             if show:
@@ -648,5 +648,19 @@ os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
 print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
+for _mi, _m in enumerate(bsets.MOVERS):      # creature visibility as real keys: the handler alone misses the first frame
+    _last = None
+    for _fi, _fr in enumerate(frames):
+        _t, _v = _fi / data["fps"], True
+        for _tv, _on in (_m.get("vis") or []):
+            if _t + 1e-6 >= _tv:
+                _v = _on
+        _h = (not _v) or bsets.SHOT_HIDE.get(("mov", _mi, _fr.get("cut", 0)), False)
+        if _h != _last:
+            for _o in _m["objs"]:
+                for _f, _val in ((_fi, _last if _last is not None else _h), (_fi + 1, _h)):
+                    _o.hide_render = _val
+                    _o.keyframe_insert("hide_render", frame=_f)
+            _last = _h
 bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)

@@ -280,7 +280,7 @@ def add_turkeys(S, b, at, actors):
                      base * _lerp(sk, t, 1.0))
                     for (t, x_, y_, yw, z, pt) in keys]
         S.props.append(dict(kind="turkey", pos=(x, y, 0.0), yaw=yaw, scale=tk.get("scale", 1.0), path=keys,
-                            vis=vis, style=tk.get("style", "turkey")))
+                            vis=vis, style=tk.get("style", "turkey"), star=bool(tk.get("star"))))
         out[tk["id"]] = (x, y)
     return out
 
@@ -860,6 +860,15 @@ def build_beat(plan, i):
             crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + i, keep_out=ko, avoid=avoid)
         if life[1]:
             crowd.groups(S, 0.0, dur, n=life[1], seed=61 + i, avoid=avoid)
+    for fx in b.get("fx", []):                       # raw effects: {"t": "w3", "kind": "dust"|"impact"|"flash"|"sparkle", ...}
+        kw = {k_: (tuple(v) if k_ == "pos" else v) for k_, v in fx.items() if k_ not in ("t", "kind")}
+        S.effect(at(fx["t"]), fx["kind"], **kw)
+    for bp in b.get("bus_prop", []):                 # a school bus on its own path (lifted, thrown, eaten):
+        ks = [tuple([at(q[0])] + [float(v) for v in q[1:]]) for q in bp["path"]]   # [[t, x, y, yaw, z, pitch, scale]]
+        lp = dict(kind="bus", name="bus", pos=(ks[0][1], ks[0][2], ks[0][4]), yaw=ks[0][3], path=ks)
+        if bp.get("hide") is not None:
+            lp["vis"] = [[0.0, True], [at(bp["hide"]), False]]
+        S.props.append(lp)
     if b.get("bus") is not None:
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
     for name, tt, g in b.get("sfx", []):

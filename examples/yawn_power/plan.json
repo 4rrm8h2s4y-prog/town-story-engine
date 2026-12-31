@@ -1,0 +1,2784 @@
+{
+ "cast": {
+  "red": "red",
+  "mom": "mom",
+  "mia": "mia",
+  "teacher": "teacher",
+  "mayor": "mayor",
+  "c1": "kai",
+  "c2": "nora",
+  "c3": "theo",
+  "c4": "zoe",
+  "h1": "ben",
+  "h2": "skye",
+  "h3": "jax",
+  "h4": "rosa",
+  "h5": "milo"
+ },
+ "beats": [
+  {
+   "text": "In this town, everyone is born with one power.",
+   "set": "kingdom",
+   "place": {
+    "mom": [
+     0,
+     -5,
+     0
+    ],
+    "mia": [
+     -11,
+     1.5,
+     -90
+    ],
+    "teacher": [
+     -7,
+     -3,
+     -20
+    ],
+    "c4": [
+     7,
+     -3,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "run",
+     "at": 0,
+     "to": [
+      14,
+      1.5
+     ],
+     "stop": false
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "teacher",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      -14,
+      6
+     ],
+     "face": "grin"
+    },
+    {
+     "who": "c4",
+     "do": "hop",
+     "at": 0.3
+    },
+    {
+     "who": "c4",
+     "do": "shock",
+     "at": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "on": "mom",
+     "size": "wide",
+     "az": 14,
+     "at": 0,
+     "height": "ground",
+     "world_az": true,
+     "amount": 0.3,
+     "punch": "w4"
+    },
+    {
+     "on": "teacher",
+     "size": "medium",
+     "az": -14,
+     "at": "w6",
+     "height": "chest",
+     "world_az": true,
+     "punch": "w7"
+    }
+   ],
+   "flying": {
+    "mia": 5.5
+   },
+   "bus_prop": [
+    {
+     "path": [
+      [
+       0,
+       0,
+       -5,
+       0,
+       6.2
+      ],
+      [
+       "w4",
+       0,
+       -5,
+       0,
+       8.2
+      ],
+      [
+       "w6",
+       0,
+       -5,
+       0,
+       6.0
+      ],
+      [
+       "w8",
+       0,
+       -5,
+       0,
+       6.0
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "bolt",
+     "name": "lightning",
+     "pos": [
+      -11,
+      -10,
+      0.1
+     ],
+     "scale": 1.6,
+     "yaw": 0,
+     "show": "w1",
+     "hide": "w1+0.16"
+    },
+    {
+     "prop": "bolt",
+     "name": "lightning",
+     "pos": [
+      -4,
+      -9,
+      0.1
+     ],
+     "scale": 1.6,
+     "yaw": 0,
+     "show": "w6",
+     "hide": "w6+0.2"
+    },
+    {
+     "prop": "bolt",
+     "name": "lightning",
+     "pos": [
+      -10,
+      -9,
+      0.1
+     ],
+     "scale": 1.6,
+     "yaw": 0,
+     "show": "w7",
+     "hide": "w7+0.2"
+    }
+   ],
+   "fx": [
+    {
+     "t": "w1",
+     "kind": "flash",
+     "color": "#ffffff",
+     "half": 2.0,
+     "peak": 0.2,
+     "frames": 4
+    },
+    {
+     "t": "w6",
+     "kind": "flash",
+     "color": "#ffffff",
+     "half": 2.0,
+     "peak": 0.22,
+     "frames": 4
+    },
+    {
+     "t": "w7",
+     "kind": "flash",
+     "color": "#ffffff",
+     "half": 2.0,
+     "peak": 0.22,
+     "frames": 4
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0,
+     0.7
+    ],
+    [
+     "thud",
+     "w6",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "My mom can lift a school bus.",
+   "set": "school_front",
+   "place": {
+    "mom": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "grin",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "on": "mom",
+     "size": "wide",
+     "az": 16,
+     "at": 0,
+     "height": "ground",
+     "world_az": true
+    },
+    {
+     "on": "mom",
+     "size": "medium",
+     "az": -10,
+     "at": "w4",
+     "height": "ground",
+     "world_az": true,
+     "punch": "w5"
+    }
+   ],
+   "bus_prop": [
+    {
+     "path": [
+      [
+       0,
+       0,
+       0,
+       0,
+       5.7
+      ],
+      [
+       "w2",
+       0,
+       0,
+       0,
+       5.7
+      ],
+      [
+       "w3+0.15",
+       0,
+       0,
+       0,
+       10.5
+      ],
+      [
+       "w4+0.2",
+       0,
+       0,
+       0,
+       5.8
+      ],
+      [
+       "w6+2",
+       0,
+       0,
+       0,
+       5.8
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w2",
+     0.5
+    ],
+    [
+     "boing",
+     "w4+0.2",
+     0.6
+    ]
+   ],
+   "look": {
+    "exposure": 0.25,
+    "ambient": {
+     "strength": 1.0
+    }
+   },
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "My teacher can throw lightning.",
+   "set": "kingdom",
+   "place": {
+    "teacher": [
+     0,
+     1,
+     0
+    ],
+    "c2": [
+     -6,
+     -4,
+     -30
+    ],
+    "c3": [
+     6,
+     -4,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "pose",
+     "at": 0,
+     "pose": "flex_r",
+     "face": "grin",
+     "keep": true
+    },
+    {
+     "who": "teacher",
+     "do": "pose",
+     "at": "w3",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "c2",
+     "do": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "c3",
+     "do": "shock",
+     "at": "w3+0.1"
+    }
+   ],
+   "shots": [
+    {
+     "on": "teacher",
+     "size": "wide",
+     "az": -10,
+     "at": 0,
+     "height": "ground",
+     "world_az": true,
+     "punch": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "bolt",
+     "name": "lightning",
+     "pos": [
+      -4,
+      -10,
+      0.1
+     ],
+     "scale": 1.6,
+     "yaw": 0,
+     "show": "w3",
+     "hide": "w3+0.16"
+    },
+    {
+     "prop": "bolt",
+     "name": "lightning",
+     "pos": [
+      3.6,
+      -9,
+      0.1
+     ],
+     "scale": 1.6,
+     "yaw": 0,
+     "show": "w4",
+     "hide": "w4+0.18"
+    },
+    {
+     "prop": "bolt",
+     "name": "lightning",
+     "pos": [
+      -1,
+      -12,
+      0.1
+     ],
+     "scale": 2,
+     "yaw": 0,
+     "show": "w4+0.25",
+     "hide": "w4+0.45"
+    }
+   ],
+   "fx": [
+    {
+     "t": "w3",
+     "kind": "flash",
+     "color": "#ffffff",
+     "half": 2.0,
+     "peak": 0.22,
+     "frames": 4
+    },
+    {
+     "t": "w4",
+     "kind": "flash",
+     "color": "#ffffff",
+     "half": 2.0,
+     "peak": 0.25,
+     "frames": 4
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w3",
+     0.6
+    ],
+    [
+     "thud",
+     "w4",
+     0.7
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "My best friend Mia can fly.",
+   "set": "kingdom",
+   "place": {
+    "mia": [
+     -2,
+     0,
+     -15
+    ],
+    "red": [
+     4,
+     1,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "fly",
+     "at": "w2",
+     "h": 6,
+     "dur": 0.5
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "at": "w4",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "keep": true
+    },
+    {
+     "who": "red",
+     "do": "look",
+     "at": "w3",
+     "nod": -18,
+     "turn": 10
+    },
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "mia",
+      "red"
+     ],
+     "size": "medium",
+     "az": 0,
+     "at": 0,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "on": "mia",
+     "size": "medium",
+     "az": -12,
+     "at": "w4",
+     "height": "ground",
+     "world_az": true,
+     "follow": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And me? When I yawn, everybody falls asleep.",
+   "set": "kingdom",
+   "place": {
+    "red": [
+     0,
+     3,
+     0
+    ],
+    "c1": [
+     -5.4,
+     -1.5,
+     -15
+    ],
+    "c2": [
+     -1.8,
+     -6,
+     -5
+    ],
+    "c3": [
+     3.2,
+     -6.4,
+     10
+    ],
+    "c4": [
+     6.4,
+     -0.6,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "red",
+     "do": "pose",
+     "at": "w2+0.1",
+     "pose": "both_arms_up",
+     "face": "yawn",
+     "keep": true,
+     "hold": 1
+    },
+    {
+     "who": "c1",
+     "do": "sleep",
+     "at": "w5",
+     "z": 0.6,
+     "x": -5.4,
+     "y": -1.5,
+     "yaw": 180
+    },
+    {
+     "who": "c4",
+     "do": "sleep",
+     "at": "w5+0.12",
+     "z": 0.6,
+     "x": 6.4,
+     "y": -0.6,
+     "yaw": 180
+    },
+    {
+     "who": "c2",
+     "do": "sleep",
+     "at": "w5+0.2",
+     "z": 0.6,
+     "x": -1.8,
+     "y": -6,
+     "yaw": 180
+    },
+    {
+     "who": "c3",
+     "do": "sleep",
+     "at": "w5+0.3",
+     "z": 0.6,
+     "x": 3.2,
+     "y": -6.4,
+     "yaw": 180
+    }
+   ],
+   "shots": [
+    {
+     "on": "red",
+     "size": "close",
+     "az": 10,
+     "at": 0,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "on": "red",
+     "size": "medium",
+     "az": -6,
+     "at": "w2",
+     "height": "chest",
+     "world_az": true,
+     "punch": "w4"
+    },
+    {
+     "on": [
+      "red",
+      "c1",
+      "c4"
+     ],
+     "size": "medium",
+     "az": 0,
+     "at": "w5-0.1",
+     "height": "high",
+     "world_az": true
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w4",
+     0.5
+    ],
+    [
+     "thud",
+     "w5+0.3",
+     0.6
+    ],
+    [
+     "thud",
+     "w5+0.5",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I yawned once at school. The whole hallway slept for two days.",
+   "set": "school_hall",
+   "place": {
+    "red": [
+     0,
+     2.4,
+     0
+    ],
+    "h1": [
+     -5,
+     -3,
+     20
+    ],
+    "h2": [
+     5,
+     -3.5,
+     -20
+    ],
+    "h3": [
+     -8.5,
+     2,
+     -40
+    ],
+    "h4": [
+     9,
+     1.5,
+     30
+    ],
+    "h5": [
+     0.4,
+     -5.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "yawn",
+     "keep": true
+    },
+    {
+     "who": "red",
+     "do": "pose",
+     "at": "w5",
+     "pose": "neutral",
+     "face": "shock"
+    },
+    {
+     "who": "red",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "h1",
+     "do": "sleep",
+     "at": "w2+0.00",
+     "z": 0.6,
+     "x": -5,
+     "y": -3,
+     "yaw": 150
+    },
+    {
+     "who": "h2",
+     "do": "sleep",
+     "at": "w2+0.08",
+     "z": 0.6,
+     "x": 5,
+     "y": -3.5,
+     "yaw": 200
+    },
+    {
+     "who": "h3",
+     "do": "sleep",
+     "at": "w2+0.16",
+     "z": 0.6,
+     "x": -8.5,
+     "y": 2,
+     "yaw": 180
+    },
+    {
+     "who": "h4",
+     "do": "sleep",
+     "at": "w2+0.24",
+     "z": 0.6,
+     "x": 9,
+     "y": 1.5,
+     "yaw": 170
+    },
+    {
+     "who": "h5",
+     "do": "sleep",
+     "at": "w2+0.32",
+     "z": 0.6,
+     "x": 0.4,
+     "y": -5.2,
+     "yaw": 180
+    }
+   ],
+   "shots": [
+    {
+     "on": "red",
+     "size": "medium",
+     "az": -8,
+     "at": 0,
+     "height": "chest",
+     "world_az": true,
+     "punch": "w1"
+    },
+    {
+     "on": [
+      "red",
+      "h1",
+      "h2"
+     ],
+     "size": "medium",
+     "az": 0,
+     "at": "w3",
+     "height": "high",
+     "world_az": true
+    },
+    {
+     "on": "red",
+     "size": "medium",
+     "az": 12,
+     "at": "w8",
+     "height": "chest",
+     "world_az": true
+    }
+   ],
+   "signs": [
+    {
+     "text": "2 DAYS",
+     "over": "red",
+     "z": 7.2,
+     "show": "w9",
+     "color": "#facc15",
+     "size": 0.7
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w2+0.4",
+     0.6
+    ],
+    [
+     "thud",
+     "w2+0.6",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "So the mayor locked me outside the wall.",
+   "set": "kingdom",
+   "place": {
+    "red": [
+     0,
+     -17,
+     0
+    ],
+    "mayor": [
+     3.5,
+     -24.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "red",
+     "do": "face",
+     "at": "w5",
+     "face": "cry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "mayor",
+     "do": "point",
+     "at": 0.1,
+     "xy": [
+      0,
+      -10
+     ],
+     "face": "evil"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "red",
+      "mayor"
+     ],
+     "size": "medium",
+     "az": 8,
+     "at": 0,
+     "height": "ground",
+     "world_az": true
+    },
+    {
+     "on": "red",
+     "size": "medium",
+     "az": -8,
+     "at": "w5",
+     "height": "chest",
+     "world_az": true
+    }
+   ],
+   "flying": {
+    "mayor": 14.8
+   },
+   "sfx": [
+    [
+     "thud",
+     "w3",
+     0.8
+    ]
+   ],
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Then one night, the ground started to shake.",
+   "set": "kingdom",
+   "place": {
+    "red": [
+     0,
+     2.5,
+     0
+    ],
+    "c1": [
+     -8,
+     -6,
+     -20
+    ],
+    "c2": [
+     -4.5,
+     -8,
+     -10
+    ],
+    "c3": [
+     4.5,
+     -8,
+     10
+    ],
+    "c4": [
+     8,
+     -6,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "sleep"
+    },
+    {
+     "who": "red",
+     "do": "hop",
+     "at": "w5"
+    },
+    {
+     "who": "red",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "c1",
+     "do": "hop",
+     "at": "w5+0.00"
+    },
+    {
+     "who": "c2",
+     "do": "hop",
+     "at": "w5+0.05"
+    },
+    {
+     "who": "c3",
+     "do": "hop",
+     "at": "w5+0.10"
+    },
+    {
+     "who": "c4",
+     "do": "hop",
+     "at": "w5+0.15"
+    },
+    {
+     "who": "c1",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "c2",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "c3",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "c4",
+     "do": "shock",
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "on": "red",
+     "size": "medium",
+     "az": 10,
+     "at": 0,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "on": "red",
+     "size": "wide",
+     "az": -6,
+     "at": "w4",
+     "height": "ground",
+     "world_az": true,
+     "kick": "w7"
+    }
+   ],
+   "look": "moon",
+   "fx": [
+    {
+     "t": "w5",
+     "kind": "dust",
+     "pos": [
+      -6,
+      -4,
+      0
+     ],
+     "n": 12,
+     "spread": 6,
+     "size": 1.4
+    },
+    {
+     "t": "w5",
+     "kind": "dust",
+     "pos": [
+      6,
+      -4,
+      0
+     ],
+     "n": 12,
+     "spread": 6,
+     "size": 1.4
+    },
+    {
+     "t": "w7",
+     "kind": "dust",
+     "pos": [
+      -5,
+      0,
+      0
+     ],
+     "n": 12,
+     "spread": 6,
+     "size": 1.4
+    },
+    {
+     "t": "w7",
+     "kind": "dust",
+     "pos": [
+      5,
+      -1,
+      0
+     ],
+     "n": 12,
+     "spread": 6,
+     "size": 1.4
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w5",
+     0.9
+    ],
+    [
+     "thud",
+     "w6",
+     0.9
+    ],
+    [
+     "thud",
+     "w7+0.1",
+     1.0
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "A monster climbed over the wall.",
+   "set": "kingdom",
+   "place": {
+    "red": [
+     0,
+     4,
+     0
+    ],
+    "c1": [
+     -7,
+     0,
+     -20
+    ],
+    "c4": [
+     7,
+     0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "shock",
+     "at": 0.1
+    },
+    {
+     "who": "c1",
+     "do": "shock",
+     "at": 0.2
+    },
+    {
+     "who": "c4",
+     "do": "shock",
+     "at": 0.25
+    },
+    {
+     "who": "c1",
+     "do": "face",
+     "at": "w3",
+     "face": "scream"
+    },
+    {
+     "who": "c4",
+     "do": "face",
+     "at": "w3",
+     "face": "scream"
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:rise",
+     "size": "medium",
+     "az": 6,
+     "at": 0,
+     "height": "chest",
+     "world_az": true,
+     "amount": 0.25,
+     "kick": "w5"
+    }
+   ],
+   "look": "rage",
+   "frames": [
+    {
+     "name": "rise",
+     "pos": [
+      0,
+      -20,
+      3
+     ],
+     "size": [
+      17,
+      6,
+      26
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "shutNone",
+     "at": [
+      0,
+      -37,
+      0
+     ],
+     "style": "hillbeast:shut",
+     "scale": 3.0,
+     "star": true,
+     "walk": [
+      [
+       "w2-0.05",
+       0,
+       -13
+      ]
+     ],
+     "speed": 21,
+     "z_keys": [
+      [
+       "w0",
+       -17
+      ],
+      [
+       "w2",
+       -3
+      ],
+      [
+       "w3",
+       15
+      ],
+      [
+       "w3+0.15",
+       15
+      ],
+      [
+       "w5",
+       0
+      ]
+     ],
+     "hide": "w4+0.1"
+    },
+    {
+     "id": "roarw4+0.1",
+     "at": [
+      0,
+      -37,
+      0
+     ],
+     "style": "hillbeast:roar",
+     "scale": 3.0,
+     "star": true,
+     "walk": [
+      [
+       "w2-0.05",
+       0,
+       -13
+      ]
+     ],
+     "speed": 21,
+     "z_keys": [
+      [
+       "w0",
+       -17
+      ],
+      [
+       "w2",
+       -3
+      ],
+      [
+       "w3",
+       15
+      ],
+      [
+       "w3+0.15",
+       15
+      ],
+      [
+       "w5",
+       0
+      ]
+     ],
+     "show": "w4+0.1"
+    }
+   ],
+   "fx": [
+    {
+     "t": "w5",
+     "kind": "dust",
+     "pos": [
+      -6,
+      -9,
+      0
+     ],
+     "n": 16,
+     "spread": 9,
+     "size": 2
+    },
+    {
+     "t": "w5",
+     "kind": "dust",
+     "pos": [
+      6,
+      -9,
+      0
+     ],
+     "n": 16,
+     "spread": 9,
+     "size": 2
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0,
+     0.6
+    ],
+    [
+     "thud",
+     "w5",
+     1.0
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Mia flew at him. He blew her away.",
+   "set": "kingdom",
+   "place": {
+    "mia": [
+     5,
+     7,
+     155
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "run",
+     "at": 0,
+     "to": [
+      0.5,
+      -1
+     ],
+     "stop": true
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w4",
+     "face": "scream"
+    },
+    {
+     "who": "mia",
+     "do": "backwards",
+     "at": "w5",
+     "dist": 13,
+     "dur": 0.75
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:beast",
+     "size": "medium",
+     "az": -12,
+     "at": 0,
+     "height": "chest",
+     "world_az": true,
+     "amount": 0.3,
+     "punch": "w5"
+    }
+   ],
+   "flying": {
+    "mia": 9
+   },
+   "look": "rage",
+   "frames": [
+    {
+     "name": "beast",
+     "pos": [
+      0,
+      -11,
+      0
+     ],
+     "size": [
+      17,
+      6,
+      25
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "shutNone",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:shut",
+     "scale": 3.0,
+     "star": true,
+     "hide": "w4"
+    },
+    {
+     "id": "roarw4",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:roar",
+     "scale": 3.0,
+     "star": true,
+     "show": "w4"
+    }
+   ],
+   "fx": [
+    {
+     "t": "w5",
+     "kind": "dust",
+     "pos": [
+      0,
+      -4,
+      0
+     ],
+     "n": 14,
+     "spread": 8,
+     "size": 1.8
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w5",
+     1.0
+    ],
+    [
+     "whoosh",
+     0,
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "My teacher threw lightning. He just sneezed.",
+   "set": "kingdom",
+   "place": {
+    "teacher": [
+     -3.5,
+     3,
+     -150
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "furious",
+     "keep": true
+    },
+    {
+     "who": "teacher",
+     "do": "turn",
+     "at": "w4",
+     "yaw": -20
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": "w5",
+     "face": "terror"
+    },
+    {
+     "who": "teacher",
+     "do": "fall_back",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:beast",
+     "size": "medium",
+     "az": 10,
+     "at": 0,
+     "height": "chest",
+     "world_az": true,
+     "punch": "w3"
+    },
+    {
+     "on": "teacher",
+     "size": "wide",
+     "az": -12,
+     "at": "w5",
+     "height": "ground",
+     "world_az": true,
+     "kick": "w6"
+    }
+   ],
+   "look": "rage",
+   "frames": [
+    {
+     "name": "beast",
+     "pos": [
+      0,
+      -11,
+      0
+     ],
+     "size": [
+      17,
+      6,
+      25
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "shutNone",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:shut",
+     "scale": 3.0,
+     "star": true,
+     "hide": "w5"
+    },
+    {
+     "id": "roarw5",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:roar",
+     "scale": 3.0,
+     "star": true,
+     "show": "w5"
+    }
+   ],
+   "props": [
+    {
+     "prop": "bolt",
+     "name": "lightning",
+     "pos": [
+      -6,
+      -5,
+      0.1
+     ],
+     "scale": 2.6,
+     "yaw": 0,
+     "show": "w2",
+     "hide": "w2+0.15"
+    },
+    {
+     "prop": "bolt",
+     "name": "lightning",
+     "pos": [
+      5,
+      -5,
+      0.1
+     ],
+     "scale": 2.8,
+     "yaw": 0,
+     "show": "w3",
+     "hide": "w3+0.18"
+    },
+    {
+     "prop": "bolt",
+     "name": "lightning",
+     "pos": [
+      -1,
+      -4.5,
+      0.1
+     ],
+     "scale": 2.6,
+     "yaw": 0,
+     "show": "w3+0.3",
+     "hide": "w3+0.5"
+    }
+   ],
+   "fx": [
+    {
+     "t": "w2",
+     "kind": "flash",
+     "color": "#ffffff",
+     "half": 2.0,
+     "peak": 0.22,
+     "frames": 4
+    },
+    {
+     "t": "w3",
+     "kind": "flash",
+     "color": "#ffffff",
+     "half": 2.0,
+     "peak": 0.25,
+     "frames": 4
+    },
+    {
+     "t": "w6",
+     "kind": "dust",
+     "pos": [
+      0,
+      -3,
+      0
+     ],
+     "n": 16,
+     "spread": 9,
+     "size": 1.8
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w2",
+     0.7
+    ],
+    [
+     "thud",
+     "w3",
+     0.8
+    ],
+    [
+     "whoosh",
+     "w6",
+     1.0
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "My mom threw the bus. He ate it.",
+   "set": "kingdom",
+   "place": {
+    "mom": [
+     7,
+     3,
+     160
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "furious",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "turn",
+     "at": "w5",
+     "yaw": 30
+    },
+    {
+     "who": "mom",
+     "do": "shock",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:beast",
+     "size": "medium",
+     "az": -8,
+     "at": 0,
+     "height": "chest",
+     "world_az": true,
+     "amount": 0.25,
+     "punch": "w6"
+    },
+    {
+     "on": "prop:face",
+     "size": "medium",
+     "az": 0,
+     "at": "w5+0.25",
+     "height": "chest",
+     "world_az": true,
+     "punch": "w7"
+    }
+   ],
+   "look": "rage",
+   "frames": [
+    {
+     "name": "beast",
+     "pos": [
+      0,
+      -11,
+      0
+     ],
+     "size": [
+      17,
+      6,
+      25
+     ]
+    },
+    {
+     "name": "face",
+     "pos": [
+      0,
+      -5,
+      12
+     ],
+     "size": [
+      13,
+      2,
+      10
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "roarNone",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:roar",
+     "scale": 3.0,
+     "star": true,
+     "hide": "w6+0.1"
+    },
+    {
+     "id": "shutw6+0.1",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:shut",
+     "scale": 3.0,
+     "star": true,
+     "show": "w6+0.1"
+    }
+   ],
+   "bus_prop": [
+    {
+     "path": [
+      [
+       0,
+       7,
+       2,
+       -110,
+       7,
+       0,
+       0.8
+      ],
+      [
+       "w1",
+       7,
+       2,
+       -110,
+       7.4,
+       0,
+       0.8
+      ],
+      [
+       "w3",
+       4,
+       -2,
+       -105,
+       16,
+       0,
+       0.55
+      ],
+      [
+       "w5",
+       0.5,
+       -4,
+       -90,
+       16,
+       0,
+       0.3
+      ],
+      [
+       "w6",
+       0,
+       -6.5,
+       -90,
+       13.6,
+       0,
+       0.12
+      ]
+     ],
+     "hide": "w6"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w1",
+     0.9
+    ],
+    [
+     "boing",
+     "w6+0.1",
+     0.9
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The mayor ran away.",
+   "set": "kingdom",
+   "place": {
+    "mayor": [
+     -1,
+     -3,
+     -5
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "run",
+     "at": 0,
+     "to": [
+      1,
+      9
+     ],
+     "stop": false
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    }
+   ],
+   "shots": [
+    {
+     "on": "mayor",
+     "size": "medium",
+     "az": 6,
+     "at": 0,
+     "height": "ground",
+     "world_az": true,
+     "follow": true
+    }
+   ],
+   "look": "rage",
+   "turkeys": [
+    {
+     "id": "roarNone",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:roar",
+     "scale": 3.0,
+     "star": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Then the monster looked down at me.",
+   "set": "kingdom",
+   "place": {
+    "red": [
+     0,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "red",
+     "do": "shock",
+     "at": 0.3
+    }
+   ],
+   "shots": [
+    {
+     "on": "red",
+     "size": "wide",
+     "az": 8,
+     "at": 0,
+     "height": "ground",
+     "world_az": true
+    },
+    {
+     "on": "prop:face",
+     "size": "medium",
+     "az": 0,
+     "at": "w3",
+     "height": "chest",
+     "world_az": true,
+     "amount": 0.35
+    }
+   ],
+   "look": "rage",
+   "frames": [
+    {
+     "name": "face",
+     "pos": [
+      0,
+      -5,
+      12
+     ],
+     "size": [
+      13,
+      2,
+      10
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "shutNone",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:shut",
+     "scale": 3.0,
+     "star": true
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w3",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And I saw his eyes. They were not angry. They were tired.",
+   "set": "kingdom",
+   "place": {
+    "red": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "red",
+     "do": "face",
+     "at": "w7",
+     "face": "teary"
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:eyes",
+     "size": "medium",
+     "az": -4,
+     "at": 0,
+     "height": "chest",
+     "world_az": true,
+     "amount": 0.3
+    },
+    {
+     "on": "red",
+     "size": "close",
+     "az": 8,
+     "at": "w5",
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "on": "prop:eyes",
+     "size": "medium",
+     "az": 5,
+     "at": "w9",
+     "height": "chest",
+     "world_az": true,
+     "amount": 0.3
+    }
+   ],
+   "look": "moon",
+   "frames": [
+    {
+     "name": "eyes",
+     "pos": [
+      0,
+      -5,
+      15.5
+     ],
+     "size": [
+      8,
+      2,
+      5.5
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "shutNone",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:shut",
+     "scale": 3.0,
+     "star": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "He had not slept for a hundred years.",
+   "set": "kingdom",
+   "place": {
+    "red": [
+     4.5,
+     3,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "red",
+     "do": "look",
+     "at": 0.2,
+     "turn": -25,
+     "nod": -12
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:beast",
+     "size": "medium",
+     "az": -10,
+     "at": 0,
+     "height": "chest",
+     "world_az": true,
+     "amount": 0.2
+    }
+   ],
+   "look": "moon",
+   "frames": [
+    {
+     "name": "beast",
+     "pos": [
+      0,
+      -11,
+      0
+     ],
+     "size": [
+      17,
+      6,
+      25
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "shutNone",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:shut",
+     "scale": 3.0,
+     "star": true
+    }
+   ],
+   "signs": [
+    {
+     "text": "100 YEARS",
+     "pos": [
+      0,
+      -5,
+      27
+     ],
+     "show": "w6",
+     "color": "#facc15",
+     "size": 2.2
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "So I took a deep breath, and I yawned.",
+   "set": "kingdom",
+   "place": {
+    "red": [
+     0,
+     3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "red",
+     "do": "look",
+     "at": "w3",
+     "nod": -16
+    },
+    {
+     "who": "red",
+     "do": "pose",
+     "at": "w8",
+     "pose": "both_arms_up",
+     "face": "yawn",
+     "keep": true
+    }
+   ],
+   "shots": [
+    {
+     "on": "red",
+     "size": "medium",
+     "az": -10,
+     "at": 0,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "on": "red",
+     "size": "close",
+     "az": 6,
+     "at": "w7",
+     "height": "chest",
+     "world_az": true,
+     "punch": "w8"
+    }
+   ],
+   "look": "moon",
+   "turkeys": [
+    {
+     "id": "shutNone",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:shut",
+     "scale": 3.0,
+     "star": true
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w3",
+     0.4
+    ],
+    [
+     "sparkle",
+     "w8",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The monster yawned too.",
+   "set": "kingdom",
+   "place": {
+    "red": [
+     0,
+     3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:face",
+     "size": "medium",
+     "az": 3,
+     "at": 0,
+     "height": "chest",
+     "world_az": true,
+     "amount": 0.25,
+     "punch": "w2"
+    }
+   ],
+   "look": "moon",
+   "frames": [
+    {
+     "name": "face",
+     "pos": [
+      0,
+      -5,
+      12
+     ],
+     "size": [
+      13,
+      2,
+      10
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "shutNone",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:shut",
+     "scale": 3.0,
+     "star": true,
+     "hide": "w2-0.05"
+    },
+    {
+     "id": "yawnw2-0.05",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:yawn",
+     "scale": 3.0,
+     "star": true,
+     "show": "w2-0.05"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w2",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And then, boom.",
+   "set": "kingdom",
+   "place": {
+    "red": [
+     0,
+     4,
+     0
+    ],
+    "c1": [
+     -8,
+     1,
+     -20
+    ],
+    "c4": [
+     8,
+     1,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "hop",
+     "at": "w2+0.15"
+    },
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "c1",
+     "do": "hop",
+     "at": "w2+0.1"
+    },
+    {
+     "who": "c4",
+     "do": "hop",
+     "at": "w2+0.12"
+    },
+    {
+     "who": "c1",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "c4",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:low",
+     "size": "medium",
+     "az": 6,
+     "at": 0,
+     "height": "chest",
+     "world_az": true,
+     "kick": "w2",
+     "amount": 0.15
+    }
+   ],
+   "look": "moon",
+   "frames": [
+    {
+     "name": "low",
+     "pos": [
+      0,
+      -9,
+      0
+     ],
+     "size": [
+      16,
+      6,
+      18
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "yawnNone",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:yawn",
+     "scale": 3.0,
+     "star": true,
+     "hide": "w1+0.1"
+    },
+    {
+     "id": "sleepw1+0.1",
+     "at": [
+      0,
+      -13,
+      0
+     ],
+     "style": "hillbeast:sleep",
+     "scale": 3.0,
+     "star": true,
+     "z_keys": [
+      [
+       "w1",
+       9
+      ],
+      [
+       "w2",
+       0
+      ]
+     ],
+     "show": "w1+0.1"
+    }
+   ],
+   "fx": [
+    {
+     "t": "w2",
+     "kind": "dust",
+     "pos": [
+      -9,
+      -6,
+      0
+     ],
+     "n": 18,
+     "spread": 11,
+     "size": 2.4
+    },
+    {
+     "t": "w2",
+     "kind": "dust",
+     "pos": [
+      9,
+      -6,
+      0
+     ],
+     "n": 18,
+     "spread": 11,
+     "size": 2.4
+    },
+    {
+     "t": "w2",
+     "kind": "dust",
+     "pos": [
+      0,
+      -3,
+      0
+     ],
+     "n": 14,
+     "spread": 9,
+     "size": 2
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w2",
+     1.0
+    ],
+    [
+     "thud",
+     "w2+0.08",
+     1.0
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Now he sleeps right in front of our school.",
+   "set": "school_front",
+   "place": {
+    "red": [
+     -5,
+     1.5,
+     -10
+    ],
+    "mia": [
+     5,
+     1.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "red",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      0,
+      -6
+     ],
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "wave",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "on": "prop:low",
+     "size": "medium",
+     "az": 10,
+     "at": 0,
+     "height": "chest",
+     "world_az": true,
+     "amount": 0.2
+    }
+   ],
+   "frames": [
+    {
+     "name": "low",
+     "pos": [
+      0,
+      -9,
+      0
+     ],
+     "size": [
+      17,
+      6,
+      19
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sleepNone",
+     "at": [
+      0,
+      -13.5,
+      0
+     ],
+     "style": "hillbeast:sleep",
+     "scale": 3.0,
+     "star": true
+    }
+   ],
+   "signs": [
+    {
+     "text": "Zzz",
+     "pos": [
+      -6.5,
+      -3.5,
+      15.5
+     ],
+     "show": "w2",
+     "color": "#93c5fd",
+     "size": 1.6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I am a hero.",
+   "set": "kingdom",
+   "place": {
+    "red": [
+     0,
+     2.5,
+     0
+    ],
+    "mom": [
+     -4.4,
+     0,
+     -15
+    ],
+    "mia": [
+     4.4,
+     0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips",
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "loop",
+     "at": 0,
+     "kind": "tantrum"
+    },
+    {
+     "who": "mia",
+     "do": "loop",
+     "at": 0,
+     "kind": "tantrum"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "on": "red",
+     "size": "medium",
+     "az": 8,
+     "at": 0,
+     "height": "ground",
+     "world_az": true,
+     "punch": "w3"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "red",
+     "n": 10,
+     "cols": 5,
+     "gap": 3.6,
+     "row": 3,
+     "back": 6,
+     "loop": "tantrum",
+     "loop_at": 0,
+     "avatars": [
+      "zoe",
+      "theo",
+      "nora",
+      "kai",
+      "lily",
+      "rosa",
+      "jax",
+      "skye",
+      "fogg",
+      "pizza_guy"
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And nobody ever rings the school bell again.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     -2.4,
+     1.5,
+     -8
+    ],
+    "teacher": [
+     2.4,
+     1.5,
+     8
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mayor",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "teacher",
+     "do": "shock",
+     "at": "w7+0.1"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "mayor",
+      "teacher"
+     ],
+     "size": "medium",
+     "az": 6,
+     "at": 0,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "on": "prop:nap",
+     "size": "medium",
+     "az": -6,
+     "at": "w4",
+     "height": "chest",
+     "world_az": true,
+     "amount": 0.3,
+     "punch": "w7"
+    }
+   ],
+   "frames": [
+    {
+     "name": "nap",
+     "pos": [
+      0,
+      -1.5,
+      1.5
+     ],
+     "size": [
+      13,
+      2,
+      9.5
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sleepNone",
+     "at": [
+      0,
+      -13.5,
+      0
+     ],
+     "style": "hillbeast:sleep",
+     "scale": 3.0,
+     "star": true,
+     "hide": "w7"
+    },
+    {
+     "id": "peekw7",
+     "at": [
+      0,
+      -13.5,
+      0
+     ],
+     "style": "hillbeast:peek",
+     "scale": 3.0,
+     "star": true,
+     "show": "w7"
+    }
+   ],
+   "signs": [
+    {
+     "text": "SHHH!",
+     "pos": [
+      0,
+      1.5,
+      7.4
+     ],
+     "show": "w1",
+     "hide": "w4",
+     "color": "#f87171",
+     "size": 0.9
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w7",
+     0.8
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}

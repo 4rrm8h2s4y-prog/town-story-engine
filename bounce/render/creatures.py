@@ -9,6 +9,8 @@ Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size 
   dog         a friendly brown dog with floppy ears and a red collar (scale 0.8)
   gatekeeper  the maze's stone giant ("gatekeeper[:reach|:wide][:red]"); use scale 3.5-4.5
 
+  hillbeast   a sleepy hill giant with trees on its back; options "shut|roar|yawn|sleep|peek" (scale 3-3.5)
+
 Wing pivots are empties named "bugwing_L/R"; sets.prop() keyframes their flap along the prop's path.
 Used through the turkey/creature system: plan beat "turkeys": [{"id": "q", "style": "queen", "scale": 4, ...}].
 """
@@ -16,7 +18,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "hillbeast")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -194,6 +196,102 @@ def gatekeeper(k, pose="down", red=False):
             piv.rotation_euler = (math.radians(6), math.radians(sx * 6), 0)
 
 
+def hillbeast(k, mode="shut"):
+    """A walking hill (2026-12-31): violet shaggy giant with grass, flowers and little trees on its head and back,
+    droopy ears, an underbite with two tusks, red overtired eyes and heavy bags. About 8 tall at scale 1.
+    mode: shut | roar (mouth open) | yawn (mouth huge, eyes shut) | sleep (lies flat like a hill) | peek (asleep,
+    one eye open). Swap variants with show / hide."""
+    import random
+    rng = random.Random(4)
+    fur, fur2, fur3, skin = "#5b4a94", "#6d5bb0", "#46387a", "#b9a5e6"
+    grass, grass2, dark, bag = "#58b03f", "#79cc4e", "#2a1036", "#33265c"
+    low = mode in ("sleep", "peek")
+    bz, hz, hy = (2.2, 2.3, 2.6) if low else (3.4, 6.1, 1.0)
+    # body + shaggy fur plates
+    k.box((5.4, 4.0, 4.4), (0, -0.4, bz), fur, rough=0.95, bevel=0.5)
+    k.box((3.6, 0.5, 3.2), (0, 1.55, bz - 0.2), skin, rough=0.9, bevel=0.2)
+    for i in range(46):
+        sx = rng.choice((-1, 1))
+        z = bz + rng.uniform(-1.9, 1.9)
+        k.box((0.5, rng.uniform(0.9, 1.5), rng.uniform(0.9, 1.6)), (sx * rng.uniform(2.55, 2.85), rng.uniform(-2.2, 1.3), z),
+              rng.choice((fur, fur2, fur3)), rot=(rng.uniform(-15, 15), sx * rng.uniform(14, 34), 0), rough=0.95, bevel=0.08)
+    for i in range(14):                                                                   # fringe over the belly
+        k.box((0.8, 0.4, 1.1), (-2.4 + i * 0.37, 1.62, bz + 1.55 + rng.uniform(-0.25, 0.15)), rng.choice((fur, fur2, fur3)),
+              rot=(-14, 0, rng.uniform(-8, 8)), rough=0.95, bevel=0.06)
+    # legs + arms
+    if low:
+        for sx in (-1, 1):
+            k.box((1.5, 3.4, 1.2), (sx * 3.3, 2.2, 0.6), fur2, rot=(0, 0, sx * 8), rough=0.95, bevel=0.25)
+            for j in range(3):
+                k.box((0.34, 0.7, 0.4), (sx * 3.05 + (j - 1) * 0.45, 4.05, 0.3), "#f4ead2", rough=0.5, bevel=0.1)
+    else:
+        for sx in (-1, 1):
+            k.box((1.7, 2.2, 1.6), (sx * 1.5, 0.1, 0.8), fur3, rough=0.95, bevel=0.3)
+            for j in range(3):
+                k.box((0.36, 0.6, 0.4), (sx * 1.5 + (j - 1) * 0.5, 1.35, 0.22), "#f4ead2", rough=0.5, bevel=0.1)
+            up = mode == "roar"
+            a = 62 if up else 12
+            k.box((1.4, 1.5, 3.6), (sx * (3.7 if up else 3.3), 0.7 if up else 0.4, 4.7 if up else 3.2), fur2,
+                  rot=(20 if up else 8, sx * -a, 0), rough=0.95, bevel=0.3)
+            hx, hy2, hz2 = (sx * 5.2, 1.4, 5.9) if up else (sx * 3.75, 0.9, 1.4)
+            k.box((1.7, 1.7, 1.4), (hx, hy2, hz2), fur, rough=0.95, bevel=0.3)
+            for j in range(3):
+                k.box((0.34, 0.4, 0.8), (hx + (j - 1) * 0.5, hy2 + 0.75, hz2 + (0.75 if up else -0.6)), "#f4ead2",
+                      rot=(20 if up else -10, 0, 0), rough=0.5, bevel=0.1)
+    # head
+    k.box((4.6, 3.2, 2.9), (0, hy, hz), fur, rough=0.95, bevel=0.45)
+    fy = hy + 1.62
+    k.box((4.0, 0.25, 2.0), (0, fy, hz + 0.1), skin, rough=0.9, bevel=0.12)
+    for sx in (-1, 1):                                                                    # droopy ears
+        k.box((0.6, 1.2, 2.2), (sx * 2.75, hy - 0.1, hz + 0.1), fur2, rot=(0, sx * -24, 0), rough=0.95, bevel=0.2)
+        k.box((0.2, 0.7, 1.5), (sx * 2.98, hy + 0.25, hz), skin, rot=(0, sx * -24, 0), rough=0.9, bevel=0.08)
+    shut_eyes = mode in ("yawn", "sleep", "peek")
+    for sx in (-1, 1):
+        ex, ez = sx * 1.02, hz + 0.45
+        if shut_eyes and not (mode == "peek" and sx == 1):
+            k.box((1.3, 0.3, 0.95), (ex, fy + 0.14, ez), fur2, rough=0.9, bevel=0.14)              # lid
+            k.box((1.2, 0.12, 0.16), (ex, fy + 0.32, ez - 0.28), dark, rot=(0, sx * -8, 0), rough=0.6, bevel=0.03)
+        else:
+            k.box((1.3, 0.2, 0.95), (ex, fy + 0.12, ez), "#ff3b1f", emit=4.0, rough=0.4, bevel=0.1)    # red eye
+            k.box((0.34, 0.12, 0.42), (ex * 0.9, fy + 0.26, ez - 0.08), "#1a0508", rough=0.3, bevel=0.05)
+            k.box((1.45, 0.4, 0.38), (ex, fy + 0.2, ez + 0.36), fur3, rot=(0, sx * 9, 0), rough=0.95, bevel=0.1)  # heavy lid
+        k.box((1.15, 0.22, 0.26), (ex, fy + 0.16, ez - 0.68), bag, rough=0.9, bevel=0.1)            # bags
+        k.box((0.85, 0.2, 0.18), (ex, fy + 0.14, ez - 0.95), bag, rough=0.9, bevel=0.08)
+    k.box((0.9, 0.5, 0.5), (0, fy + 0.25, hz - 0.35), fur3, rough=0.8, bevel=0.15)                  # nose
+    # mouth: jaw drops by `op`
+    op = dict(roar=1.5, yawn=2.2).get(mode, 0.15)
+    jz = hz - 1.35
+    if op > 1:
+        k.box((3.4, 0.5, op + 0.5), (0, fy - 0.1, jz - op / 2 + 0.25), dark, rough=0.9, bevel=0.15)
+        k.box((1.9, 0.6, 0.5), (0, fy + 0.15, jz - op + 0.45), "#e2577f", rough=0.6, bevel=0.2)     # tongue
+        for j in range(5):
+            k.box((0.36, 0.3, 0.45), (-1.3 + j * 0.65, fy + 0.18, jz + 0.25), "#fff7e0", rough=0.4, bevel=0.08)
+        for sx in (-1, 1):
+            k.box((0.55, 0.9, op + 0.3), (sx * 1.95, fy - 0.35, jz - op / 2 + 0.1), fur2, rough=0.95, bevel=0.15)
+    k.box((4.3, 1.5, 0.8), (0, fy - 0.35, jz - op), fur2, rough=0.95, bevel=0.25)
+    for sx in (-1, 1):
+        k.cyl(0.32, 1.3, (sx * 1.45, fy + 0.3, jz - op + 0.75), "#fff0c4", r2=0.06, sides=10, rough=0.4)   # tusks
+    # the hill on top: grass, flowers, trees
+    k.box((4.8, 3.3, 0.5), (0, hy - 0.05, hz + 1.55), grass, rough=0.95, bevel=0.2)
+    top = bz + 2.3
+    k.box((5.6, 3.4, 0.5), (0, -1.0, top), grass, rough=0.95, bevel=0.2)
+    for i in range(16):
+        x = -2.3 + i * 0.3
+        k.box((0.4, 0.3, rng.uniform(0.4, 0.8)), (x, hy + 1.55, hz + 1.38), rng.choice((grass, grass2)), rot=(-8, 0, 0),
+              rough=0.95, bevel=0.05)
+    trees = [(-1.5, hy - 0.5, hz + 1.8, 1.0), (1.3, hy - 0.8, hz + 1.8, 1.35), (0.1, hy - 1.1, hz + 1.8, 0.8)]
+    if low:
+        trees += [(-1.6, -1.6, top + 0.2, 1.4), (1.8, -1.4, top + 0.2, 1.1), (0.2, -2.0, top + 0.2, 1.6)]
+    for (x, y, z, q) in trees:
+        k.cyl(0.14 * q, 0.7 * q, (x, y, z + 0.3 * q), "#7a4a2c", sides=8)
+        for j in range(3):
+            k.cyl((0.75 - 0.17 * j) * q, 0.75 * q, (x, y, z + (0.85 + 0.48 * j) * q), ("#2f8f4a", "#3aa556")[j % 2], r2=0.12 * q,
+                  sides=9, rough=0.9)
+    for i in range(9):
+        c = rng.choice(("#ff7ab8", "#ffd23f", "#ffffff"))
+        k.sphere(0.14, (rng.uniform(-2.1, 2.1), hy + rng.uniform(0.2, 1.3), hz + 1.88), c, rough=0.6)
+
+
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
@@ -212,6 +310,8 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
         opts = arg.split(":") if arg else []
         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
+    elif style == "hillbeast":
+        hillbeast(k, mode=arg or "shut")
     else:
         raise ValueError("unknown creature style %r" % style_spec)
     k.root.location = loc

@@ -606,12 +606,21 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+def bolt(k):
+    """A cartoon lightning bolt, 9 tall, glowing."""
+    pts = [(0, 0), (0.9, 2.2), (-0.5, 3.0), (0.8, 5.6), (-0.7, 6.4), (0.4, 9.0)]
+    for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+        L = math.hypot(x1 - x0, z1 - z0)
+        k.box((0.42, 0.25, L + 0.25), ((x0 + x1) / 2, 0, (z0 + z1) / 2), "#fff36a", emit=7.0, bevel=0.03,
+              rot=(0, math.degrees(math.atan2(x1 - x0, z1 - z0)), 0))
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon bolt").split()}
 
 
 def build(name, parent=None):

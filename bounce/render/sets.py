@@ -89,6 +89,24 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
     ambient=dict(color="#b48ad8", strength=0.55),
     sky=[(0.0, "#ffcf8a"), (0.05, "#ff9a62"), (0.2, "#e2607a"), (0.55, "#6a4aa8"), (1.0, "#2d2a6e")],
     clouds=[(0.5, "#d9879a"), (0.75, "#ffd2a8")])
+LOOKS["golden"] = dict(LOOKS["day"], sat=1.12,          # fairy-tale afternoon: honey sun, cream-to-teal sky
+    haze=dict(color="#f7dcb0", start=70.0, scale=190.0, max=0.6),
+    sun=dict(energy=3.3, elev=34.0, az=-48.0, color="#ffd08a", angle=2.0),
+    ambient=dict(color="#c3a6d8", strength=0.62),
+    sky=[(0.0, "#ffe9bd"), (0.08, "#f9d9a4"), (0.28, "#8fcfd0"), (0.7, "#3f97b8"), (1.0, "#2c7ea6")],
+    clouds=[(0.5, "#f1cfa0"), (0.75, "#fff8e6")])
+LOOKS["moon"] = dict(LOOKS["day"], exposure=0.3, bloom=0.6, # bright blue storybook night (faces stay readable)
+    haze=dict(color="#2a3a78", start=40.0, scale=120.0, max=0.75),
+    sun=dict(energy=1.7, elev=42.0, az=-40.0, color="#b9c8ff", angle=2.0),
+    ambient=dict(color="#7486e6", strength=0.72),
+    sky=[(0.0, "#3b4fa0"), (0.12, "#2a3a86"), (0.4, "#17225c"), (1.0, "#0a1034")],
+    clouds=[(0.5, "#2b3a7c"), (0.75, "#5a6cb8")])
+LOOKS["rage"] = dict(LOOKS["day"], exposure=0.1, sat=1.08, contrast=0.08, bloom=0.7,   # monster attack: all red
+    haze=dict(color="#7a1828", start=55.0, scale=130.0, max=0.7),
+    sun=dict(energy=3.0, elev=30.0, az=-35.0, color="#ffb890", angle=2.0),
+    ambient=dict(color="#b0708f", strength=0.72),
+    sky=[(0.0, "#ff5a2c"), (0.1, "#c81e2a"), (0.4, "#650d22"), (1.0, "#2a0512")],
+    clouds=[(0.5, "#4a0a1c"), (0.75, "#a8243a")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -1294,7 +1312,7 @@ def prop(p, fps=24):
                                         math.radians(sx * 10))           # V-shaped, beating around 30 deg up
                     w.keyframe_insert("rotation_euler", frame=i + 1)
         if p.get("kind") == "turkey" and p.get("path"):
-            sc = p.get("scale", 1.0) * (p.get("size_mult", 1.0))
+            sc = p.get("scale", 1.0) * (0.001 if p.get("star") else 1.0)
             MOVERS.append(dict(objs=_all_children(r), keys=[(k[0], k[1], k[2], k[4] if len(k) > 4 else z)
                                                              for k in p["path"]], half=(1.6 * sc, 1.6 * sc, 1.9 * sc),
                                vis=p.get("vis")))

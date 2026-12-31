@@ -1,0 +1,10 @@
+{
+  "use": "a storybook walled town with a castle: monsters, heroes, powers, kingdom stories (looks: golden, moon, rage)",
+  "look": "golden",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-14, -10, 14, 10],
+  "regions": [],
+  "lanes": [[-60, -19, 60, -19]],
+  "spots": [[-11, -13, -20], [11, -13, 20], [-13, -7, -50], [13, -7, 50]]
+}
