@@ -1,0 +1,113 @@
+{
+ "lead": 0.15,
+ "tail": 1.1,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "In this town, everybody is born with a power. And a level.",
+   "speed": 1.14,
+   "after": 0.1,
+   "file": "hook.wav"
+  },
+  {
+   "id": "fire",
+   "text": "She got fire. Level 400.",
+   "say": "She got fire. Level four hundred.",
+   "speed": 1.14,
+   "after": 0.1,
+   "file": "fire.wav"
+  },
+  {
+   "id": "thunder",
+   "text": "He got thunder. Level 600.",
+   "say": "He got thunder. Level six hundred.",
+   "speed": 1.14,
+   "after": 0.2,
+   "file": "thunder.wav"
+  },
+  {
+   "id": "tavi",
+   "text": "And Tavi? Level 1.",
+   "say": "And Tahvee? Level one.",
+   "speed": 1.1,
+   "after": 0.2,
+   "file": "tavi.wav"
+  },
+  {
+   "id": "plus",
+   "text": "His power is plus one. He makes things one tiny bit better.",
+   "speed": 1.14,
+   "after": 0.1,
+   "file": "plus.wav"
+  },
+  {
+   "id": "rock",
+   "text": "He touched a rock. Now it's a slightly nicer rock.",
+   "speed": 1.13,
+   "after": 0.3,
+   "file": "rock.wav"
+  },
+  {
+   "id": "laugh",
+   "text": "Everybody laughs. Until the sky breaks open.",
+   "speed": 1.12,
+   "after": 0.4,
+   "file": "laugh.wav"
+  },
+  {
+   "id": "boss",
+   "text": "A monster. Level 1000. Fire does nothing. Thunder does nothing.",
+   "say": "A monster. Level one thousand. Fire does nothing. Thunder does nothing.",
+   "speed": 1.14,
+   "after": 0.3,
+   "file": "boss.wav"
+  },
+  {
+   "id": "self",
+   "text": "So Tavi puts his hand on his own heart. Plus one. Level 2.",
+   "say": "So Tahvee puts his hand on his own heart. Plus one. Level two.",
+   "speed": 1.1,
+   "after": 0.3,
+   "file": "self.wav"
+  },
+  {
+   "id": "more",
+   "text": "The monster laughs. Plus one. Plus one. Plus one!",
+   "speed": 1.14,
+   "after": 0.9,
+   "file": "more.wav"
+  },
+  {
+   "id": "stop",
+   "text": "At level 500, it stops laughing.",
+   "say": "At level five hundred, it stops laughing.",
+   "speed": 1.1,
+   "after": 0.4,
+   "file": "stop.wav"
+  },
+  {
+   "id": "hit",
+   "text": "At level 1001, Tavi hits back.",
+   "say": "At level one thousand and one, Tahvee hits back.",
+   "speed": 1.12,
+   "after": 1.9,
+   "file": "hit.wav"
+  },
+  {
+   "id": "above",
+   "text": "But high above the clouds, somebody is watching. And his level has no end.",
+   "speed": 1.1,
+   "after": 0.35,
+   "file": "above.wav"
+  },
+  {
+   "id": "mine",
+   "text": "That boy stole my power.",
+   "voice": "am_onyx",
+   "speed": 0.92,
+   "after": 0.3,
+   "file": "mine.wav"
+  }
+ ]
+}
