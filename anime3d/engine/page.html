@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf8"><style>@font-face{font-family:Mont;src:url(/fonts/Montserrat-ExtraBold.ttf);font-weight:800}body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script type="module">
+import { THREE, W, H, FX, G, clamp } from '/engine/engine.js';
+const piece = new URLSearchParams(location.search).get('piece');
+await document.fonts.load('800 60px Mont');
+const V = await (await fetch(`/pieces/${piece}/voice.json`)).json(), mod = await import(`/pieces/${piece}/scene.js`);
+const gl = document.createElement('canvas'), R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true }); R.setSize(W, H, false); R.outputColorSpace = THREE.LinearSRGBColorSpace;
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 700), out = document.getElementById('out').getContext('2d'), fx = new FX(out, cam);
+const small = document.createElement('canvas'); small.width = 270; small.height = 480; const sc = small.getContext('2d'); const blur = document.createElement('canvas'); blur.width = 270; blur.height = 480; const bc = blur.getContext('2d');
+const word = (id, n) => { const L = V.lines.find((l) => l.id === id), w = L.words.filter((x) => x.w.toLowerCase().replace(/[^a-z0-9]/g, '') === n)[0]; return w.t0; };
+const S = mod.default({ scene, cam, fx, word, V, G });
+function captions(t) { const all = V.lines.flatMap((l) => l.words.map((w, i) => ({ ...w, end: i + 1 < l.words.length ? l.words[i + 1].t0 : l.t1 + 0.12 }))); const w = all.find((w) => t >= w.t0 && t < w.end); if (!w || S.capHide?.(t)) return; const k = clamp((t - w.t0) / 0.09), s = w.w.toUpperCase(), c = out; c.save(); c.translate(W / 2, H * 0.755); const q = 1.25 - 0.25 * k; c.font = '800 96px Mont'; const wd = c.measureText(s).width, f = Math.min(1, 900 / wd); c.scale(q * f, q * f); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.strokeStyle = '#1a0c2a'; c.lineWidth = 24; c.strokeText(s, 0, 0); c.fillStyle = S.capCol?.(t) || '#ffffff'; c.fillText(s, 0, 0); c.restore(); }
+window.DUR = V.duration;
+window.frame = (t, q = 0.93) => { const o = S.update(t) || {}; cam.aspect = W / H; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); R.render(scene, cam); out.globalAlpha = 1; out.globalCompositeOperation = 'source-over'; out.filter = o.filter || 'none'; out.drawImage(gl, 0, 0); out.filter = 'none'; S.fx(t);
+  sc.filter = 'brightness(0.72) contrast(3.2)'; sc.globalCompositeOperation = 'copy'; sc.drawImage(out.canvas, 0, 0, 270, 480); bc.filter = 'blur(9px)'; bc.globalCompositeOperation = 'copy'; bc.drawImage(small, 0, 0); out.globalCompositeOperation = 'screen'; out.globalAlpha = o.bloom ?? 0.36; out.drawImage(blur, 0, 0, W, H); out.globalAlpha = 1; out.globalCompositeOperation = 'source-over';
+  const g = out.createRadialGradient(W / 2, H * 0.46, 620, W / 2, H * 0.46, 1300); g.addColorStop(0, 'rgba(20,6,40,0)'); g.addColorStop(1, 'rgba(20,6,40,.55)'); out.fillStyle = g; out.fillRect(0, 0, W, H); S.over?.(t); captions(t); return document.getElementById('out').toDataURL('image/jpeg', q).slice(23); };
+window.score = async (d, o) => (await import('/audio/audio.js')).renderScore(d, o);
+window.READY = true;
+</script>

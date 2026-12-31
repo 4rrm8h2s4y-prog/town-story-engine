@@ -1,0 +1,63 @@
+{
+ "lead": 0.15,
+ "tail": 1.0,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This monster copies every attack. So how do you beat him?",
+   "speed": 1.12,
+   "after": 0.1,
+   "file": "hook.wav"
+  },
+  {
+   "id": "punch",
+   "text": "Jaro throws his fastest punch. Copied.",
+   "speed": 1.12,
+   "after": 0.3,
+   "file": "punch.wav"
+  },
+  {
+   "id": "kick",
+   "text": "A lightning kick. Copied.",
+   "speed": 1.1,
+   "after": 0.3,
+   "file": "kick.wav"
+  },
+  {
+   "id": "power",
+   "text": "Full power! Copied. And now it's twice as strong.",
+   "speed": 1.12,
+   "after": 0.9,
+   "file": "power.wav"
+  },
+  {
+   "id": "off",
+   "text": "So Jaro does something insane. He turns his power off.",
+   "speed": 1.08,
+   "after": 0.7,
+   "file": "off.wav"
+  },
+  {
+   "id": "too",
+   "text": "And the monster copies that, too.",
+   "speed": 1.05,
+   "after": 0.7,
+   "file": "too.wav"
+  },
+  {
+   "id": "mistake",
+   "text": "Big mistake.",
+   "speed": 1.0,
+   "after": 1.7,
+   "file": "mistake.wav"
+  },
+  {
+   "id": "end",
+   "text": "Never copy somebody who is smarter than you.",
+   "speed": 1.1,
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}
