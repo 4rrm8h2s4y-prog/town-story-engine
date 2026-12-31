@@ -46,3 +46,7 @@ Look at the last words of every line in voice.json: if a word lasts under 0.02 s
 Mountains, beavers and parachutes (added with pieces/sky-beavers): peaks, pine, pineWood, beaver (up / four / swim, moods, `pilot: true`),
 beaverHead, parachute, beaverBox (`open: 1` = flat on the ground), branchBox, mule (`buck: true`), propPlane, stickDam, gnawedTree;
 rooms: workshop, planeCabin, archive.
+
+Italian square and cut-open ground (added with pieces/falling-tower): pisaSquare (whole backdrop), pisaTower (`n` storeys, `lean`, `bend`, `mood`,
+`ivy`, `found`, `bands`), pisaPose, thingFace (a face for any thing), duomo, baptistery, cypress, umbrellaPine, townWall, footSoil, woodCrane,
+bellShape, leadStack, soilCut (ground in section; `dry`, `frost`), worm (`helmet: true`). Callouts need y 0.145 or lower to pass the text check.

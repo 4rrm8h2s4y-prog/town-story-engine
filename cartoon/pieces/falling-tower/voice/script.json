@@ -1,0 +1,100 @@
+{
+ "lead": 0.15,
+ "tail": 0.9,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This tower took almost 200 years to build. And it started falling over in year five.",
+   "speed": 1.18,
+   "after": 0.06,
+   "say": "This tower took almost two hundred years to build. And it started falling over in year five.",
+   "file": "hook.wav"
+  },
+  {
+   "id": "mud",
+   "text": "Fourteen thousand tonnes of stone, on a three-metre foundation, in mud.",
+   "speed": 1.18,
+   "after": 0.06,
+   "file": "mud.wav",
+   "say": "Fourteen thousand tonnes of stone on a three meter foundation, in mud."
+  },
+  {
+   "id": "sink",
+   "text": "One side sinks. Then comes war, and nobody builds for almost a hundred years. Lucky! The mud gets time to harden.",
+   "speed": 1.18,
+   "after": 0.06,
+   "file": "sink.wav",
+   "say": "One side sinks. Then comes war and nobody builds for almost a hundred years. Lucky! The mud gets time to harden."
+  },
+  {
+   "id": "banana",
+   "text": "The next builders have a clever fix. Make the low side taller. Now it leans, and it's shaped like a banana.",
+   "speed": 1.18,
+   "after": 0.06,
+   "file": "banana.wav",
+   "say": "The next builders have a clever fix. Make the low side taller. Now it leans and it's shaped like a banana."
+  },
+  {
+   "id": "bells",
+   "text": "So they put heavy bells on top. Exactly what a falling tower needs.",
+   "speed": 1.18,
+   "after": 0.06,
+   "file": "bells.wav"
+  },
+  {
+   "id": "path",
+   "text": "In 1838, an architect digs a path around the bottom. Water shoots in. It leans more.",
+   "speed": 1.18,
+   "after": 0.06,
+   "say": "In eighteen thirty-eight an architect digs a path around the bottom. Water shoots in. It leans more.",
+   "file": "path.wav"
+  },
+  {
+   "id": "cement",
+   "text": "In 1934, engineers pump cement into the base. It leans more.",
+   "speed": 1.18,
+   "after": 0.06,
+   "say": "In nineteen thirty-four engineers pump cement into the base. It leans more.",
+   "file": "cement.wav"
+  },
+  {
+   "id": "lead",
+   "text": "In 1993, they stack 600 tonnes of lead on the high side. It works! But it's ugly.",
+   "speed": 1.18,
+   "after": 0.06,
+   "say": "In nineteen ninety-three they stack six hundred tonnes of lead on the high side. It works! But it's ugly.",
+   "file": "lead.wav"
+  },
+  {
+   "id": "freeze",
+   "text": "So they freeze the ground, to hide cables instead. And one night, the tower moves again.",
+   "speed": 1.18,
+   "after": 0.06,
+   "file": "freeze.wav",
+   "say": "So they freeze the ground to hide cables instead. And one night the tower moves again."
+  },
+  {
+   "id": "dig",
+   "text": "Then comes the silliest idea. Dig out mud, but under the high side. And slowly, the tower comes back.",
+   "speed": 1.18,
+   "after": 0.06,
+   "file": "dig.wav",
+   "say": "Then comes the silliest idea. Dig out mud, but under the high side. And slowly the tower comes back."
+  },
+  {
+   "id": "quake",
+   "text": "And that terrible mud? It helped the tower survive four earthquakes.",
+   "speed": 1.18,
+   "after": 0.3,
+   "file": "quake.wav"
+  },
+  {
+   "id": "why",
+   "text": "So why isn't it straight? They stopped on purpose. Because who would visit the Straight Tower of Pisa?",
+   "speed": 1.16,
+   "after": 0.06,
+   "file": "why.wav"
+  }
+ ]
+}
