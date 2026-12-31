@@ -505,6 +505,8 @@ def build_beat(plan, i):
                 S.effect(t + 0.1, "sfx", name="whoosh", gain=0.35)
         elif verb == "fall":
             fall_now(S, a, t, face=d.get("face", "love"), direction=d.get("direction", 1))
+            if d.get("to_floor"):                    # falls off a chair: from seat height down to the ground
+                a.move(max(0.0, t - 0.2), 0.2, {"root.z": 0.0}, ease="in")
             S.effect(t, "sfx", name="thud", gain=d.get("gain", 0.8))
             falls.append((t, a))
         elif verb == "drop":
@@ -624,7 +626,7 @@ def build_beat(plan, i):
             else:
                 st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props)
             st_["box"] = False
-            done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
+            done = SI.sit(a, t - 0.9 if d.get("seated") else t, seat=st_, scene=S, face=d.get("face"))
             if on.startswith("swing"):
                 done = U.hold_ropes(a, done)
             SI.sit_idle(a, done, at(d["until"]) if "until" in d else dur)
@@ -650,21 +652,36 @@ def build_beat(plan, i):
             x1, y1 = d["to"]
             yaw = math.degrees(math.atan2(-(x1 - x0), (y1 - y0)))
             ride = d.get("dur", 2.0)
-            done = SI.sit(a, t, seat=dict(x=x0, y=y0, yaw=yaw, h=1.6, box=False), scene=S, face=d.get("face"))
-            cx, cy = a.value("root.x", done), a.value("root.y", done)
-            a.move(done, ride, {"root.x": cx + (x1 - x0), "root.y": cy + (y1 - y0)}, ease="linear")
-            n = max(2, int(ride / 0.2))
+            # "rolling": already seated and moving at t. "ease": "out" = brakes to a stop. "to" = the start + 0.02: rocks in place
+            t_sit = t - 0.9 if d.get("rolling") else t
+            done = SI.sit(a, t_sit, seat=dict(x=x0, y=y0, yaw=yaw, h=1.6, box=False), scene=S, face=d.get("face"))
+            if d.get("rolling"):
+                done = t
+            n = max(2, int(ride / d.get("beat", 0.2)))
+            eu = (lambda u: 1 - (1 - u) ** 2) if d.get("ease") == "out" else (lambda u: u)
+            a.hold(done, ["root.x", "root.y"])
+            for k in range(1, n + 1):
+                u = eu(k / n)
+                a.ch["root.x"].key(done + k * ride / n, x0 + (x1 - x0) * u, "linear")
+                a.ch["root.y"].key(done + k * ride / n, y0 + (y1 - y0) * u, "linear")
             for k in range(n):                       # rock back and forth while rolling
                 a.move(done + k * ride / n, ride / n, {"torso.pitch": 10 if k % 2 else -8, "head.nod": 6 if k % 2 else -4},
                        ease="out")
-            fy = math.radians(yaw)
-            ox, oy = math.sin(fy) * 0.0, -math.cos(fy) * 0.0
-            keys = [(0.0, x0, y0, yaw, 0.0, 0.0), (done, x0, y0, yaw, 0.0, 0.0)]
+            keys = [(0.0, x0, y0, yaw, 0.0, 0.0), (done, x0, y0, yaw, 0.0, 0.0)] if done > 0.01 else []
             for k in range(n + 1):
                 tk = done + k * ride / n
-                u = k / n
-                keys.append((tk, x0 + (x1 - x0) * u + ox, y0 + (y1 - y0) * u + oy, yaw, 0.0, (9 if k % 2 else -9)))
-            S.props.append(dict(kind="lib", prop="rocking_chair", name="rocking chair", said=True, pos=(x0, y0, 0.0),
+                u = eu(k / n)
+                keys.append((tk, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, yaw, 0.0, (9 if k % 2 else -9) if k < n else 0))
+            if d.get("kick_at") is not None:         # the chair skids away behind when the feet hit the floor
+                tk, back_ = at(d["kick_at"]), d.get("kick", 2.8)
+                keys = [q for q in keys if q[0] < tk]
+                px, py = keys[-1][1], keys[-1][2]
+                bx, by = math.sin(math.radians(yaw)), -math.cos(math.radians(yaw))
+                keys.append((tk, px, py, yaw, 0.0, 0.0))
+                for q in range(1, 6):
+                    u = 1 - (1 - q / 5) ** 2
+                    keys.append((tk + 0.08 * q, px + bx * back_ * u, py + by * back_ * u, yaw, 0.0, 12 * (1 - u)))
+            S.props.append(dict(kind="lib", prop="rocking_chair", name=d.get("chair", "rocking chair"), said=True, pos=(x0, y0, 0.0),
                                 yaw=yaw, scale=1.0, size=propinfo.size("rocking_chair"), path=keys))
             walkers.append((t, a))
         elif verb == "ride":                         # {"to": [x, y], "until": "w9"}: pedal a bike there

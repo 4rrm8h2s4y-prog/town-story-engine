@@ -529,10 +529,11 @@ def park(rng, lk):
         place("park_bench", (x, -4.6, 0.0), yaw=180, occ=True)
     for x in (-18.0, 18.0):
         place("bin", (x + 3.0, -4.5, 0.0), yaw=0, occ=True)
-    for (x, y) in ((-16.0, 16.0), (14.0, 18.0), (40.0, 14.0)):
+    for (x, y) in ((40.0, 14.0),):
         place("picnic", (x, y, 0.0), yaw=rng.uniform(-20, 20), occ=True)
     for x in (-40.0, -8.0, 22.0, 52.0):
-        place("lamp", (x, 4.2, 0.1), yaw=0, scale=0.9, occ=True)
+        if x in (-40.0, 52.0):            # keep the camera side clear
+            place("lamp", (x, 4.2, 0.1), yaw=0, scale=0.9, occ=True)
         place("lamp", (x + 16, -4.2, 0.1), yaw=180, scale=0.9, occ=True)
     T = Batch("park_trees")
     leaf = mat("tree_leaf", "#3fa548", 0.8)
@@ -545,7 +546,7 @@ def park(rng, lk):
         x, y = math.cos(a) * r, math.sin(a) * r
         if abs(y) < 9 or (abs(x - 2) < 26 and -62 < y < -18) or math.hypot(x - 28, y + 24) < 12:
             continue
-        if y > 0 and abs(x) < 10 + 0.3 * y:
+        if y > 0 and abs(x) < 34 + 0.3 * y:
             continue
         if rng.random() < 0.65:
             _round_tree(T, x, y, rng.uniform(1.0, 1.6), rng.choice((leaf, leaf2)), trunk, rng)
