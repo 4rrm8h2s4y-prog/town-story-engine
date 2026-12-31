@@ -50,3 +50,7 @@ rooms: workshop, planeCabin, archive.
 Italian square and cut-open ground (added with pieces/falling-tower): pisaSquare (whole backdrop), pisaTower (`n` storeys, `lean`, `bend`, `mood`,
 `ivy`, `found`, `bands`), pisaPose, thingFace (a face for any thing), duomo, baptistery, cypress, umbrellaPine, townWall, footSoil, woodCrane,
 bellShape, leadStack, soilCut (ground in section; `dry`, `frost`), worm (`helmet: true`). Callouts need y 0.145 or lower to pass the text check.
+
+Beetles, a sea voyage and the Galapagos (added with pieces/beetle-boy): beetle (moods, `kick`, `walk`, `hat`, `bag`), oakWood (whole backdrop),
+fern, bigLog, rat, tallShip, quay (whole backdrop, `ship: fn`), tortoise (a rider's feet go 42 above its feet), finch (`beak` big / thin / hook / small / 0..1,
+`fly`, `hop`), lavaShore (whole backdrop), barnacle (`face`), roast; emu takes `rhea: true`. Captions need y 0.77 or less to pass the text check.

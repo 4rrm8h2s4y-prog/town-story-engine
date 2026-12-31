@@ -1,0 +1,91 @@
+{
+ "lead": 0.15,
+ "tail": 1.0,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This student just put a live beetle in his mouth. On purpose.",
+   "speed": 1.12,
+   "after": 0.12,
+   "file": "hook.wav"
+  },
+  {
+   "id": "why",
+   "text": "He had a rare one in each hand. Then he saw a third. So, pop. And it squirted burning juice on his tongue.",
+   "speed": 1.16,
+   "after": 0.12,
+   "file": "why.wav"
+  },
+  {
+   "id": "dad",
+   "text": "His dad had warned him. You only care about dogs and catching rats. You will be a disgrace!",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "dad.wav"
+  },
+  {
+   "id": "doctor",
+   "text": "He tried to become a doctor. He ran out of the operating room.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "doctor.wav"
+  },
+  {
+   "id": "nose",
+   "text": "Then a ship needed someone to sail around the world. But the captain almost said no. Because of his nose.",
+   "speed": 1.16,
+   "after": 0.12,
+   "file": "nose.wav"
+  },
+  {
+   "id": "sick",
+   "text": "The trip should take two years. It took five. And he was horribly seasick.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "sick.wav"
+  },
+  {
+   "id": "bird",
+   "text": "For months, he looked for one rare bird. He finally found it. On his dinner plate.",
+   "speed": 1.15,
+   "after": 0.12,
+   "file": "bird.wav"
+  },
+  {
+   "id": "ride",
+   "text": "He rode giant tortoises, and could barely stay on.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "ride.wav"
+  },
+  {
+   "id": "finch",
+   "text": "He brought home little birds, but forgot to write down which island they came from. Then an expert looked closer. They were all finches, with different beaks.",
+   "speed": 1.17,
+   "after": 0.1,
+   "file": "finch.wav"
+  },
+  {
+   "id": "idea",
+   "text": "So he had a giant idea. What if animals slowly change? He kept it quiet for twenty years, and spent eight of them studying barnacles.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "idea.wav"
+  },
+  {
+   "id": "book",
+   "text": "Then he wrote the book. The shops grabbed every copy, and science was never the same.",
+   "speed": 1.15,
+   "after": 0.75,
+   "file": "book.wav"
+  },
+  {
+   "id": "end",
+   "text": "His name was Charles Darwin. And the beetle? It got away.",
+   "speed": 1.1,
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}
