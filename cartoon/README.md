@@ -54,3 +54,8 @@ bellShape, leadStack, soilCut (ground in section; `dry`, `frost`), worm (`helmet
 Beetles, a sea voyage and the Galapagos (added with pieces/beetle-boy): beetle (moods, `kick`, `walk`, `hat`, `bag`), oakWood (whole backdrop),
 fern, bigLog, rat, tallShip, quay (whole backdrop, `ship: fn`), tortoise (a rider's feet go 42 above its feet), finch (`beak` big / thin / hook / small / 0..1,
 `fly`, `hop`), lavaShore (whole backdrop), barnacle (`face`), roast; emu takes `rhea: true`. Captions need y 0.77 or less to pass the text check.
+
+Echo and night (added with pieces/echo-power): kidRoom (whole backdrop; `bed`, `light`, `poster: false`), echoDark (darkness that a click lights up:
+list of `{ t0, x, y, col, v }`), starEyes (nova's eyes in the dark), bat (`hang`, `click`, moods), cat, armchair, floorLamp, nightValley (whole backdrop),
+mazePlan + mazeWalls, scanRoom, brainSide (`hot`). `post: true` on S.draw keeps big words bright in dark looks. New sounds: tongue, deep, shhh (a real
+short echo that changes with the distance). Kokoro spells "shhh" letter by letter: use the sound instead.

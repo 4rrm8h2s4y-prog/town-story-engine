@@ -1,0 +1,85 @@
+{
+ "lead": 0.1,
+ "tail": 1.0,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This girl can see in total darkness. With her tongue.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "hook.wav"
+  },
+  {
+   "id": "click",
+   "text": "She clicks. The sound flies out, hits the furniture, and bounces back into her ears. Chair. Lamp. Cat. No light needed.",
+   "speed": 1.18,
+   "after": 0.1,
+   "file": "click.wav"
+  },
+  {
+   "id": "bats",
+   "text": "Bats do it all night. But in 2021, scientists taught it to twenty-six people. The oldest was seventy-nine.",
+   "speed": 1.18,
+   "after": 0.1,
+   "say": "Bats do it all night. But in twenty twenty-one, scientists taught it to twenty-six people. The oldest was seventy-nine.",
+   "file": "bats.wav"
+  },
+  {
+   "id": "maze",
+   "text": "At first, they kept bumping into the walls of a virtual maze, again and again. Ten weeks later, the echoes led them out.",
+   "speed": 1.18,
+   "after": 0.1,
+   "file": "maze.wav"
+  },
+  {
+   "id": "brain",
+   "text": "Then the brain scans got weird. The part for seeing had started listening.",
+   "speed": 1.18,
+   "after": 0.1,
+   "file": "brain.wav"
+  },
+  {
+   "id": "life",
+   "text": "And all twelve blind people in the study said it helps them get around.",
+   "speed": 1.18,
+   "after": 0.1,
+   "file": "life.wav"
+  },
+  {
+   "id": "try",
+   "text": "Want this power? Try it right now. Hold one hand in front of your face.",
+   "speed": 1.18,
+   "after": 0.1,
+   "file": "try.wav"
+  },
+  {
+   "id": "shh",
+   "text": "Now slowly bring your hand closer, and make this sound.",
+   "speed": 1.16,
+   "after": 1.9,
+   "file": "shh.wav"
+  },
+  {
+   "id": "hear",
+   "text": "Hear it change? That's sound bouncing off your hand. Congratulations. You're one percent bat.",
+   "speed": 1.18,
+   "after": 0.12,
+   "file": "hear.wav"
+  },
+  {
+   "id": "bed",
+   "text": "Level two. Sit on your bed, turn off the light, and click your tongue.",
+   "speed": 1.17,
+   "after": 1.5,
+   "file": "bed.wav"
+  },
+  {
+   "id": "end",
+   "text": "Wait. Who just clicked back?",
+   "speed": 1.08,
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}

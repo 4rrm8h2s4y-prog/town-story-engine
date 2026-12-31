@@ -1,5 +1,5 @@
 """Mix small self-made sounds into a finished cartoon video.
-    python cartoon/sfx.py in.mp4 out.mp4 drip@0.42 horn@28.9 ...      (sound@seconds; sounds: drip, horn, bang, click, crash, ding, pop, power)
+    python cartoon/sfx.py in.mp4 out.mp4 drip@0.42 horn@28.9 ...      (sound@seconds; sounds: drip, horn, bang, click, crash, ding, pop, power, tongue, deep, shhh)
 """
 import subprocess
 import sys
@@ -61,13 +61,36 @@ def power():
     return 0.09 * x * np.clip(t / 0.35, 0, 1) * np.clip((0.9 - t) / 0.4, 0, 1)
 
 
+def tongue(low=1.0):   # one tongue click and its small echo
+    t = np.arange(int(0.5 * SR)) / SR
+    k = lambda u: np.where(u > 0, (np.sin(2 * np.pi * 1150 * low * u) + 0.6 * np.sin(2 * np.pi * 2600 * low * u)) * np.exp(-np.clip(u, 0, 9) * 130 * low), 0)
+    return 0.6 * k(t) + 0.16 * k(t - 0.11) + 0.07 * k(t - 0.2)
+
+
+def deep():   # the answer out of the dark
+    return 1.15 * tongue(0.62)
+
+
+def shhh():   # a long "shhh" while a hand comes closer (30 cm -> 4 cm): the sound plus its real, ever shorter echo
+    n = int(1.75 * SR)
+    t = np.arange(n) / SR
+    f = np.fft.rfft(np.random.default_rng(3).standard_normal(n))
+    hz = np.fft.rfftfreq(n, 1 / SR)
+    x = np.fft.irfft(f * np.exp(-((np.log2(np.maximum(hz, 1) / 3600)) ** 2) / 0.9), n)
+    x /= np.abs(x).max()
+    k = np.clip((t - 0.15) / 1.35, 0, 1)
+    delay = 2 * (0.30 - 0.26 * k) / 343 * SR
+    echo = np.interp(np.arange(n) - delay, np.arange(n), x)
+    return 0.55 * (x + (0.45 + 0.5 * k) * echo) * np.clip(t / 0.06, 0, 1) * np.clip((t[-1] - t) / 0.12, 0, 1)
+
+
 src, dst, marks = sys.argv[1], sys.argv[2], sys.argv[3:]
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
                            capture_output=True, text=True, check=True).stdout)
 track = np.zeros(int((dur + 0.1) * SR))
 for m in marks:
     name, at = m.split("@")
-    x, i = {"drip": drip, "horn": horn, "bang": bang, "click": click, "crash": crash, "ding": ding, "pop": pop, "power": power}[name](), int(float(at) * SR)
+    x, i = {"drip": drip, "horn": horn, "bang": bang, "click": click, "crash": crash, "ding": ding, "pop": pop, "power": power, "tongue": tongue, "deep": deep, "shhh": shhh}[name](), int(float(at) * SR)
     x = x[: len(track) - i]
     track[i:i + len(x)] += x
 sf.write("/tmp/sfx.wav", track.astype(np.float32), SR)
