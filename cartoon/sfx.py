@@ -1,5 +1,5 @@
 """Mix small self-made sounds into a finished cartoon video.
-    python cartoon/sfx.py in.mp4 out.mp4 drip@0.42 horn@28.9 ...      (sound@seconds; sounds: drip, horn, bang, click, crash)
+    python cartoon/sfx.py in.mp4 out.mp4 drip@0.42 horn@28.9 ...      (sound@seconds; sounds: drip, horn, bang, click, crash, ding, pop, power)
 """
 import subprocess
 import sys
@@ -42,13 +42,32 @@ def crash():
     return sum(0.16 * noise(len(t), 5 + 3 * k) * np.exp(-np.clip(t - d, 0, 9) * 26) * (t > d) for k, d in enumerate([0, 0.07, 0.16, 0.3]))
 
 
+
+def ding():
+    t = np.arange(int(1.1 * SR)) / SR
+    a = np.sin(2 * np.pi * 988 * t) * np.exp(-t * 5)
+    b = np.where(t > 0.28, np.sin(2 * np.pi * 784 * (t - 0.28)) * np.exp(-(t - 0.28) * 5), 0)
+    return 0.22 * (a + b) * np.clip(t / 0.003, 0, 1)
+
+
+def pop():
+    t = np.arange(int(0.14 * SR)) / SR
+    return 0.5 * np.sin(2 * np.pi * np.cumsum(300 + 900 * t / 0.14) / SR) * np.exp(-t * 28) * np.clip(t / 0.002, 0, 1)
+
+
+def power():
+    t = np.arange(int(0.9 * SR)) / SR
+    x = sum(np.sin(2 * np.pi * np.cumsum(f * (1 + 0.9 * np.clip(t / 0.5, 0, 1))) / SR) for f in (220, 277, 330))
+    return 0.09 * x * np.clip(t / 0.35, 0, 1) * np.clip((0.9 - t) / 0.4, 0, 1)
+
+
 src, dst, marks = sys.argv[1], sys.argv[2], sys.argv[3:]
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
                            capture_output=True, text=True, check=True).stdout)
 track = np.zeros(int((dur + 0.1) * SR))
 for m in marks:
     name, at = m.split("@")
-    x, i = {"drip": drip, "horn": horn, "bang": bang, "click": click, "crash": crash}[name](), int(float(at) * SR)
+    x, i = {"drip": drip, "horn": horn, "bang": bang, "click": click, "crash": crash, "ding": ding, "pop": pop, "power": power}[name](), int(float(at) * SR)
     x = x[: len(track) - i]
     track[i:i + len(x)] += x
 sf.write("/tmp/sfx.wav", track.astype(np.float32), SR)

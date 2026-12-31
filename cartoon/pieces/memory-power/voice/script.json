@@ -1,0 +1,106 @@
+{
+ "lead": 0.1,
+ "tail": 0.9,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "look",
+   "text": "This hero looks at something once, and never forgets it. And you can train the same power.",
+   "speed": 1.15,
+   "after": 0.1,
+   "file": "look.wav"
+  },
+  {
+   "id": "study",
+   "text": "In 2017, scientists gave normal people seventy-two words. They remembered twenty-six.",
+   "say": "In twenty seventeen, scientists gave normal people seventy-two words. They remembered twenty-six.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "study.wav"
+  },
+  {
+   "id": "train",
+   "text": "Then they trained for six weeks, thirty minutes a day. New score? Sixty-two.",
+   "speed": 1.16,
+   "after": 0.15,
+   "file": "train.wav"
+  },
+  {
+   "id": "trick",
+   "text": "Their secret is two thousand years old. It's called the memory palace.",
+   "speed": 1.15,
+   "after": 0.12,
+   "file": "trick.wav"
+  },
+  {
+   "id": "door",
+   "text": "Try it. You're at your front door. A giant banana is ringing the bell.",
+   "speed": 1.12,
+   "after": 0.1,
+   "file": "door.wav"
+  },
+  {
+   "id": "couch",
+   "text": "Inside, a shark is asleep on your couch.",
+   "speed": 1.12,
+   "after": 0.1,
+   "file": "couch.wav"
+  },
+  {
+   "id": "fridge",
+   "text": "In the fridge, a tiny dragon is eating your cheese.",
+   "speed": 1.12,
+   "after": 0.1,
+   "file": "fridge.wav"
+  },
+  {
+   "id": "bath",
+   "text": "And in the bathtub, a robot is singing.",
+   "speed": 1.12,
+   "after": 0.35,
+   "file": "bath.wav"
+  },
+  {
+   "id": "qa",
+   "text": "Now, quick. Who was at the door?",
+   "speed": 1.12,
+   "after": 0.75,
+   "file": "qa.wav"
+  },
+  {
+   "id": "qb",
+   "text": "On the couch?",
+   "speed": 1.1,
+   "after": 0.7,
+   "file": "qb.wav"
+  },
+  {
+   "id": "qc",
+   "text": "In the fridge?",
+   "speed": 1.1,
+   "after": 0.7,
+   "file": "qc.wav"
+  },
+  {
+   "id": "qd",
+   "text": "In the bathtub?",
+   "speed": 1.1,
+   "after": 0.75,
+   "file": "qd.wav"
+  },
+  {
+   "id": "won",
+   "text": "See? You saved all four. Your brain is bad at lists, but it's great at places.",
+   "speed": 1.15,
+   "after": 0.1,
+   "file": "won.wav"
+  },
+  {
+   "id": "end",
+   "text": "So put your next test in your house. Power unlocked.",
+   "speed": 1.1,
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}

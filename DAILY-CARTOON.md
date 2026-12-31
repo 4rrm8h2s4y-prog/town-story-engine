@@ -17,6 +17,10 @@ Read `my-videos/used-cartoons.json` (and `used.json`): never reuse an idea. Take
 - **build-it**: how a famous building or an invention came to be: problem -> fix -> next problem; the name comes late.
 - **who-is-it**: a life told as a child who fails or is laughed at; the name only in the last line. Only historical people who died
   long ago, or famous old story characters (then say that they are made up). Draw them as our own simple cartoon person.
+- **anime-power** (the owner's wish of 2026-12-31): an anime-style superpower that is real: hero shows it -> true science (a study, a
+  number) -> how to train it at home -> the viewer does it during the video. Example: `cartoon/pieces/memory-power` (heroine `nova`,
+  `powerSky`, music mood `hero`). **Only our own heroes and powers:** never draw, name or imitate characters, techniques, logos or
+  music from real anime. Only harmless training (memory, focus, balance, reaction, hearing), no holding breath, no pain, no danger.
 
 At most 3 trend searches (Firecrawl) to learn what pulls people in; never copy an idea, title, script or character. Think of 10 ideas,
 drop the first 5, take the best. True formats: check every fact with two reliable sources and keep the links; if a fact is not
