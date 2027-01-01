@@ -65,3 +65,7 @@ of the shot time, with pose `specs` (`y: -14` top of the head, `0` eyes). nightS
 (`hat`, `bag`, moods), whale, wolf (`sit` / `howl` / `dance`, `shades`), cityBus (`people`, `driver`, `sign`), drySea (whole backdrop), octopus, discoBall, discoLights,
 sock, rubble, livingRoom (whole backdrop, `night`); cat takes `look`, `mood: 'bored'`, `point`. New sound: howl. In `split`, "You" also finds "you": count every match.
 Use `turn`, not `turnHead`, at the very start of a shot (turnHead alone crashes).
+
+Open sea and bath toys (added with pieces/duck-army): swell (whole sea in rows of waves, `items` float between the rows), stormClouds, bathToy (duck / beaver / turtle / frog,
+moods, `fade`, `hat`, `arms: 'crossed'`), seaContainer, containerShip (`n` containers left, `rot`), gull, noteBottle, carton (`soggy`), pacificMap + mapXY (lon 0..360, lat) + mapPin,
+oceanLab (whole backdrop, `pins`), desk, oldComputer (`screen: fn`), iceberg, polarBear, aurora, bathRoom (whole backdrop), bathTub (`inside: fn`). White lab coat: `colors: { coat: '#f3f6f8', sleeves: 'coat' }`.

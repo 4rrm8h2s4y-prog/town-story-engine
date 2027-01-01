@@ -1,0 +1,85 @@
+{
+ "lead": 0.15,
+ "tail": 1.0,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "In 1992, nearly 29,000 bath toys fell off a ship. And scientists said: thank you.",
+   "say": "In nineteen ninety-two, nearly twenty-nine thousand bath toys fell off a ship. And scientists said: thank you!",
+   "speed": 1.18,
+   "after": 0.2,
+   "file": "hook.wav"
+  },
+  {
+   "id": "storm",
+   "text": "A storm hits the Pacific. Giant waves rip twelve containers off the deck. One of them is full of bath toys.",
+   "speed": 1.2,
+   "after": 0.08,
+   "file": "storm.wav"
+  },
+  {
+   "id": "open",
+   "text": "It breaks open. The cardboard turns to mush. And the ducks just swim away.",
+   "speed": 1.2,
+   "after": 0.1,
+   "file": "open.wav"
+  },
+  {
+   "id": "float",
+   "text": "They have no holes, so they can't sink. And nobody knows where they are going.",
+   "speed": 1.2,
+   "after": 0.1,
+   "file": "float.wav"
+  },
+  {
+   "id": "alaska",
+   "text": "Ten months later, somebody walks along a beach in Alaska. And a duck looks back. Two thousand miles from the storm.",
+   "speed": 1.2,
+   "after": 0.1,
+   "file": "alaska.wav"
+  },
+  {
+   "id": "bottles",
+   "text": "Normally, scientists throw up to a thousand bottles into the sea, and maybe twenty come back. Now they have an army.",
+   "speed": 1.2,
+   "after": 0.1,
+   "file": "bottles.wav"
+  },
+  {
+   "id": "call",
+   "text": "So they ask everyone who walks on beaches: seen a duck? And hundreds of toys turn up.",
+   "speed": 1.2,
+   "after": 0.08,
+   "file": "call.wav"
+  },
+  {
+   "id": "computer",
+   "text": "They feed every find into a computer. It says the next stop is Washington State. And the ducks show up.",
+   "speed": 1.2,
+   "after": 0.1,
+   "file": "computer.wav"
+  },
+  {
+   "id": "lap",
+   "text": "Some ride a giant circle around the Pacific. One lap takes about three years.",
+   "speed": 1.2,
+   "after": 0.08,
+   "file": "lap.wav"
+  },
+  {
+   "id": "ice",
+   "text": "Others probably float north, and get stuck in the Arctic ice. For years.",
+   "speed": 1.2,
+   "after": 0.7,
+   "file": "ice.wav"
+  },
+  {
+   "id": "end",
+   "text": "But here is the funny part. Only one in four was a duck. The rest were beavers, turtles and frogs. Go back and look.",
+   "speed": 1.18,
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}
