@@ -69,3 +69,8 @@ Use `turn`, not `turnHead`, at the very start of a shot (turnHead alone crashes)
 Open sea and bath toys (added with pieces/duck-army): swell (whole sea in rows of waves, `items` float between the rows), stormClouds, bathToy (duck / beaver / turtle / frog,
 moods, `fade`, `hat`, `arms: 'crossed'`), seaContainer, containerShip (`n` containers left, `rot`), gull, noteBottle, carton (`soggy`), pacificMap + mapXY (lon 0..360, lat) + mapPin,
 oceanLab (whole backdrop, `pins`), desk, oldComputer (`screen: fn`), iceberg, polarBear, aurora, bathRoom (whole backdrop), bathTub (`inside: fn`). White lab coat: `colors: { coat: '#f3f6f8', sleeves: 'coat' }`.
+
+Giant statue, old cities and the harbour (added with pieces/giant-arm): libertyArm (`on: fn` = people on the balcony), libertyHead (`bust`, `peep: (i, g)` = somebody in crown window i), libertyStatue
+(`arm/head/tablet/robe: false`, `k` = skin growing over the bones, `headDy`), all with `green: 0..1` and the moods of thingFace; ironBones (`k`), stonePedestal (`k`), houseRow ('ny' / 'paris'), gasLamp,
+cityPark (whole backdrop; `style`, `season` 0 / 1 / 2 = snow), oldHarbor (whole backdrop), parisRoofs, shipBox (`eyes`, `snow`), pigeon (`fly`, `hat`), copperCoin, miniFolk (small people for crowds, balconies and ropes:
+`cheer`, `hang`, `wave`, `bust`). `dunes` takes `cactus: false` (no cactuses in Egypt). Never put a red forbidden sign over a person, only over the thing.

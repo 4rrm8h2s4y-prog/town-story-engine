@@ -1,0 +1,95 @@
+{
+ "lead": 0.15,
+ "tail": 1.1,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "There's a giant arm in the middle of New York. Just the arm. For six years.",
+   "speed": 1.18,
+   "after": 0.2,
+   "file": "hook.wav"
+  },
+  {
+   "id": "egypt",
+   "text": "It starts with a sculptor. He wants to build a giant woman for Egypt. But Egypt says: too expensive.",
+   "speed": 1.2,
+   "after": 0.1,
+   "file": "egypt.wav"
+  },
+  {
+   "id": "money",
+   "text": "So he tries America. Great idea. No money. So he builds one arm, and sells tickets to the torch.",
+   "speed": 1.2,
+   "after": 0.1,
+   "file": "money.wav"
+  },
+  {
+   "id": "head",
+   "text": "Next comes the head. In Paris, people climb up inside it. She just stares.",
+   "speed": 1.18,
+   "after": 0.15,
+   "file": "head.wav"
+  },
+  {
+   "id": "bones",
+   "text": "Now the body. But her copper skin is as thin as two pennies. So a man named Eiffel builds her iron bones.",
+   "speed": 1.2,
+   "after": 0.1,
+   "say": "Now the body. But her copper skin is as thin as two pennies. So a man named Eye-full builds her iron bones.",
+   "file": "bones.wav"
+  },
+  {
+   "id": "paris",
+   "text": "Soon she towers over the roofs of Paris. Perfect! Except, she belongs in America.",
+   "speed": 1.18,
+   "after": 0.15,
+   "file": "paris.wav"
+  },
+  {
+   "id": "boxes",
+   "text": "So they take her apart again. 350 pieces, in 214 boxes, on one ship.",
+   "speed": 1.2,
+   "after": 0.1,
+   "say": "So they take her apart again. Three hundred fifty pieces, in two hundred fourteen boxes, on one ship.",
+   "file": "boxes.wav"
+  },
+  {
+   "id": "base",
+   "text": "She arrives. But where's the base? Nobody paid for it. So she sits in boxes for almost a year.",
+   "speed": 1.2,
+   "after": 0.1,
+   "file": "base.wav"
+  },
+  {
+   "id": "paper",
+   "text": "Then a newspaper says: give us a penny, and we print your name. 120,000 people pay. Kids even send their circus money.",
+   "speed": 1.2,
+   "after": 0.1,
+   "say": "Then a newspaper says: give us a penny, and we print your name. One hundred twenty thousand people pay. Kids even send their circus money.",
+   "file": "paper.wav"
+  },
+  {
+   "id": "ropes",
+   "text": "Now the puzzle. No scaffolding. Workers hang on ropes, and put her back together in the air.",
+   "speed": 1.2,
+   "after": 0.1,
+   "file": "ropes.wav"
+  },
+  {
+   "id": "name",
+   "text": "1886. Done! The Statue of Liberty! Brown, like a new penny.",
+   "speed": 1.16,
+   "after": 0.8,
+   "say": "Eighteen eighty-six. Done! The Statue of Liberty! Brown, like a new penny.",
+   "file": "name.wav"
+  },
+  {
+   "id": "green",
+   "text": "Wait. Brown? Yep. Nobody ever painted her green. That was just the weather.",
+   "speed": 1.14,
+   "after": 0.2,
+   "file": "green.wav"
+  }
+ ]
+}
