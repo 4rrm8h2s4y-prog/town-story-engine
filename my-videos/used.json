@@ -3,11 +3,12 @@
   "videos": [
     {"date": "2026-12-29", "format": "town", "title": "Secrets", "idea": "every secret you keep makes you smaller"},
     {"date": "2026-12-30", "format": "fact", "title": "Why Grandma Wears Socks Over Her Shoes", "idea": "socks over shoes grip on ice when the whole street freezes"},
-    {"date": "2026-12-31", "format": "legend", "title": "Lose This Race, Never Sit Again", "idea": "rocking chair races: losers can never sit again; he stops one inch before the ribbon so nobody wins and everybody sits"}
+    {"date": "2026-12-31", "format": "legend", "title": "Lose This Race, Never Sit Again", "idea": "rocking chair races: losers can never sit again; he stops one inch before the ribbon so nobody wins and everybody sits"},
+    {"date": "2027-01-01", "format": "town", "title": "Never Forget To Say Good Night", "idea": "everybody must say good night to the stone statue; he skips it once, it leaves its place to look for him, and it was the one holding the town gate shut (mystery mood)"}
   ],
   "taken_by_others": [
     "saying your name makes you fall over", "every lie makes you grow or shrink something", "the town digs up houses",
     "one golden needle in a haystack", "born with a set number of words", "nobody may stop walking",
-    "why trains carry sand", "the locksmith who is too fast"
+    "why trains carry sand", "the locksmith who is too fast", "never eat the last slice of pizza"
   ]
 }
