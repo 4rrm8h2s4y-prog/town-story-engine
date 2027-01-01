@@ -233,6 +233,8 @@ export const POSES = {
   // forearms resting on a table or counter: top = the surface's world y (a set's table.top / counter.top), w = hand spacing
   table: (B, op = {}) => { const top = op.top != null ? (op.top - B.wy) / B.ws : B.hipY - 10 * B.hs; const a = { tx: (op.w ?? 10) * B.hs, ty: top - B.shJ - 2.2 * B.hs, abs: 1, ox: (op.x ?? 0) * B.hs, bend: 1, hand: op.hand || 'flat', ha: op.ha ?? -64, haf: 0, fwd: 1 }; return { L: a, R: a }; },
   facepalm: (B) => ({ L: dn(B), R: { tx: -B.sx + 1 * B.hs, ty: B.headCY - B.shJ + 2 * B.hs, bend: 1, short: 0.6, hand: 'open', ha: 174, haf: 0, sp: 0.3, fwd: 1 } }),
+  // own addition: both hands at the glasses (y = -14 on top of the head, 0 in front of the eyes)
+  specs: (B, op = {}) => { const a = { tx: -B.sx + (op.w ?? 13) * B.hs, ty: B.headCY - B.shJ + ((op.y ?? 0) + 4) * B.hs, bend: 1, short: 0.6, hand: 'fist', ha: 176, haf: 0, fwd: 1 }; return { L: a, R: a }; },
   cheer: (B) => { const a = { tx: 13 * B.hs, ty: -54 * B.hs, bend: 1, hand: 'fist', ha: 180, haf: 0 }; return { L: a, R: a }; },
   count: (B) => { const a = { tx: 8 * B.hs - B.sx, ty: 33 * B.hs, bend: 1, hand: 'relaxed', ha: -12, haf: 0, count: 1, fwd: 1 }; return { L: a, R: a }; },
   think: (B) => ({ L: { tx: -1.25 * B.sx, ty: 26 * B.hs, bend: 0, hand: 'none', fwd: 1 }, R: { tx: -B.sx + 3 * B.hs, ty: B.chinY - B.shJ + 4 * B.hs, bend: 1, short: 0.45, hand: 'fist', ha: 175, haf: 0, fwd: 1 }, order: 1 }),
@@ -286,7 +288,7 @@ function resolveLook(o) {
     nose: o.nose || (fem ? 'button' : (o.body === 'heavy' ? 'big' : 'round')), jaw: o.jaw || (fem ? 'soft' : body.jaw),
     hat: o.hat === undefined ? outfit.hat || null : o.hat, hatColor: o.hatColor || outfit.hatColor || '#5d4632',
     H: o.height || (fem ? 166 : 176), headScale: o.headScale || 1, headW: (o.headW || 1) * body.headW,
-    brows: o.brows ?? (fem ? 0.62 : 1), lips: o.lips || (fem ? '#c25a62' : null), part: o.part ?? -1,
+    glasses: o.glasses ?? null, glassesColor: o.glassesColor || '#e5322d', brows: o.brows ?? (fem ? 0.62 : 1), lips: o.lips || (fem ? '#c25a62' : null), part: o.part ?? -1,
     eyeS: o.eyeSize || (fem ? 1.06 : 1), mouthS: o.mouthSize || 1, blush: o.blush ?? (o.body === 'heavy' ? 0.18 : 0.06),
   };
 }
@@ -336,7 +338,7 @@ function makePerson(S, o) {
   A.headPos = (t = 0) => { const F = A.frame(t); return [A.x + F.mx + F.sway * 0.5 + (F.hx + Math.sin(F.phi) * 1.4 * F.B.hs) * A.scale * (F.mirror ? -1 : 1), A.y + F.my + F.hy * A.scale]; };
   // world-space head box (hat included) for framing and checks
   A.headBox = (t = 0) => {
-    const F = A.frame(t), s = A.scale, hS = F.B.headS, top = L.hat === 'top' ? 34.5 : L.hat ? 26 : L.hair === 'bun' ? 25 : 18.6, hw = (L.hat === 'brim' ? 19.5 : L.hat === 'top' ? 14.5 : 13.6) * hS;
+    const F = A.frame(t), s = A.scale, hS = F.B.headS, top = L.hat === 'top' ? 34.5 : L.hat ? 26 : L.hair === 'bun' ? 25 : L.glasses != null ? 20 : 18.6, hw = (L.hat === 'brim' ? 19.5 : L.hat === 'top' ? 14.5 : 13.6) * hS;
     const cx = A.x + F.mx + F.sway * 0.5 + (F.hx + Math.sin(F.phi) * 1.4 * F.B.hs) * (F.mirror ? -1 : 1) * s, cy = A.y + F.my + F.hy * s;
     // h = height with the hat (what must fit), hf = the head itself (what shot sizes are measured on, so hats don't change them)
     return { x0: cx - hw * s, x1: cx + hw * s, y0: cy - top * hS * s, y1: cy + 16.2 * hS * s, eyeY: cy, cx, h: (top + 16.2) * hS * s, hf: 34.8 * hS * s };
@@ -871,7 +873,18 @@ function drawHead(ctx, L, F, skin0) {
   for (const s of [-1, 1]) drawBrow(ctx, L, P, s, cyl, fy, far);
   if (P.sweat > 0.02) drawSweat(ctx, P, cyl, fy, t, hatOn);
   if (hatOn) drawHat(ctx, L.hat, L.hatColor, { x: X(0) * 0.35, far });
+  if (L.glasses != null) drawSpecs(ctx, typeof L.glasses === 'function' ? L.glasses(t) : L.glasses, cyl, fy, L.glassesColor);
 }
+// own addition: glasses. k = 0 pushed up on the head .. 1 in front of the eyes (a number, or a function of the shot time)
+function drawSpecs(ctx, k, cyl, fy, col) {
+  const y = lerp(-14.6, 0.2 + fy, k), ry = lerp(4.1, 5.7, k), q = [];
+  for (const s of [-1, 1]) { const [x, v] = cyl(s * 5.9); q.push([x, v, s]); }
+  const str = (pts, w, c) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); pts.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); };
+  for (const [x, v, s] of q) { const e = cyl(s * 12), x1 = e[1] > -0.2 ? e[0] + s * 0.8 : x; if (v > 0.15 && e[1] > -0.2) { const a = [[x + s * 5 * v, y - 0.4], [x1, lerp(-7, 0.4, k)]]; str(a, 2.5, INK_C()); str(a, 1.5, col); } }
+  const b = [[q[0][0] + 5 * Math.max(0, q[0][1]), y - 0.9], [q[1][0] - 5 * Math.max(0, q[1][1]), y - 0.9]]; str(b, 2.8, INK_C()); str(b, 1.7, col);
+  for (const [x, v] of q) { if (v < 0.12) continue; const rx = 5.5 * (0.35 + 0.65 * v), sh = ellipse(x, y, rx, ry); ctx.fillStyle = rgba('#cdeeff', lerp(0.72, 0.28, k)); ctx.fill(sh.p); ctx.save(); ctx.clip(sh.p); ctx.fillStyle = rgba('#ffffff', 0.75); ctx.beginPath(); ctx.moveTo(x - rx * 0.9, y + ry * 0.2); ctx.lineTo(x - rx * 0.1, y - ry); ctx.lineTo(x + rx * 0.3, y - ry); ctx.lineTo(x - rx * 0.6, y + ry * 0.7); ctx.fill(); ctx.restore(); ctx.strokeStyle = INK_C(); ctx.lineWidth = 2.9; ctx.stroke(sh.p); ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.stroke(sh.p); }
+}
+const INK_C = () => LIGHT.ink;
 function blinkAt(F, t) {
   const A = F.blinks || null; // blinks are stored on the actor (set below)
   let b = 0; const list = F.blinkList || [];

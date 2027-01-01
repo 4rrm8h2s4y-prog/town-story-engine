@@ -1,0 +1,98 @@
+{
+ "lead": 0.15,
+ "tail": 1.0,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You can't find your glasses. And the cat isn't helping.",
+   "speed": 1.1,
+   "after": 0.1,
+   "file": "hook.wav"
+  },
+  {
+   "id": "light",
+   "text": "So you switch on every light you own. But now the whole town goes dark.",
+   "speed": 1.13,
+   "after": 0.08,
+   "file": "light.wav"
+  },
+  {
+   "id": "moon",
+   "text": "So you throw a rope around the moon, and pull it closer. Much better!",
+   "speed": 1.12,
+   "after": 0.08,
+   "file": "moon.wav"
+  },
+  {
+   "id": "sea",
+   "text": "But the moon pulls the sea along with it. And now there's a whale in your kitchen.",
+   "speed": 1.13,
+   "after": 0.08,
+   "file": "sea.wav"
+  },
+  {
+   "id": "plug",
+   "text": "So you dive down and pull the plug out of the ocean. But now the fish have to take the bus.",
+   "speed": 1.13,
+   "after": 0.08,
+   "file": "plug.wav"
+  },
+  {
+   "id": "push",
+   "text": "So you push the moon back, to fix the sea. But you push too hard, and now it's gone.",
+   "speed": 1.13,
+   "after": 0.08,
+   "file": "push.wav"
+  },
+  {
+   "id": "wolves",
+   "text": "Now the wolves have nothing to howl at. So they howl at you.",
+   "speed": 1.12,
+   "after": 0.08,
+   "file": "wolves.wav"
+  },
+  {
+   "id": "disco",
+   "text": "So you hang a giant disco ball in the sky. And the howling stops. Because now they're dancing.",
+   "speed": 1.13,
+   "after": 0.08,
+   "file": "disco.wav"
+  },
+  {
+   "id": "fall",
+   "text": "They dance so hard that your whole house falls down.",
+   "speed": 1.12,
+   "after": 0.1,
+   "file": "fall.wav"
+  },
+  {
+   "id": "find",
+   "text": "And in the mess, you find everything you ever lost. Your keys. Your phone. Nineteen socks. But no glasses.",
+   "speed": 1.11,
+   "after": 0.9,
+   "file": "find.wav"
+  },
+  {
+   "id": "cat",
+   "text": "Then the cat points at your head.",
+   "speed": 1.07,
+   "after": 0.15,
+   "file": "cat.wav"
+  },
+  {
+   "id": "there",
+   "text": "They were up there the whole time.",
+   "speed": 1.07,
+   "after": 0.2,
+   "file": "there.wav"
+  },
+  {
+   "id": "end",
+   "text": "So you put them on. You look around. And you take them off again.",
+   "speed": 1.07,
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 """Mix small self-made sounds into a finished cartoon video.
-    python cartoon/sfx.py in.mp4 out.mp4 drip@0.42 horn@28.9 ...      (sound@seconds; sounds: drip, horn, bang, click, crash, ding, pop, power, tongue, deep, shhh)
+    python cartoon/sfx.py in.mp4 out.mp4 drip@0.42 horn@28.9 ...      (sound@seconds; sounds: drip, horn, bang, click, crash, ding, pop, power, tongue, deep, shhh, howl)
 """
 import subprocess
 import sys
@@ -71,6 +71,13 @@ def deep():   # the answer out of the dark
     return 1.15 * tongue(0.62)
 
 
+def howl():   # a cartoon wolf: a tone that glides up, holds and sinks, with a little vibrato
+    t = np.arange(int(1.15 * SR)) / SR
+    f = np.interp(t, [0, 0.25, 0.75, 1.15], [290, 520, 500, 340]) * (1 + 0.012 * np.sin(2 * np.pi * 5.5 * t))
+    p = 2 * np.pi * np.cumsum(f) / SR
+    return 0.13 * (np.sin(p) + 0.35 * np.sin(2 * p) + 0.12 * np.sin(3 * p)) * np.clip(t / 0.12, 0, 1) * np.clip((t[-1] - t) / 0.35, 0, 1)
+
+
 def shhh():   # a long "shhh" while a hand comes closer (30 cm -> 4 cm): the sound plus its real, ever shorter echo
     n = int(1.75 * SR)
     t = np.arange(n) / SR
@@ -90,7 +97,7 @@ dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=d
 track = np.zeros(int((dur + 0.1) * SR))
 for m in marks:
     name, at = m.split("@")
-    x, i = {"drip": drip, "horn": horn, "bang": bang, "click": click, "crash": crash, "ding": ding, "pop": pop, "power": power, "tongue": tongue, "deep": deep, "shhh": shhh}[name](), int(float(at) * SR)
+    x, i = {"drip": drip, "horn": horn, "bang": bang, "click": click, "crash": crash, "ding": ding, "pop": pop, "power": power, "tongue": tongue, "deep": deep, "shhh": shhh, "howl": howl}[name](), int(float(at) * SR)
     x = x[: len(track) - i]
     track[i:i + len(x)] += x
 sf.write("/tmp/sfx.wav", track.astype(np.float32), SR)

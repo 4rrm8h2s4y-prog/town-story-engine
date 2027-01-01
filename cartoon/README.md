@@ -59,3 +59,9 @@ Echo and night (added with pieces/echo-power): kidRoom (whole backdrop; `bed`, `
 list of `{ t0, x, y, col, v }`), starEyes (nova's eyes in the dark), bat (`hang`, `click`, moods), cat, armchair, floorLamp, nightValley (whole backdrop),
 mazePlan + mazeWalls, scanRoom, brainSide (`hot`). `post: true` on S.draw keeps big words bright in dark looks. New sounds: tongue, deep, shhh (a real
 short echo that changes with the distance). Kokoro spells "shhh" letter by letter: use the sound instead.
+
+Glasses, moon, wolves (added with pieces/lost-glasses): a person takes `glasses: 0` (pushed up on the head) .. `1` (in front of the eyes), also a function
+of the shot time, with pose `specs` (`y: -14` top of the head, `0` eyes). nightSky (bright cartoon night: stars, ridges, meadow), bigMoon (`rope`, `hollow`, moods), ropeTo, bigFish
+(`hat`, `bag`, moods), whale, wolf (`sit` / `howl` / `dance`, `shades`), cityBus (`people`, `driver`, `sign`), drySea (whole backdrop), octopus, discoBall, discoLights,
+sock, rubble, livingRoom (whole backdrop, `night`); cat takes `look`, `mood: 'bored'`, `point`. New sound: howl. In `split`, "You" also finds "you": count every match.
+Use `turn`, not `turnHead`, at the very start of a shot (turnHead alone crashes).
