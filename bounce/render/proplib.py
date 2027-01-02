@@ -565,6 +565,18 @@ def map_paper(k):
     _maze_lines(k, 1.4, 1.05, 0.03, 0.58)
 
 
+def map_upside(k):
+    """Big maze map held upside down: the word MAP and the arrow stand on their heads (face toward +y)."""
+    import sets_school as SS
+    k.box((2.5, 0.05, 2.0), (0, 0, 1.0), "#f3e3bf", rough=0.85, bevel=0.0)
+    _maze_lines(k, 2.3, 1.0, 0.04, 1.35)
+    n0 = set(bpy.data.objects)
+    SS.text("MAP", (0, 0.06, 0.42), 0.75, "#b91c1c", rot=(math.radians(90), math.radians(180), math.radians(180)),
+            extrude=0.01)
+    for o in set(bpy.data.objects) - n0:
+        o.parent = k.root
+
+
 def map_stack(k):
     """A tall wobbly stack of paper maps (stack several to reach a ceiling)."""
     r = random.Random(9)
@@ -611,7 +623,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "map_upside statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
 
 
 def build(name, parent=None):

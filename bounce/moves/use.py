@@ -72,7 +72,7 @@ def sleep_layer(a, t0, t1):
 def eat(a, t0, t1, every=0.55):
     """Hand to mouth and back, repeated (pair with a held cookie / pizza_slice / tray)."""
     t = t0
-    up = {"rarm.swing": 142.0, "rarm.raise": -18.0, "rarm.twist": 25.0, "head.nod": -6.0}
+    up = {"rarm.swing": 114.0, "rarm.raise": -24.0, "rarm.twist": 10.0, "head.nod": -6.0}
     down = {"rarm.swing": 70.0, "rarm.raise": -6.0, "rarm.twist": 0.0, "head.nod": 2.0}
     while t + every <= t1:
         a.move(t, every * 0.4, up, ease="smooth")

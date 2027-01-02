@@ -173,6 +173,18 @@ def backwards(a, s, e, dist):
                 "root.z": 0.05 * abs(k), "torso.pitch": -6}
 
 
+def _touch(a, t0, t1, arm, up, swing=0):
+    """The arm is held straight out to the side (hand flat on a wall) from t0 to t1, whatever the legs do."""
+    @a.layer
+    def fn(actor, t):
+        w = min(1.0, max(0.0, (t - t0) / 0.15)) * min(1.0, max(0.0, (t1 - t) / 0.15))
+        if w <= 0:
+            return {}
+        return {arm + ".raise": w * (up - actor._raw(arm + ".raise", t)),
+                arm + ".swing": w * (swing - actor._raw(arm + ".swing", t)),
+                arm + ".twist": -w * actor._raw(arm + ".twist", t)}
+
+
 def reach_down(a, t):
     W.release(a, t - F)
     A.pose(a, t, {"torso.pitch": 42, "head.nod": 18, "rarm.swing": 75, "larm.swing": 20, "rarm.raise": 6}, dur=2 * F)
@@ -693,6 +705,14 @@ def build_beat(plan, i):
             S.effect(t, "sparkle", pos=(px, py, 3.0), n=6, area=1.6)
             S.effect(t, "sfx", name="sparkle", gain=0.7)
             reactions.append((t, a))
+        elif verb == "touch":                        # {"side": "l"|"r", "until", "raise": 84}: hand stays on a wall
+            _touch(a, t, at(d["until"]) if "until" in d else dur + 9, d.get("side", "r") + "arm", d.get("raise", 84),
+                   d.get("swing", 0))
+        elif verb == "route":                        # {"pts": [[x, y], ...], "gait"}: walk round corners
+            tt = t
+            for k, (px, py) in enumerate(d["pts"]):
+                tt = W.walk(a, tt, px, py, scene=S, gait=d.get("gait", "walk"), stop_at_end=k == len(d["pts"]) - 1)
+            walkers.append((t, a))
         elif verb == "hug":                          # {"to": "mom", "until"}: both turn in and wrap their arms
             tg = actors[d["to"]]
             busy.add(d["to"])

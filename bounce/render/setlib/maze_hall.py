@@ -17,9 +17,9 @@ def build(rng, lk):
     G = Batch("mh_floor")
     G.box((0, 0, 0.03), (600, 600, 0.06), m["dirt"])
     for k in range(40):                                           # pebbles and rubble along the walls
-        x = rng.choice((-1, 1)) * rng.uniform(6.5, 9.6)
+        x = rng.choice((-1, 1)) * rng.uniform(9.2, 9.8)
         y = rng.uniform(-140, 140)
-        s = rng.uniform(0.4, 1.3)
+        s = rng.uniform(0.3, 0.7)
         G.box((x, y, s / 2), (s, s * rng.uniform(0.8, 1.4), s), m["groove"], yaw=rng.uniform(0, 90))
     G.build(shadows=False)
     B = Batch("mh_maze")

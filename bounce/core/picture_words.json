@@ -971,7 +971,7 @@
     "maps"
    ],
    "need": [
-    "held:map_paper",
+    "held:map_paper", "held:map_upside",
     "prop:map_pile",
     "prop:map_stack",
     "set:map_room"

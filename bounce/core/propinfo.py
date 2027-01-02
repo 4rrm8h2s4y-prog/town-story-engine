@@ -20,7 +20,7 @@ PROPS = {
     "ticket":       dict(size=(1.0, 0.04, 0.55), hand=True),
     "remote":       dict(size=(0.4, 1.3, 0.18), hand=True),
     "cookie":       dict(size=(0.6, 0.6, 0.15), hand=True),
-    "pizza_slice":  dict(size=(1.0, 1.4, 0.15), hand=True),
+    "pizza_slice":  dict(size=(1.0, 1.4, 0.15), hand=True, hold_rot=(-140.0, 0.0, 0.0)),
     "homework":     dict(size=(1.3, 1.7, 0.12), hand=True),
     "phone":        dict(size=(0.55, 0.12, 0.95), hand=True),          # built in blender_render._hand_item
     "camera":       dict(size=(1.0, 0.6, 0.65), hand=True),
@@ -67,6 +67,7 @@ PROPS = {
     "puddle":       dict(size=(4.4, 4.4, 0.1)),
     "fallen_slab":  dict(size=(9.0, 7.0, 7.5)),
     "map_paper":    dict(size=(1.5, 0.05, 1.15), hand=True),
+    "map_upside":   dict(size=(2.5, 0.05, 2.0), hand=True, grip=(0.35, -1.5, -1.7)),
     "map_stack":    dict(size=(2.6, 2.0, 9.8)),
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
