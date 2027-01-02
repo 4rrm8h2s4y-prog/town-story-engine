@@ -60,7 +60,7 @@ export const OUTFITS = {
   dress:        { top: 'dress', shirt: '#6a4b7c', sleeves: 'long', skirt: '#6a4b7c', shoes: 'shoes', shoeColor: '#2b2220', collar: '#efe8dc' },
   blouse:       { top: 'blouse', shirt: '#eadbc8', sleeves: 'long', skirt: '#4f5d7a', shoes: 'shoes', shoeColor: '#2b2220' },
 };
-const NOSES = { button: 0.78, round: 1, big: 1.3, long: 1.12 };
+const NOSES = { button: 0.78, round: 1, big: 1.3, long: 1.12, giant: 1.85, huge: 2.9 };
 const HEAD_TOP = [[0, -17.2], [6.4, -16.3], [10.2, -12.6], [11.6, -6.5]];
 const JAWS = {
   round:  [[11.9, -0.5], [11.7, 4], [10.6, 8.6], [8.2, 12.4], [4.6, 15], [0, 15.8]],

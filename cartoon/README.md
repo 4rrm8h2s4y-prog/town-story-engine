@@ -74,3 +74,8 @@ Giant statue, old cities and the harbour (added with pieces/giant-arm): libertyA
 (`arm/head/tablet/robe: false`, `k` = skin growing over the bones, `headDy`), all with `green: 0..1` and the moods of thingFace; ironBones (`k`), stonePedestal (`k`), houseRow ('ny' / 'paris'), gasLamp,
 cityPark (whole backdrop; `style`, `season` 0 / 1 / 2 = snow), oldHarbor (whole backdrop), parisRoofs, shipBox (`eyes`, `snow`), pigeon (`fly`, `hat`), copperCoin, miniFolk (small people for crowds, balconies and ropes:
 `cheer`, `hang`, `wave`, `bust`). `dunes` takes `cactus: false` (no cactuses in Egypt). Never put a red forbidden sign over a person, only over the thing.
+
+Old Denmark, duckling and swan (added with pieces/sleeping-note): duckling (moods, `walk`, `flap`, `swim`, `hat: fn`), farmDuck (`laugh`, `scarf`), swan ((x, y) = waterline, `wings` 0..1), gableRow (colourful town houses), cobbles,
+daneStreet / daneHarbor / theatreStage / pondSide (whole backdrops), schoolRoom (`board: fn`; leave it empty when a callout is shown, it lands on the board), brickManor, noteCard (`rows`, `red`, `pin`). New noses `giant` and `huge` in kit/engine/kit/char.js.
+All persons with the same `seed` blink at the same shot time: pick a seed that first blinks after 2 s (here 'hans18'), or the eyes are shut in every short shot.
+Kokoro and the word times like American spelling ("traveled", not "travelled").

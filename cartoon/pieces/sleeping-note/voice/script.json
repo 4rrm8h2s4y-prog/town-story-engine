@@ -1,0 +1,91 @@
+{
+ "lead": 0.15,
+ "tail": 0.8,
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This man slept next to a note. It said: I only look dead.",
+   "speed": 1.12,
+   "after": 0.14,
+   "file": "hook.wav"
+  },
+  {
+   "id": "why",
+   "text": "He was terrified of being buried by mistake. And of fire, so he traveled with a rope.",
+   "speed": 1.16,
+   "after": 0.12,
+   "file": "why.wav"
+  },
+  {
+   "id": "boy",
+   "text": "As a boy, he was poor and clumsy, with giant feet and a giant nose. The other kids laughed at him.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "boy.wav"
+  },
+  {
+   "id": "city",
+   "text": "So at fourteen, he left home, alone, to get famous.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "city.wav"
+  },
+  {
+   "id": "dance",
+   "text": "He danced for a ballet star. Boots off. Hat as a drum. She thought he was crazy.",
+   "speed": 1.15,
+   "after": 0.1,
+   "file": "dance.wav"
+  },
+  {
+   "id": "sing",
+   "text": "Then he sang, and people loved it! Until his voice broke.",
+   "speed": 1.15,
+   "after": 0.12,
+   "file": "sing.wav"
+  },
+  {
+   "id": "school",
+   "text": "So back to school. He was seventeen. The boys next to him were eleven. And the teacher called him stupid.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "school.wav"
+  },
+  {
+   "id": "write",
+   "text": "He wrote a poem. The teacher called it trash. Then the whole world read his stories.",
+   "speed": 1.16,
+   "after": 0.12,
+   "file": "write.wav"
+  },
+  {
+   "id": "visit",
+   "text": "He visited Charles Dickens for two weeks. He stayed five. One bad review, and he lay on the lawn and cried.",
+   "speed": 1.16,
+   "after": 0.1,
+   "file": "visit.wav"
+  },
+  {
+   "id": "mirror",
+   "text": "When he finally left, Dickens put up a note too. Five weeks. It felt like ages.",
+   "speed": 1.15,
+   "after": 0.14,
+   "file": "mirror.wav"
+  },
+  {
+   "id": "duck",
+   "text": "But one of his stories was really about him. A big, clumsy bird that everybody laughs at. Until it looks into the water.",
+   "speed": 1.14,
+   "after": 0.8,
+   "file": "duck.wav"
+  },
+  {
+   "id": "end",
+   "text": "The Ugly Duckling. By Hans Christian Andersen. We still read it today. So maybe the note was right.",
+   "speed": 1.1,
+   "after": 0.2,
+   "file": "end.wav"
+  }
+ ]
+}
